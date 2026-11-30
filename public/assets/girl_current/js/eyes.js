@@ -1,0 +1,46 @@
+// Make the irises follow the cursor and tilt the head toward it.
+// Distances are in stage units (--u), so they scale with the room.
+const eyes = document.querySelectorAll('.eye');
+const eyesBox = document.querySelector('.eyes');
+const girl = document.querySelector('.girl');
+const face = document.querySelector('.face');
+const MAX_MOVE = 0.7; // how far the iris can travel, in --u
+const HEAD_MOVE = 0.4; // how far the head can shift, in --u
+const HEAD_TILT = 4; // how far the head can tilt, in degrees
+
+const u = (n) => `calc(${n} * var(--u))`;
+
+document.addEventListener('mousemove', (event) => {
+  // One shared look direction, measured from the point between the eyes,
+  // so both eyes always move together
+  const eyesRect = eyesBox.getBoundingClientRect();
+  const ex = event.clientX - (eyesRect.left + eyesRect.width / 2);
+  const ey = event.clientY - (eyesRect.top + eyesRect.height / 2);
+
+  // Close to the face the eyes stay near the middle; further away they reach the full distance
+  const strength = Math.min(Math.hypot(ex, ey) / 150, 1);
+  const angle = Math.atan2(ey, ex);
+  const x = Math.cos(angle) * MAX_MOVE * strength;
+  const y = Math.sin(angle) * MAX_MOVE * strength;
+
+  eyes.forEach((eye) => {
+    // The second eye is mirrored with scaleX(-1), so flip its horizontal movement
+    const flip = eye.classList.contains('e2') ? -1 : 1;
+    eye.style.setProperty('--x', u(x * flip));
+    eye.style.setProperty('--y', u(y));
+  });
+
+  // Move the head (and hair) slightly toward the cursor
+  const faceRect = face.getBoundingClientRect();
+  const dx = event.clientX - (faceRect.left + faceRect.width / 2);
+  const dy = event.clientY - (faceRect.top + faceRect.height / 2);
+
+  // -1 … 1 depending on how far the cursor is from the face
+  const nx = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2)));
+  const ny = Math.max(-1, Math.min(1, dy / (window.innerHeight / 2)));
+
+  // Mostly a gentle tilt toward the cursor, with just a hint of shift
+  girl.style.setProperty('--tilt', `${nx * HEAD_TILT}deg`);
+  girl.style.setProperty('--hx', u(nx * HEAD_MOVE));
+  girl.style.setProperty('--hy', u(ny * HEAD_MOVE * 0.5));
+});

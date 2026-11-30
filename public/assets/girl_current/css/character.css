@@ -1,0 +1,226 @@
+/* ---------- The girl ----------
+   Same drawing as before; vmin replaced with the stage unit --u. */
+
+.girl {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  align-items: center;
+}
+/* The hair lives inside .head, so face + hair tilt together.
+   The head pivots near the chin, like turning on the neck. */
+.head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 95%;
+  transform: translate(var(--hx, 0), var(--hy, 0)) rotate(var(--tilt, 0deg));
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.face {
+  width: calc(28 * var(--u));
+  height: calc(25 * var(--u));
+  background: #fcead5;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 15%;
+  position: relative;
+}
+
+.eyes,
+.eyebrows,
+.blushes {
+  display: flex;
+  width: 60%;
+  justify-content: space-around;
+  align-items: center;
+}
+.eye {
+  width: calc(4.2 * var(--u));
+  height: calc(5.5 * var(--u));
+  border-radius: 50% 50% 5% 25%;
+  background-color: white;
+  box-shadow: 0 calc(-0.8 * var(--u)) calc(0.8 * var(--u)) #eed3d9;
+  overflow: hidden;
+}
+
+.iris {
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  background: #434040;
+  border-radius: 50%;
+  position: relative;
+  top: 45%;
+  left: 16%;
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition: transform 0.1s ease-out, translate 0.3s ease;
+}
+.light {
+  position: relative;
+  width: calc(1 * var(--u));
+  height: calc(1 * var(--u));
+  background: white;
+  border-radius: 50%;
+  top: 10%;
+  left: 10%;
+}
+
+.e2 {
+  transform: scaleX(-1);
+}
+.l2 {
+  left: 61%;
+}
+
+.eyebrow {
+  width: calc(7 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 50% / calc(1 * var(--u));
+  border: solid calc(0.6 * var(--u));
+  border-color: #713d0e transparent transparent transparent;
+}
+.blush {
+  width: calc(8 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 50%;
+  background: #fbc0c0;
+  box-shadow: 0 0 calc(1.55 * var(--u)) #fbc0c0;
+  filter: blur(calc(0.62 * var(--u)));
+  opacity: 0.66;
+}
+.nose {
+  width: calc(2.4 * var(--u));
+  height: calc(2.4 * var(--u));
+  border-radius: 50%;
+  border: solid calc(0.5 * var(--u));
+  border-color: #caa482 #caa482 #caa482 transparent;
+  transform: rotate(-30deg);
+  opacity: 0.8;
+}
+.mouth {
+  width: calc(7 * var(--u));
+  height: calc(6.5 * var(--u));
+  border-radius: 50%;
+  border: solid calc(0.5 * var(--u));
+  border-color: transparent transparent transparent #caa482;
+  transform: rotate(-45deg);
+  opacity: 0.8;
+  position: relative;
+  top: -6%;
+}
+
+.hair {
+  position: absolute;
+  top: calc(-6.6 * var(--u));
+}
+.hair-front {
+  display: flex;
+  gap: 20%;
+  position: relative;
+  left: 6.5%;
+}
+.front {
+  width: calc(13 * var(--u));
+  height: calc(27 * var(--u));
+  background: #713d0e;
+  border-radius: 130% 0 130% 0;
+  transform: rotate(30deg);
+}
+.f2 {
+  transform: scaleX(-1) rotate(30deg);
+}
+.hair-back {
+  width: calc(40 * var(--u));
+  height: calc(34 * var(--u));
+  border-radius: 50% 50% 0 0;
+  background: #713d0e;
+  position: relative;
+  top: calc(-20 * var(--u));
+  z-index: -1;
+}
+.hair-back::after {
+  content: '';
+  display: block;
+  position: relative;
+  width: calc(40 * var(--u));
+  height: calc(7 * var(--u));
+  background: #713d0e;
+  top: 95%;
+  border-radius: 0 0 50% 50%;
+  clip-path: polygon(
+    0% 100%, 0% 0%, 100% 0%, 100% 100%, 94% 100%, 93% 20%, 91% 100%,
+    88% 100%, 86% 40%, 82% 159%, 13% 100%, 11% 50%, 9% 100%
+  );
+}
+
+.neck {
+  width: calc(6 * var(--u));
+  height: calc(8 * var(--u));
+  background: #fcead5;
+  position: relative;
+  top: calc(-1 * var(--u));
+}
+
+.body {
+  width: calc(28 * var(--u));
+  height: calc(34 * var(--u));
+  background: var(--wine);
+  border-radius: 50%;
+  position: absolute;
+  top: 85%;
+}
+/* buttons */
+.body::before,
+.body::after {
+  content: '';
+  display: block;
+  width: calc(1 * var(--u));
+  height: calc(1 * var(--u));
+  background: #e6e5e4;
+  border-radius: 50%;
+  position: relative;
+  top: calc(2 * var(--u));
+  left: calc(13.5 * var(--u));
+}
+.body::after {
+  top: calc(5 * var(--u));
+}
+
+.shirt-neck {
+  width: calc(3.4 * var(--u));
+  height: calc(3 * var(--u));
+  background: white;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: absolute;
+  transform: rotate(192deg);
+  left: 37%;
+  top: -1%;
+}
+.s2 {
+  transform: scaleY(-1) rotate(12deg);
+  left: 51%;
+  top: -1%;
+}
+
+/* Hover: she smiles and blushes */
+.girl:hover .blush {
+  animation: cheeks 3s infinite;
+}
+.girl:hover .iris {
+  translate: 0 calc(-0.55 * var(--u)); /* look up a little */
+}
+
+/* Blink (both eyes together). `scale` is separate from the eye's own
+   transform, so the mirrored second eye keeps working. */
+.eye {
+  transform-origin: 50% 55%;
+  animation: blink 5s ease-in-out infinite;
+}
+.girl:hover .mouth {
+  animation: smile 3s forwards;
+}

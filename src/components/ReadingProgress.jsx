@@ -24,8 +24,9 @@ export default function ReadingProgress() {
     }
   }, [])
 
+  // hidden on wide screens (see case-study.css); shown on phones and tablets
   return (
-    <div style={{
+    <div className="reading-progress" aria-hidden="true" style={{
       position: 'fixed',
       top: 0,
       left: 0,

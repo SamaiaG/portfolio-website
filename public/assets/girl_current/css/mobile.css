@@ -1,0 +1,185 @@
+/* ---------- Mobile hero (below 700px) ----------
+   The room is re-composed as a portrait view (100 × 110 units):
+   window top right, girl in the middle, desk with lamp, laptop and mug.
+   Gallery, shelf and corkboard are hidden; their content is reachable
+   through the buttons and the rest of the page.
+   Below the room: greeting, two buttons and a scroll hint. */
+
+/* Hidden on desktop */
+.hero-intro,
+.tap-hint {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .scene-wrap {
+    --nav-h: 64px;   /* space for the site's fixed nav */
+    --intro-h: 350px; /* space kept free for greeting + buttons */
+    /* stage width: full width, unless the screen is too short.
+       (cqh is the wrap's content box, so the nav padding is already excluded) */
+    --stage-w: min(100cqw, calc((100cqh - var(--intro-h)) / 1.1));
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--nav-h);
+  }
+
+  /* Wall only; the floor strip is drawn inside the room (below), so it
+     always sits exactly under the desk */
+  .scene-backdrop {
+    --u: calc(100cqw / 100);
+    background-position: 0 0;
+  }
+  .scene-backdrop .floor {
+    display: none;
+  }
+  /* night overlay ends at the mobile floor line (82.73%) */
+  .night-shade {
+    bottom: 17.27%;
+  }
+
+  .room::after {
+    content: '';
+    position: absolute;
+    top: 82.73%;          /* 91 of 110 units */
+    height: 17.27%;
+    left: calc(50% - 50vw); /* stretch to the screen edges */
+    width: 100vw;
+    border-top: calc(1.2 * var(--u)) solid var(--baseboard); /* skirting board */
+    background-color: var(--wood-floor);
+    background-image: linear-gradient(
+      90deg,
+      var(--wood-floor) 0 calc(14 * var(--u)),
+      var(--floor-line) calc(14 * var(--u)) calc(14.4 * var(--u))
+    );
+    background-size: calc(14.4 * var(--u)) 100%;
+    background-position: calc(50vw - 50 * var(--u)) 0;
+  }
+
+  /* Portrait stage: 1 unit = 1/100 of its width */
+  .scene {
+    --u: calc(100cqw / 100);
+    width: var(--stage-w);
+    aspect-ratio: 100 / 110;
+    flex-shrink: 0;
+  }
+
+  /* Hide the wall objects that don't fit */
+  .gallery,
+  .shelf,
+  .shelf-items,
+  .board {
+    display: none;
+  }
+
+  /* Window moves to the top right (positions in % of the portrait stage) */
+  .curtain-rod { left: 70%;   top: 1.36%; }
+  .window      { left: 74%;   top: 3.64%; }
+  .window-sill { left: 72.5%; top: 27.8%; }
+
+  /* Touch screens have no hover: the dots show what can be tapped */
+
+  /* "Tap the room" hint: shown once, fades after the first tap (js/scene.js) */
+  .tap-hint {
+    display: block;
+    left: 4%;
+    top: 3%;
+    z-index: 70;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .tap-hint.is-hidden {
+    opacity: 0;
+  }
+
+  /* ---------- Greeting and buttons under the room ---------- */
+  /* Text area under the room: page background (not wall), so text
+     contrast is the same as on every other page */
+  .hero-intro {
+    position: relative; /* above the backdrop */
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    align-self: stretch;
+    background: var(--bg);
+    padding: 20px max(24px, calc((100% - 432px) / 2)) 16px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--text);
+  }
+  .hero-intro h1 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.9rem;
+    line-height: 1.15;
+  }
+  .hero-intro h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-intro p {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  /* small line above the greeting, as on the home page */
+  .hero-intro .hero-intro__eyebrow {
+    margin: 0;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    width: 100%;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .btn--primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn--primary:hover {
+    background: var(--accent-h);
+  }
+  .btn--secondary {
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+  }
+  .btn--secondary:hover {
+    background: var(--tint);
+  }
+
+  .scroll-hint {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 4px auto 0;
+    color: var(--text-2);
+  }
+}

@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import './say-hello-sticky.css'
+
+/* Mobile only: a "Say hello" button fixed at the bottom of the screen,
+   on every page except Contact (where the visitor already is).
+   On the home page it hides while the room (hero) fills the whole
+   screen — there the room has its own buttons. It also hides while any
+   element marked data-hides-say-hello (e.g. the About intro, which has
+   its own "Say hello") is on screen. */
+export default function SayHelloSticky() {
+  const { pathname } = useLocation()
+  const [heroFillsScreen, setHeroFillsScreen] = useState(true)
+  const [ownButtonInView, setOwnButtonInView] = useState(false)
+  const visible = !heroFillsScreen && !ownButtonInView && pathname !== '/contact'
+
+  useEffect(() => {
+    const hero = document.querySelector('.hero-section')
+    const own = document.querySelectorAll('[data-hides-say-hello]')
+    const check = () => {
+      setOwnButtonInView([...own].some(el => {
+        const r = el.getBoundingClientRect()
+        return r.bottom > 0 && r.top < window.innerHeight
+      }))
+      if (!hero) return setHeroFillsScreen(false)
+      const r = hero.getBoundingClientRect()
+      // 1px tolerance for rounding on high-density screens
+      setHeroFillsScreen(r.top >= -1 && r.bottom >= window.innerHeight - 1)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [pathname])
+
+  return (
+    <Link
+      to="/contact"
+      className={`say-hello-sticky${visible ? ' is-visible' : ''}`}
+      aria-hidden={!visible}
+      tabIndex={visible ? undefined : -1}
+    >
+      Say hello
+    </Link>
+  )
+}

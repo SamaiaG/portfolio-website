@@ -1,0 +1,596 @@
+/* ---------- Room objects ----------
+   left/top in % of the stage, sizes in --u (see scene.css). */
+
+/* Window */
+.window {
+  left: 60.67%;
+  top: 15%;
+  width: calc(21 * var(--u));
+  height: calc(27 * var(--u));
+  border: calc(1.2 * var(--u)) solid #fffaf2;
+  border-radius: calc(10.5 * var(--u)) calc(10.5 * var(--u)) calc(0.6 * var(--u)) calc(0.6 * var(--u));
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+}
+/* inner pane clips the clouds, so the label can sit outside the window */
+.window-pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(9.3 * var(--u)) calc(9.3 * var(--u)) 0 0;
+}
+/* the view: Köln skyline with the cathedral, in front of the clouds */
+.skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.skyline .city { fill: var(--city); }
+.skyline .cathedral { fill: var(--cathedral); }
+/* window bars */
+.window-pane::before,
+.window-pane::after {
+  content: '';
+  position: absolute;
+  background: #fffaf2;
+  z-index: 2;
+}
+.window-pane::before {
+  width: calc(0.8 * var(--u));
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 0.4 * var(--u));
+}
+.window-pane::after {
+  height: calc(0.8 * var(--u));
+  left: 0;
+  right: 0;
+  top: 55%;
+}
+.window-sill {
+  left: 60%;
+  top: 41.6%;
+  width: calc(24 * var(--u));
+  height: calc(1.6 * var(--u));
+  border-radius: calc(0.4 * var(--u));
+  background: #efe1cb;
+  box-shadow: 0 calc(0.6 * var(--u)) calc(0.8 * var(--u)) rgba(120, 90, 60, 0.15);
+}
+
+.cloud {
+  position: absolute;
+  width: calc(7 * var(--u));
+  height: calc(2.4 * var(--u));
+  background: white;
+  border-radius: calc(2 * var(--u));
+  opacity: var(--cloud);
+  animation: drift 40s linear infinite;
+}
+.cloud::before {
+  content: '';
+  position: absolute;
+  width: calc(3.4 * var(--u));
+  height: calc(3.4 * var(--u));
+  border-radius: 50%;
+  background: white;
+  top: calc(-1.6 * var(--u));
+  left: calc(1.4 * var(--u));
+}
+.c1 {
+  top: calc(6 * var(--u));
+}
+.c2 {
+  top: calc(14 * var(--u));
+  transform: scale(0.7);
+  animation-duration: 55s;
+  animation-delay: -25s;
+}
+
+.curtain-rod {
+  left: 58.89%;
+  top: 12.5%;
+  width: calc(29 * var(--u));
+  height: calc(0.8 * var(--u));
+  border-radius: calc(0.4 * var(--u));
+  background: #8a6a4f;
+}
+/* Curtains hang inside the window link (positions relative to the window).
+   Closed they cover the sides of the window; on hover / focus they open. */
+.curtain {
+  position: absolute;
+  z-index: 3; /* in front of the pane and the bars */
+  top: calc(-3.2 * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(31 * var(--u));
+  background: var(--curtain);
+  border-radius: 0 0 40% 40% / 0 0 6% 6%;
+  /* soft folds */
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0 calc(0.8 * var(--u)),
+    rgba(0, 0, 0, 0.05) calc(0.8 * var(--u)) calc(1.6 * var(--u))
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.cu1 {
+  left: calc(-1.7 * var(--u));
+}
+.cu2 {
+  left: calc(13.3 * var(--u));
+}
+.curtain {
+  transition: translate 0.6s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+/* The window itself stays still; the curtains slide apart instead */
+.obj.window:hover,
+.obj.window:focus-visible {
+  translate: none; /* overrides the lift from interactive.css */
+}
+.window:hover .cu1,
+.window:focus-visible .cu1 {
+  translate: calc(-4 * var(--u)) 0;
+}
+.window:hover .cu2,
+.window:focus-visible .cu2 {
+  translate: calc(4 * var(--u)) 0;
+}
+
+/* ---------- Corkboard (right wall) ----------
+   CV and LinkedIn are links; the Germany flag is decoration.
+   Items are positioned inside the board; the drawings are tilted,
+   the links themselves are not, so the labels stay straight. */
+.board {
+  left: 74.22%;   /* 167u: mirrors the gallery on the left wall */
+  top: 50%;
+  width: calc(30 * var(--u));
+  height: calc(20 * var(--u));
+  border: calc(1.2 * var(--u)) solid var(--wood-frame);
+  border-radius: calc(0.6 * var(--u));
+  background-color: #c9a27a;
+  /* cork texture */
+  background-image:
+    radial-gradient(#b48a62 calc(0.25 * var(--u)), transparent calc(0.35 * var(--u))),
+    radial-gradient(#d8b690 calc(0.2 * var(--u)), transparent calc(0.3 * var(--u)));
+  background-size: calc(2.2 * var(--u)) calc(2.2 * var(--u)), calc(3.1 * var(--u)) calc(3.1 * var(--u));
+  background-position: 0 0, calc(1.1 * var(--u)) calc(0.7 * var(--u));
+  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+}
+.board > * {
+  position: absolute;
+}
+.board-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(0.4 * var(--u)) rgba(60, 40, 20, 0.25));
+}
+
+/* CV sheet */
+.board-cv {
+  left: calc(2.4 * var(--u));
+  top: calc(4.6 * var(--u));
+  width: calc(11.5 * var(--u));
+  height: calc(8 * var(--u));
+}
+.board-cv .board-art { transform: rotate(-4deg); }
+.paper { fill: #fdfcf9; }
+.cv-line { fill: #e4dbcf; }
+
+/* Germany flag, pinned at one corner */
+.board-flag {
+  left: calc(16 * var(--u));
+  top: calc(2.2 * var(--u));
+  width: calc(9 * var(--u));
+  height: calc(6.1 * var(--u));
+}
+.board-flag .board-art { transform: rotate(5deg); }
+.flag-black { fill: #262626; }
+.flag-red { fill: #c8372d; }
+.flag-gold { fill: #e6b93a; }
+
+/* LinkedIn note */
+.board-linkedin {
+  left: calc(18 * var(--u));
+  top: calc(9.4 * var(--u));
+  width: calc(7.5 * var(--u));
+  height: calc(7.5 * var(--u));
+}
+.board-linkedin .board-art { transform: rotate(3deg); }
+.linkedin-box { fill: #0a66c2; }
+.linkedin-mark { fill: #ffffff; }
+.linkedin-stroke { fill: none; stroke: #ffffff; stroke-width: 5.5; }
+
+/* push pins */
+.pin { fill: var(--wine); }
+.pin--sage { fill: var(--sage); }
+.pin-shine { fill: #ffffff; opacity: 0.6; }
+
+/* ---------- Gallery wall ----------
+   Three frames, one per featured project: a tall one on the left
+   (Tierheim) and two equally tall ones stacked on the right
+   (Side By Side above Pentis).
+   Each frame is a link to its case study; it shows the project's picture
+   (data-frame-img), or a small inline SVG until that has loaded. */
+.gallery {
+  --cell: calc(9 * var(--u));
+  left: 12.44%;
+  top: 12%;
+  display: grid;
+  --gap: calc(1.5 * var(--u));
+  grid-template-columns: repeat(3, var(--cell));
+  /* two equal rows (Side By Side above Pentis), same total height as 3 cells */
+  grid-template-rows: repeat(2, calc((3 * var(--cell) + var(--gap)) / 2));
+  gap: var(--gap);
+}
+
+.frame {
+  position: relative;
+  border: calc(1 * var(--u)) solid var(--wood-frame);
+  background: #fdf6ea;
+  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+}
+.frame-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 10%;
+}
+.frame-art svg {
+  display: block; /* scales to fit the frame, centred (preserveAspectRatio: meet) */
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* A project picture (data-frame-img): shown whole inside the frame,
+   centred, with the frame's padding around it (the pictures are
+   illustrations on a transparent background, so nothing is cropped) */
+.frame-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.frame--tierheim.has-img .frame-art { padding: 6%; }
+.frame--sidebyside.has-img .frame-art { padding: 4%; }
+.frame--pentis.has-img .frame-art { padding: 6%; }
+
+/* Tierheim Helenenhof: tall, left */
+.frame--tierheim {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  height: calc(2 * var(--cell) + var(--gap)); /* same height as before */
+}
+.frame--tierheim .paw { fill: var(--sage); }
+
+/* Side By Side: top right */
+.frame--sidebyside {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+.frame--sidebyside .frame-art { padding: 3% 6%; }
+.frame--sidebyside .card-a { fill: #c27a55; }
+.frame--sidebyside .card-b { fill: var(--sage); }
+.frame--sidebyside .card-line { fill: #fdf6ea; opacity: 0.75; }
+
+/* Pentis: bottom right, same height as Side By Side */
+.frame--pentis {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+}
+.frame--pentis .frame-art { padding: 14%; }
+.frame--pentis .piece-p { fill: var(--wine); }
+.frame--pentis .piece-l { fill: var(--mustard); }
+.frame--pentis .piece-t { fill: var(--sage); }
+
+
+/* Shelf with books, a camera and a globe */
+.shelf {
+  left: 26.67%;
+  top: 46%;
+  width: calc(31 * var(--u));
+  height: calc(1.4 * var(--u));
+  border-radius: calc(0.3 * var(--u));
+  background: var(--wood-shelf);
+  box-shadow: 0 calc(0.8 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+}
+/* Row standing on the shelf: books, camera, globe (each its own link) */
+.shelf-items {
+  left: 27.56%;
+  /* stands on the shelf (top 46%). Placed with bottom instead of a
+     transform, so it doesn't trap its items below the night overlay */
+  bottom: 54%;
+  display: flex;
+  align-items: flex-end;
+}
+.shelf-items > .obj {
+  position: relative;
+}
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(0.3 * var(--u));
+}
+.shelf-camera {
+  margin-left: calc(1.5 * var(--u));
+}
+.shelf-globe {
+  margin-left: calc(1.2 * var(--u));
+}
+.book {
+  width: calc(2.4 * var(--u));
+  border-radius: calc(0.3 * var(--u));
+}
+.bk1 {
+  height: calc(9 * var(--u));
+  background: var(--wine);
+}
+.bk2 {
+  height: calc(10 * var(--u));
+  width: calc(2.8 * var(--u));
+  background: var(--sage);
+}
+.bk3 {
+  height: calc(8 * var(--u));
+  background: var(--mustard);
+}
+.bk4 {
+  height: calc(9 * var(--u));
+  background: #434040;
+  transform: rotate(14deg);
+  transform-origin: bottom right;
+  margin-left: calc(1.6 * var(--u));
+}
+/* Camera (photography) */
+.camera {
+  display: block;
+  width: calc(6.5 * var(--u));
+  height: calc(5 * var(--u));
+}
+.camera-body,
+.camera-top { fill: #434040; }
+.camera-band { fill: var(--wine); }
+.camera-flash { fill: var(--mustard); }
+.camera-ring { fill: #e6e5e4; }
+.camera-glass { fill: #2e2a35; }
+.camera-shine { fill: #fdf6ea; opacity: 0.8; }
+
+/* Globe (languages, moving countries) */
+.globe {
+  display: block;
+  width: calc(6.25 * var(--u));
+  height: calc(8 * var(--u));
+}
+.globe-sea { fill: #a9d8ee; }
+.globe-land { fill: var(--sage); }
+.globe-arc { fill: none; stroke: #8a6a4f; stroke-width: 2.5; stroke-linecap: round; }
+.globe-stand { fill: #8a6a4f; }
+
+/* ---------- Desk and desk objects ---------- */
+.table {
+  width: calc(100 * var(--u));
+  height: calc(5 * var(--u));
+  background-color: var(--desk);
+  position: relative;
+  top: calc(12 * var(--u));
+}
+
+.on-table {
+  width: calc(100 * var(--u));
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  position: relative;
+}
+
+.laptop {
+  width: calc(34 * var(--u));
+  height: calc(21 * var(--u));
+  border-radius: 10%;
+  background-color: #d9d9d9;
+  z-index: 2;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  z-index: 5;
+}
+.logo::before {
+  content: '';
+  display: block;
+  width: calc(2.5 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  top: -33%;
+  left: 8%;
+  z-index: 5;
+}
+.logo::after {
+  content: '';
+  display: block;
+  width: calc(1.2 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50% 0 50% 0;
+  background: #fcfcfc;
+  position: absolute;
+  top: -103%;
+  left: 18%;
+  z-index: 5;
+  transform: rotate(-45deg);
+}
+.bite {
+  display: block;
+  width: calc(1 * var(--u));
+  height: calc(1.2 * var(--u));
+  border-radius: 50%;
+  background: #d9d9d9;
+  position: relative;
+  z-index: 5;
+  top: -50%;
+  left: 80%;
+}
+
+/* Coffee mug: white, tapered */
+.mug {
+  position: absolute;
+  right: 20%;
+}
+.mug-art {
+  display: block;
+  width: calc(8 * var(--u));
+  height: calc(7.06 * var(--u)); /* viewBox trimmed so the cup stands on the desk */
+}
+.mug-body,
+.mug-rim { fill: #fdfcf9; stroke: #E7DCCF; stroke-width: 1.5; }
+.mug-coffee { fill: #6b4a35; }
+.mug-handle-line { fill: none; stroke: #E7DCCF; stroke-width: 8.5; stroke-linecap: round; }
+.mug-handle { fill: none; stroke: #fdfcf9; stroke-width: 5.5; stroke-linecap: round; }
+
+/* Sketchbook: links to the Explorations page (CSS illustrations) */
+.sketchbook {
+  position: absolute;
+  right: 6%;
+}
+.sketchbook-art {
+  display: block;
+  width: calc(12 * var(--u));
+  height: calc(3.71 * var(--u)); /* viewBox trimmed so the book lies on the desk */
+  overflow: visible;
+}
+.sketchbook-shadow { fill: rgba(60, 40, 20, 0.18); }
+.sketchbook-cover { fill: var(--sage); }
+.sketchbook-pages { fill: #fdfcf9; }
+.sketchbook-page-lines { fill: none; stroke: #e4dbcf; stroke-width: 0.8; }
+.sketchbook-label { fill: #fdfcf9; }
+.sketchbook-spiral path { fill: none; stroke: #6f6f74; stroke-width: 1.6; stroke-linecap: round; }
+.sketchbook-pencil path { fill: var(--mustard); }
+.sketchbook-pencil .sketchbook-pencil-end { fill: var(--wine); }
+.sketchbook-pencil .sketchbook-pencil-tip { fill: #e9d3b5; }
+
+.lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  left: 10%;
+}
+.lamp-base {
+  width: calc(9 * var(--u));
+  height: calc(1 * var(--u));
+  border-radius: 10%;
+  background: #8a8a8f;
+  z-index: 6;
+}
+.lamp-leg {
+  width: calc(1 * var(--u));
+  height: calc(7 * var(--u));
+  background-color: #8a8a8f;
+}
+.lamp-head {
+  width: calc(12 * var(--u));
+  height: calc(8 * var(--u));
+  background-color: var(--sage);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+/* pull cord: the visible switch, hanging from the shade */
+.lamp-cord {
+  position: absolute;
+  top: calc(7.8 * var(--u));
+  left: calc(50% + 3.6 * var(--u));
+  width: calc(0.3 * var(--u));
+  height: calc(3.6 * var(--u));
+  background: #8a8a8f;
+  transform-origin: top center;
+}
+.lamp-cord::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(-0.9 * var(--u));
+  width: calc(1.2 * var(--u));
+  height: calc(1.4 * var(--u));
+  translate: -50% 0;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--mustard);
+}
+
+/* Lamp: no lift on hover / focus; it shakes a little and the cord swings */
+.lamp {
+  transform-origin: 50% 100%;
+}
+.obj.lamp:hover,
+.obj.lamp:focus-visible {
+  translate: none; /* overrides the lift from interactive.css */
+  animation: lamp-shake 0.6s ease-in-out;
+}
+.obj.lamp:hover .lamp-cord,
+.obj.lamp:focus-visible .lamp-cord {
+  animation: cord-swing 0.9s ease-in-out;
+}
+
+/* ---------- Night details ---------- */
+
+/* Moon in the window (behind the skyline) */
+.moon {
+  position: absolute;
+  top: calc(3 * var(--u));
+  left: calc(3.2 * var(--u));
+  width: calc(3.6 * var(--u));
+  height: calc(3.6 * var(--u));
+  border-radius: 50%;
+  background: #F4ECD6;
+  box-shadow: 0 0 calc(2 * var(--u)) rgba(244, 236, 214, 0.55);
+  opacity: var(--moon);
+}
+
+/* Lit windows in the skyline buildings */
+.skyline .lit {
+  fill: #F7D27A;
+  opacity: var(--moon);
+}
+
+/* Lamp light: a warm circle around the lamp and a cone onto the desk.
+   Anchored at the lamp's centre, on the desk surface. Drawn behind the girl
+   and the desk, above the wall and its night overlay. */
+.lamp-light {
+  position: absolute;
+  bottom: 0;
+  left: calc(10% + 6 * var(--u)); /* lamp: left 10%, 12u wide */
+  width: 0;
+  height: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--lamp-on);
+}
+.lamp-light__glow {
+  position: absolute;
+  left: calc(-32 * var(--u));
+  top: calc(-40 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(252, 231, 166, 0.3), rgba(252, 231, 166, 0));
+}
+.lamp-light__cone {
+  position: absolute;
+  left: calc(-12 * var(--u));
+  top: calc(-8.2 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(8.4 * var(--u));
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgba(252, 231, 166, 0.6), rgba(252, 231, 166, 0.15));
+}

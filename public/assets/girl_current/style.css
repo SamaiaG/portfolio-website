@@ -1,0 +1,698 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Soft warm glow on the wall behind the girl */
+.background {
+  width: 90vmin;
+  height: 65vmin;
+  background: radial-gradient(closest-side, rgba(255, 214, 120, 0.55), rgba(255, 214, 120, 0));
+  z-index: -4;
+  position: relative;
+}
+
+/* ---------- Room ----------
+   Everything is placed relative to the screen center (50%),
+   in vmin, so it lines up with the girl and the table. */
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  background-color: #f3e6d4;
+  /* subtle dotted wallpaper */
+  background-image: radial-gradient(#e7d4bb 0.35vmin, transparent 0.45vmin);
+  background-size: 5vmin 5vmin;
+}
+.room > div {
+  position: absolute;
+}
+
+.floor {
+  left: 0;
+  right: 0;
+  top: calc(50% + 36vmin);
+  bottom: 0;
+  border-top: 1.2vmin solid #fbf4ea; /* skirting board */
+  background: repeating-linear-gradient(
+    90deg,
+    #a87b58 0 14vmin,
+    #96694a 14vmin 14.4vmin
+  );
+}
+
+/* Window */
+.window {
+  left: calc(50% + 24vmin);
+  top: calc(50% - 35vmin);
+  width: 21vmin;
+  height: 27vmin;
+  border: 1.2vmin solid #fffaf2;
+  border-radius: 10.5vmin 10.5vmin 0.6vmin 0.6vmin;
+  background: linear-gradient(#a9d8ee, #e6f5fb);
+  overflow: hidden;
+}
+/* window bars */
+.window::before,
+.window::after {
+  content: '';
+  position: absolute;
+  background: #fffaf2;
+  z-index: 2;
+}
+.window::before {
+  width: 0.8vmin;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 0.4vmin);
+}
+.window::after {
+  height: 0.8vmin;
+  left: 0;
+  right: 0;
+  top: 55%;
+}
+.window-sill {
+  left: calc(50% + 22.5vmin);
+  top: calc(50% - 8.4vmin);
+  width: 24vmin;
+  height: 1.6vmin;
+  border-radius: 0.4vmin;
+  background: #efe1cb;
+  box-shadow: 0 0.6vmin 0.8vmin rgba(120, 90, 60, 0.15);
+}
+
+.cloud {
+  position: absolute;
+  width: 7vmin;
+  height: 2.4vmin;
+  background: white;
+  border-radius: 2vmin;
+  opacity: 0.9;
+  animation: drift 40s linear infinite;
+}
+.cloud::before {
+  content: '';
+  position: absolute;
+  width: 3.4vmin;
+  height: 3.4vmin;
+  border-radius: 50%;
+  background: white;
+  top: -1.6vmin;
+  left: 1.4vmin;
+}
+.c1 {
+  top: 6vmin;
+}
+.c2 {
+  top: 14vmin;
+  transform: scale(0.7);
+  animation-duration: 55s;
+  animation-delay: -25s;
+}
+@keyframes drift {
+  from {
+    translate: -9vmin 0;
+  }
+  to {
+    translate: 22vmin 0;
+  }
+}
+
+.curtain-rod {
+  left: calc(50% + 20vmin);
+  top: calc(50% - 37.5vmin);
+  width: 29vmin;
+  height: 0.8vmin;
+  border-radius: 0.4vmin;
+  background: #8a6a4f;
+}
+.curtain {
+  top: calc(50% - 37vmin);
+  width: 5vmin;
+  height: 31vmin;
+  background: #e2c45a;
+  border-radius: 0 0 40% 40% / 0 0 6% 6%;
+  /* soft folds */
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0 0.8vmin,
+    rgba(0, 0, 0, 0.05) 0.8vmin 1.6vmin
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.cu1 {
+  left: calc(50% + 21vmin);
+}
+.cu2 {
+  left: calc(50% + 43.5vmin);
+}
+
+/* Framed picture */
+.picture {
+  left: calc(50% - 42vmin);
+  top: calc(50% - 38vmin);
+  width: 14vmin;
+  height: 17vmin;
+  border: 1vmin solid #9c6b4a;
+  background: #fdf6ea;
+  overflow: hidden;
+  box-shadow: 0 0.6vmin 1vmin rgba(120, 90, 60, 0.2);
+}
+.sun {
+  position: absolute;
+  width: 4vmin;
+  height: 4vmin;
+  border-radius: 50%;
+  background: #dbb426;
+  top: 2.5vmin;
+  right: 2vmin;
+}
+.mountain {
+  position: absolute;
+  bottom: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.m1 {
+  width: 11vmin;
+  height: 9vmin;
+  left: -1vmin;
+  background: #7b9283;
+}
+.m2 {
+  width: 10vmin;
+  height: 6vmin;
+  right: -2vmin;
+  background: #8c4646;
+  opacity: 0.85;
+}
+
+/* Shelf with books and a plant */
+.shelf {
+  left: calc(50% - 47vmin);
+  top: calc(50% - 4vmin);
+  width: 23vmin;
+  height: 1.4vmin;
+  border-radius: 0.3vmin;
+  background: #9c6b4a;
+  box-shadow: 0 0.8vmin 1vmin rgba(120, 90, 60, 0.2);
+}
+.books {
+  left: calc(50% - 45vmin);
+  top: calc(50% - 4vmin);
+  transform: translateY(-100%);
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3vmin;
+}
+.book {
+  width: 2.4vmin;
+  border-radius: 0.3vmin;
+}
+.bk1 {
+  height: 9vmin;
+  background: #8c4646;
+}
+.bk2 {
+  height: 10vmin;
+  width: 2.8vmin;
+  background: #7b9283;
+}
+.bk3 {
+  height: 8vmin;
+  background: #dbb426;
+}
+.bk4 {
+  height: 9vmin;
+  background: #434040;
+  transform: rotate(14deg);
+  transform-origin: bottom right;
+  margin-left: 1.6vmin;
+}
+.plant {
+  position: relative;
+  width: 5vmin;
+  height: 9vmin;
+  margin-left: 3vmin;
+}
+.pot {
+  position: absolute;
+  bottom: 0;
+  width: 5vmin;
+  height: 4vmin;
+  background: #c27a55;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+}
+.leaf {
+  position: absolute;
+  width: 2.4vmin;
+  height: 5vmin;
+  background: #6f8b77;
+  border-radius: 50%;
+  bottom: 3vmin;
+  left: 1.3vmin;
+  transform-origin: bottom center;
+}
+.lf1 {
+  transform: rotate(-35deg);
+}
+.lf2 {
+  height: 6vmin;
+  background: #7b9283;
+}
+.lf3 {
+  transform: rotate(35deg);
+}
+.girl {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  align-items: center;
+}
+/* The hair lives inside .head, so face + hair tilt together.
+   The head pivots near the chin, like turning on the neck. */
+.head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 95%;
+  transform: translate(var(--hx, 0), var(--hy, 0)) rotate(var(--tilt, 0deg));
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+.face {
+  width: 28vmin;
+  height: 25vmin;
+  background: #fcead5;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 15%;
+  position: relative;
+}
+
+.eyes,
+.eyebrows,
+.blushes {
+  display: flex;
+  width: 60%;
+  justify-content: space-around;
+  align-items: center;
+}
+.eye {
+  width: 4.2vmin;
+  height: 5.5vmin;
+  border-radius: 50% 50% 5% 25%;
+  background-color: white;
+  box-shadow: 0 -5px 5px #eed3d9;
+  overflow: hidden;
+}
+
+.iris {
+  width: 3vmin;
+  height: 3vmin;
+  background: #434040;
+  border-radius: 50%;
+  position: relative;
+  top: 45%;
+  left: 16%;
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition: transform 0.1s ease-out, top 0.3s;
+}
+.light {
+  position: relative;
+  width: 1vmin;
+  height: 1vmin;
+  background: white;
+  border-radius: 50%;
+  top: 10%;
+  left: 10%;
+}
+
+.e2 {
+  transform: scaleX(-1);
+}
+.l2 {
+  left: 61%;
+}
+
+.eyebrow {
+  width: 7vmin;
+  height: 2vmin;
+  border-radius: 50%/1vmin;
+  border: solid 0.6vmin;
+  border-color: #713d0e transparent transparent transparent;
+}
+.blush {
+  width: 8vmin;
+  height: 2vmin;
+  border-radius: 50%;
+  background: #fbc0c0;
+  box-shadow: 0 0 0.62rem #fbc0c0;
+  filter: blur(4px);
+  opacity: 0.66;
+}
+.nose {
+  width: 2.4vmin;
+  height: 2.4vmin;
+  border-radius: 50%;
+  border: solid 0.5vmin;
+  border-color: #caa482 #caa482 #caa482 transparent;
+  transform: rotate(-30deg);
+  opacity: 0.8;
+}
+.mouth {
+  width: 7vmin;
+  height: 6.5vmin;
+  border-radius: 50%;
+  border: solid 0.5vmin;
+  border-color: transparent transparent transparent #caa482;
+  transform: rotate(-45deg);
+  opacity: 0.8;
+  position: relative;
+  top: -6%;
+}
+
+.hair {
+  position: absolute;
+  top: -6.6vmin;
+}
+
+.hair-front {
+  display: flex;
+  gap: 20%;
+  position: relative;
+  left: 6.5%;
+}
+.front {
+  width: 13vmin;
+  height: 27vmin;
+  background: #713d0e;
+  border-radius: 130% 0 130% 0;
+  transform: rotate(30deg);
+}
+.f2 {
+  transform: scaleX(-1) rotate(30deg);
+}
+.hair-back {
+  width: 40vmin;
+  height: 34vmin;
+  border-radius: 50% 50% 0 0;
+  background: #713d0e;
+  position: relative;
+  top: -20vmin;
+  z-index: -1;
+}
+.hair-back::after {
+  content: '';
+  display: block;
+  position: relative;
+  width: 40vmin;
+  height: 7vmin;
+  background: #713d0e;
+  top: 95%;
+  border-radius: 0 0 50% 50%;
+  clip-path: polygon(
+    0% 100%,
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    94% 100%,
+    93% 20%,
+    91% 100%,
+    88% 100%,
+    86% 40%,
+    82% 159%,
+    13% 100%,
+    11% 50%,
+    9% 100%
+  );
+}
+
+.neck {
+  width: 6vmin;
+  height: 8vmin;
+  background: #fcead5;
+  position: relative;
+  top: -1vmin;
+}
+
+.body {
+  width: 28vmin;
+  height: 34vmin;
+  background: #8c4646;
+  border-radius: 50%;
+  position: absolute;
+  top: 85%;
+}
+
+.body::before , .body::after{
+  content: '';
+  display: block;
+  width: 1vmin;
+  height: 1vmin;
+  background: #e6e5e4;
+  border-radius: 50%;
+  position: relative;
+  top: 2vmin;
+  left: 13.5vmin;
+}
+.body::after {
+  top: 5vmin;
+}
+.table {
+  width: 100vmin;
+  height: 5vmin;
+  background-color: #c6b09c;
+  position: relative;
+  top: 12vmin;
+}
+
+.on-table {
+  width: 100vmin;
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  position: relative;
+}
+
+.laptop {
+  width: 34vmin;
+  height: 21vmin;
+  border-radius: 10%;
+  background-color: #d9d9d9;
+  z-index: 2;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shirt-neck {
+  width: 3.4vmin;
+  height: 3vmin;
+  background: white;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: absolute;
+  transform: rotate(192deg);
+  left: 37%;
+  top: -1%;
+}
+.s2 {
+  transform: scaleY(-1) rotate(12deg);
+  left: 51%;
+  top: -1%;
+}
+
+.logo {
+  width: 3vmin;
+  height: 3vmin;
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  z-index: 5;
+}
+.logo::before {
+  content: '';
+  display: block;
+  width: 2.5vmin;
+  height: 2.5vmin;
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  top: -33%;
+  left: 8%;
+  z-index: 5;
+}
+.logo::after {
+  content: '';
+  display: block;
+  width: 1.2vmin;
+  height: 2.5vmin;
+  border-radius: 50% 0 50% 0;
+  background: #fcfcfc;
+  position: absolute;
+  top: -103%;
+  left: 18%;
+  z-index: 5;
+  transform: rotate(-45deg);
+}
+.bite {
+  width: 1vmin;
+  height: 1.2vmin;
+  border-radius: 50%;
+  background: #d9d9d9;
+  position: relative;
+  z-index: 5;
+  top: -50%;
+  left: 80%;
+}
+
+.tee {
+  position: absolute;
+  right: 20%;
+}
+.glass {
+  position: relative;
+  width: 6vmin;
+  height: 10vmin;
+
+  border-radius: 0 0 1.5vmin 1.5vmin;
+
+  background: rgba(121, 212, 254, 0.6);
+  backdrop-filter: blur(2px);
+
+}
+
+
+.lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  left: 10%;
+}
+
+.lamp-base {
+  width: 9vmin;
+  height: 1vmin;
+  border-radius: 10%;
+  background: #8a8a8f;
+  z-index: 6;
+}
+
+.lamp-leg {
+  width: 1vmin;
+  height: 10vmin;
+  background-color: #8a8a8f;
+  position: relative;
+  top: 8vmin;
+}
+
+.lamp-head {
+  width: 12vmin;
+  height: 8vmin;
+  background-color: #7b9283;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  position: relative;
+  top: -7vmin;
+  z-index: 9;
+}
+
+.petals {
+  position: relative;
+  top: -16.5vmin;
+  left: -50%;
+}
+.petal {
+  width: 3.6vmin;
+  height: 6.4vmin;
+  border-radius: 50%;
+  background-color: #c5425f;
+  position: absolute;
+  z-index: 8;
+  top: 0;
+}
+.petal.p1 {
+  top: 0;
+  left: 9.4vmin;
+}
+.petal.p2 {
+  top: 1vmin;
+  left: 12vmin;
+  transform: rotate(41deg);
+}
+.petal.p3 {
+  top: 4vmin;
+  left: 12vmin;
+  transform: rotate(105deg);
+}
+.petal.p4 {
+  top: 5vmin;
+  left: 9vmin;
+  transform: rotate(190deg);
+}
+.petal.p5 {
+  top: 1.8vmin;
+  left: 7.5vmin;
+  transform: rotate(112deg);
+}
+
+@keyframes hi {
+  0%,
+  100% {
+    top: 45%;
+  }
+  50% {
+    top: 35%;
+  }
+}
+@keyframes cheeks {
+  0%,
+  100% {
+    filter: blur(6px);
+    opacity: 0.66;
+  }
+  50% {
+    filter: blur(3px);
+    opacity: 0.88;
+  }
+}
+@keyframes smile {
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+.girl:hover .blush {
+  animation: cheeks 3s infinite;
+}
+.girl:hover .iris {
+  top: 35%;
+}
+.girl:hover .mouth {
+  animation: smile 3s forwards;
+}
+

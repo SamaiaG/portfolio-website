@@ -1,0 +1,212 @@
+/* ---------- Stage ----------
+   The room is drawn on a 225 × 100 grid (1440 × 640 at desktop).
+   --u is one grid unit: 1% of the stage height, or 1/225 of its width.
+   Positions use %, sizes use --u (based on cqw), so the whole room
+   scales together as one piece. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F6ECDF; /* --bg (body is outside .scene-wrap) */
+}
+html.dark body {
+  background: #1C1613;
+}
+
+/* Day/night switch: colours fade over ~0.5s, only while switching
+   (js/scene.js adds the class; skipped under prefers-reduced-motion) */
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease,
+              fill 0.5s ease, opacity 0.5s ease !important;
+}
+
+/* ---------- Full-page hero ----------
+   .scene-wrap fills the whole viewport.
+   .scene-backdrop paints wall + floor edge to edge.
+   .scene (the drawn room) keeps its 225 × 100 proportions, is scaled to the
+   largest size that fits ("contain") and centred. The backdrop uses the same
+   unit and offsets, so wallpaper dots and floorboards line up with the room. */
+.scene-wrap {
+  /* UI tokens (design system; dark values below) */
+  --bg: #F6ECDF;
+  --surface: #FFFDF8;     /* labels, hint pill */
+  --text: #2E2420;
+  --text-2: #6B5248;
+  --accent: #8C4A4A;      /* links, buttons, dots */
+  --accent-h: #6E3333;
+  --on-accent: #FFFFFF;
+  --tint: #F1E3E0;
+  --line: #E7DCCF;
+
+  /* Object colours: the same in both modes (things in the room) */
+  --wine: #8C4A4A;
+  --rose: #C08F8F;
+  --wood-frame: #9C6B4E;
+  --wood-shelf: #A0704F;
+  --sage: #7F9583;
+  --mustard: #E0B83A;
+  --curtain: #E6C766;
+
+  /* Room surfaces: swapped at night */
+  --wall: #F3E6D6;
+  --wall-dot: #E7D4BB;
+  --wood-floor: #A87B5A;
+  --floor-line: #96694A;
+  --baseboard: #FBF4EA;
+  --desk: #C6B09C;
+  --sky-top: #A9D8EE;
+  --sky-bottom: #E6F5FB;
+  --sky: #BFE0F2;
+  --city: #9DB7C7;
+  --cathedral: #7E97A8;
+  --cloud: 0.9;     /* cloud opacity */
+  --glow: 1;        /* warm glow behind the girl */
+  --shade: 0;       /* dark overlay over the wall */
+  --moon: 0;        /* moon + lit windows */
+  --lamp-on: 0;     /* lamp light circle + cone */
+
+  position: relative;
+  width: 100%;
+  height: 100vh;   /* fallback */
+  height: 100svh;  /* full height on mobile browsers too */
+  overflow: hidden;
+  container-type: size; /* cqw / cqh below refer to the viewport-sized wrap */
+  display: grid;
+  place-items: center;
+}
+
+.scene-backdrop {
+  --stage-w: min(100cqw, 225cqh);
+  --u: calc(var(--stage-w) / 225);
+  --stage-x: calc((100cqw - var(--stage-w)) / 2);
+  --stage-y: calc((100cqh - 100 * var(--u)) / 2);
+
+  position: absolute;
+  inset: 0;
+  background-color: var(--wall);
+  /* subtle dotted wallpaper, aligned with the room */
+  background-image: radial-gradient(var(--wall-dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
+  background-size: calc(5 * var(--u)) calc(5 * var(--u));
+  background-position: var(--stage-x) var(--stage-y);
+}
+
+.scene-backdrop .floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--stage-y) + 86 * var(--u));
+  bottom: 0;
+  border-top: calc(1.2 * var(--u)) solid var(--baseboard); /* skirting board */
+  background-color: var(--wood-floor);
+  background-image: linear-gradient(
+    90deg,
+    var(--wood-floor) 0 calc(14 * var(--u)),
+    var(--floor-line) calc(14 * var(--u)) calc(14.4 * var(--u))
+  );
+  background-size: calc(14.4 * var(--u)) 100%;
+  background-position: var(--stage-x) 0;
+}
+
+/* ---------- Stage (the drawn room) ----------
+   The room is drawn on a 225 × 100 grid (1440 × 640 at desktop).
+   --u is one grid unit: 1% of the stage height, or 1/225 of its width. */
+.scene {
+  --u: calc(100cqw / 225);
+
+  position: relative;
+  width: min(100cqw, 225cqh); /* contain: as big as fits in the viewport */
+  aspect-ratio: 1440 / 640;
+  container-type: inline-size; /* makes cqw inside refer to the stage */
+  isolation: isolate; /* keeps the negative z-indexes inside the stage */
+}
+
+.scene > * {
+  position: absolute;
+}
+
+/* ---------- Wall layer (transparent: the backdrop paints the wall) ---------- */
+.room {
+  inset: 0;
+  z-index: -10;
+}
+
+.room > * {
+  position: absolute;
+}
+
+/* ---------- Foreground: girl + desk ---------- */
+.canvas {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* this layer covers the whole stage: let clicks through to the wall objects */
+  pointer-events: none;
+}
+.canvas .obj,
+.canvas .girl {
+  pointer-events: auto;
+}
+
+/* Soft warm glow on the wall behind the girl */
+.background {
+  width: calc(90 * var(--u));
+  height: calc(65 * var(--u));
+  background: radial-gradient(closest-side, rgba(255, 214, 120, 0.55), rgba(255, 214, 120, 0));
+  opacity: var(--glow);
+  z-index: -4;
+  position: relative;
+}
+
+/* ---------- Night (lamp on) ----------
+   The room goes dark; the lamp lights the desk. The girl, the laptop and
+   the desk objects stay bright: she's sitting in the lamplight. */
+html.dark .scene-wrap {
+  --bg: #1C1613;
+  --surface: #2A221D;
+  --text: #F3E9DF;
+  --text-2: #C9B6A6;
+  --accent: #E8B4B4;
+  --accent-h: #F5CFCF;
+  --on-accent: #2A1414;
+  --tint: #3D2828;
+  --line: #3E332C;
+
+  --wall: #7A6656;
+  --wall-dot: #6E5A4B;
+  --wood-floor: #5E4431;
+  --floor-line: #4E3828;
+  --baseboard: #4A3D33;
+  --desk: #9C8670;
+  --sky-top: #24324B;
+  --sky-bottom: #2E3F5C;
+  --sky: #2E3F5C;
+  --city: #1F2B40;
+  --cathedral: #17202F;
+  --cloud: 0.25;
+  --glow: 0.45;
+  --shade: 0.42;
+  --moon: 1;
+  --lamp-on: 1;
+}
+
+/* Dark overlay over the wall and the wall objects: one layer inside the
+   room, stretched to the screen edges and down to the floor line, so the
+   floor (own night colours) and the girl + desk (drawn above) stay bright. */
+.night-shade {
+  position: absolute;
+  top: -100vh;
+  left: -100vw;
+  right: -100vw;
+  bottom: 14%; /* floor starts at 86% of the room */
+  background: #140F1A;
+  opacity: var(--shade);
+  pointer-events: none;
+  z-index: 40; /* above curtains and window bars; below dots/labels (50) and hovered objects (60) */
+}

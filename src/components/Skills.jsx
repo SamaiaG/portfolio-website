@@ -19,7 +19,7 @@ const dot = (
     width: '4px',
     height: '4px',
     borderRadius: '50%',
-    background: '#c08f8f',
+    background: 'var(--color-accent)',
     display: 'inline-block',
     opacity: 0.7,
     flexShrink: 0,
@@ -35,7 +35,7 @@ function Item({ label }) {
       fontSize: '12px',
       letterSpacing: '0.12em',
       textTransform: 'uppercase',
-      color: '#8C8690',
+      color: 'var(--color-text-muted)',
       flexShrink: 0,
       fontFamily: 'var(--font-heading)',
     }}>
@@ -52,9 +52,9 @@ export default function Skills() {
     <div style={{
       width: '100%',
       overflow: 'hidden',
-      borderTop: '1px solid rgba(46, 42, 53, 0.1)',
-      borderBottom: '1px solid rgba(46, 42, 53, 0.1)',
-      background: '#ffffff',
+      borderTop: '1px solid var(--color-border)',
+      borderBottom: '1px solid var(--color-border)',
+      background: 'var(--color-surface)',
       padding: '18px 0',
     }}>
       <div style={{

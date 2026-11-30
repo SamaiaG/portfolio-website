@@ -1,99 +1,33 @@
-import { useState } from 'react'
-
-const variants = {
-  primary: {
-    backgroundColor: 'rgb(46, 42, 53)',
-    color: 'rgb(240, 242, 244)',
-    border: 'none',
-  },
-  secondary: {
-    backgroundColor: 'rgb(240, 242, 244)',
-    color: 'rgb(46, 42, 53)',
-    border: '1px solid rgba(46, 42, 53, 0.1)',
-  },
-}
-
-const hoverIn = (e, variant) => {
-  if (variant === 'secondary') {
-    e.currentTarget.style.backgroundColor = 'white'
-    e.currentTarget.style.borderColor = 'rgb(21, 21, 31)'
-  } else {
-    e.currentTarget.style.opacity = '0.8'
-  }
-}
-
-const hoverOut = (e, variant) => {
-  if (variant === 'secondary') {
-    e.currentTarget.style.backgroundColor = variants.secondary.backgroundColor
-    e.currentTarget.style.borderColor = 'rgba(16, 15, 16, 0.1)'
-  } else {
-    e.currentTarget.style.opacity = '1'
-  }
-}
+import './button.css'
 
 function ArrowIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M6 12H19M19 12L13 6M19 12L13 18" />
     </svg>
   )
 }
 
-function ArrowButton({ hovered: cardHovered = false, onClick, href, target, rel }) {
-  const [selfHovered, setSelfHovered] = useState(false)
-  const active = cardHovered || selfHovered
-
-  const style = {
-    width: '36px',
-    height: '36px',
-    borderRadius: '100px',
-    border: `1px solid ${active ? 'rgb(46, 42, 53)' : 'rgba(46, 42, 53, 0.1)'}`,
-    backgroundColor: active ? 'rgb(46, 42, 53)' : 'transparent',
-    color: active ? 'rgb(240, 242, 244)' : 'rgb(46, 42, 53)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    cursor: 'pointer',
-    textDecoration: 'none',
-    transition: 'background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease',
-  }
-
-  const handlers = {
-    onMouseEnter: () => setSelfHovered(true),
-    onMouseLeave: () => setSelfHovered(false),
-  }
+/* Round arrow. With href / onClick it is a link / button;
+   without, it is decoration (e.g. inside a card that is already a link). */
+function ArrowButton({ hovered = false, onClick, href, target, rel, label }) {
+  const className = `sg-arrow${hovered ? ' is-active' : ''}`
 
   if (href) {
-    return <a href={href} target={target} rel={rel} style={style} {...handlers}><ArrowIcon /></a>
+    return <a href={href} target={target} rel={rel} className={className} aria-label={label}><ArrowIcon /></a>
   }
-
-  return <button onClick={onClick} style={style} {...handlers}><ArrowIcon /></button>
+  if (onClick) {
+    return <button type="button" onClick={onClick} className={className} aria-label={label}><ArrowIcon /></button>
+  }
+  return <span className={className} aria-hidden="true"><ArrowIcon /></span>
 }
 
-export default function Button({ variant = 'primary', href, target, rel, children, onClick, hovered, type, disabled, arrow, style: styleProp }) {
+export default function Button({ variant = 'primary', href, target, rel, children, onClick, hovered, type, disabled, arrow, label, style }) {
   if (variant === 'arrow') {
-    return <ArrowButton hovered={hovered} onClick={onClick} href={href} target={target} rel={rel} />
+    return <ArrowButton hovered={hovered} onClick={onClick} href={href} target={target} rel={rel} label={label} />
   }
 
-  const style = {
-    ...variants[variant],
-    borderRadius: '54px',
-    boxShadow: 'rgba(51, 51, 51, 0.1) 0px 2px 4px 0px',
-    fontFamily: '"DM Sans", sans-serif',
-    fontSize: '1.4rem',
-    fontWeight: 400,
-    padding: '14px 28px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    textDecoration: 'none',
-    opacity: disabled ? 0.6 : 1,
-    transition: 'opacity 0.2s, background-color 0.2s, border-color 0.2s',
-    ...styleProp,
-  }
-
+  const className = `sg-btn sg-btn--${variant}`
   const content = (
     <>
       {children}
@@ -103,14 +37,14 @@ export default function Button({ variant = 'primary', href, target, rel, childre
 
   if (href) {
     return (
-      <a href={href} target={target} rel={rel} className="sg-btn" style={style} onMouseEnter={e => hoverIn(e, variant)} onMouseLeave={e => hoverOut(e, variant)}>
+      <a href={href} target={target} rel={rel} className={className} style={style}>
         {content}
       </a>
     )
   }
 
   return (
-    <button type={type} disabled={disabled} onClick={onClick} className="sg-btn" style={style} onMouseEnter={e => !disabled && hoverIn(e, variant)} onMouseLeave={e => !disabled && hoverOut(e, variant)}>
+    <button type={type ?? 'button'} disabled={disabled} onClick={onClick} className={className} style={style}>
       {content}
     </button>
   )

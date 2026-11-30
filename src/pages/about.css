@@ -1,103 +1,416 @@
-.about-hero-row {
+/* ── Hero: back button, then one frame (text left, photo right) ── */
+/* height follows the content */
+.about-hero-section {
+  padding: 110px 0 32px;
   display: flex;
-  gap: 64px;
-  align-items: flex-end;
-  flex-wrap: wrap;
-}
-
-.about-hero-left  { flex: 1 1 500px; display: flex; flex-direction: column; gap: 24px; }
-.about-hero-photo { flex: 0 1 500px; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border); }
-
-.about-journey-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.about-approach-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  flex-direction: column;
   gap: 20px;
 }
+.about-hero-fade {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.about-hero-section .back-btn { align-self: flex-start; }
 
-.about-interest-tags {
+.about-hero-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); /* text 70%, photo 30% */
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  gap: 56px;
+  padding: 40px 48px;
+  border-radius: 20px;
+  background-color: var(--color-card);
+}
+.about-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.about-hero-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 5.5rem);
+  line-height: 1.1;
+  color: var(--color-text);
+}
+.about-hero-name em {
+  font-style: italic;
+  color: var(--color-accent-strong);
+}
+.about-hero-location {
+  border: 1px solid var(--color-border);
+  border-radius: 54px;
+  padding: 5px 14px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+.about-hero-desc {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+.about-hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 8px;
+}
+
+/* the photo in an arch frame: cream mat + thin outline,
+   a pink block offset behind it (bottom right) */
+.about-hero-photo {
+  align-self: center;
+  position: relative;
+  padding: 0 22px 22px 0; /* room for the offset block */
+  isolation: isolate;      /* keeps the block above the hero frame's background */
+}
+/* the offset block: same arch shape, moved down and right, behind the frame */
+.about-arch::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  transform: translate(var(--arch-offset, 22px), var(--arch-offset, 22px));
+  border-radius: inherit;
+  background-color: var(--color-accent-light);
+}
+.about-arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-left: auto;
+  padding: 10px;
+  border: 1px solid var(--color-border-strong);
+  /* round top: radius larger than half the width gives a full semicircle */
+  border-radius: 999px 999px 4px 4px;
+  background-color: var(--color-surface);
+}
+.about-arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 999px 999px 2px 2px;
+  /* the photo is a cut-out: a muted rose fill sits behind it */
+  background-color: #876666;
+}
+
+/* ── My path: the cards in one row, arrows between ── */
+.about-path-section {
+  padding: 80px 0;
+}
+.about-path {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
+  gap: 40px; /* room for the arrows */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-step {
+  --band: var(--color-sage);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px 22px 24px;
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--band);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+}
+/* band colour per card: green, (pink), yellow, blue, red */
+.about-step:nth-child(3) { --band: var(--color-mustard); }
+.about-step:nth-child(4) { --band: var(--color-blue); }
+.about-step:nth-child(5) { --band: var(--color-red); }
+.about-step--pink {
+  --band: var(--color-accent);
+  background-color: var(--color-accent-light);
+}
+/* Wide screens: every card shares the same rows (subgrid), so years,
+   and titles line up across the cards; the description follows
+   right below its title */
+@media (min-width: 1024px) {
+  .about-path {
+    grid-template-rows: repeat(2, auto);
+    row-gap: 0;
+  }
+  .about-step {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+    justify-items: start;
+  }
+  .about-step__years { grid-row: 1; }
+  .about-step__body  { grid-row: 2; }
+
+  /* the pink card is the exception: it doesn't follow the shared rows */
+  .about-step--pink {
+    display: flex;
+  }
+}
+
+/* Pink card: an in-between step, its content in the vertical middle
+   of the card, left-aligned */
+.about-step--pink {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* arrow to the next card */
+.about-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -31px;
+  transform: translateY(-50%);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  color: var(--color-accent-strong);
+}
+.about-step__years {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+/* title, description, tags: stacked under the year */
+.about-step__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.about-step__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+.about-step__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+}
+.about-step__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-step__tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 100px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+.about-step__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border-radius: 12px;
+}
+
+/* Narrower screens: the cards stack, arrows point down */
+@media (max-width: 1023px) {
+  .about-path {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .about-step:not(:last-child)::after {
+    content: '↓';
+    top: auto;
+    right: auto;
+    bottom: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* four principles in one row; two per row on tablets, one on phones */
+.about-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  .about-approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── The shelf: two columns in one frame ── */
+.about-shelf-section {
+  padding: 80px 0 100px;
+}
+.about-shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 20px;
+  background-color: var(--color-frame);
+}
+.about-shelf__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 48px 48px;
+}
+.about-shelf__col + .about-shelf__col {
+  border-left: 1px solid var(--color-border);
+}
+/* same style as "UX/UI designer | Germany" on the home page */
+/* spans both columns, so "Skills" and "Languages" start on the same line */
+.about-shelf__subtitle {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 48px 48px 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+/* targets of the room's shelf links (/about#skills, #languages, #hobbies):
+   stop below the fixed navbar, with "On my shelf" still in view */
+#skills, #languages, #hobbies {
+  scroll-margin-top: 160px;
+}
+.about-shelf__label {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+.about-shelf__label ~ .about-shelf__label {
+  margin-top: 28px;
+}
+.about-shelf__text {
+  margin: 32px 0 20px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.about-chips,
+.about-hobbies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* languages: two columns, filled top to bottom
+   (Romanian, Russian | German, English) */
+.about-chips--langs {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  column-gap: 10px;
+  row-gap: 10px;
+}
+.about-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 100px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+/* coloured skill tags */
+.about-chip--green,
+.about-chip--red,
+.about-chip--blue {
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.about-chip--green { background-color: var(--color-tag-dark-green); }
+.about-chip--red   { background-color: var(--color-tag-dark-red); }
+.about-chip--blue  { background-color: var(--color-tag-dark-blue); }
+.about-chip__level {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+/* hobbies: plain text links (same style as the links on Explorations) */
+.about-hobbies {
+  gap: 4px 28px;
+}
+.about-hobby {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--color-accent-strong);
+  text-decoration: none;
+}
+.about-hobby:hover,
+.about-hobby:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (max-width: 768px) {
   /* ── Hero ── */
   .about-hero-section {
-    padding-top: 100px !important;
-    gap: 40px !important;
-    height: auto !important;
-    min-height: 100vh;
+    padding-top: 100px;
+    padding-bottom: 0;
   }
-
-  .about-hero-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+  .about-hero-frame {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
   }
-
-  .about-hero-left {
-    flex: none;
-    width: 100%;
-    gap: 1rem !important;
-  }
-
-  .about-hero-left h1 {
-    font-size: 2.4rem !important;
-  }
-
-  /* location badge */
-  .about-hero-left > span {
-    font-size: 0.6rem !important;
-  }
-
-  .about-hero-photo {
-    flex: none;
-    width: 70%;
-    height: auto;
-    max-width: none;
-  }
-
-  .about-hero-photo img {
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-
+  .about-hero-name { font-size: 2.4rem; }
+  .about-hero-location { font-size: 0.6rem; }
   .about-hero-desc {
-    font-size: 1.3rem !important;
-    line-height: 1.7 !important;
+    font-size: 1.3rem;
+    line-height: 1.7;
   }
-
-  /* ── My Journey ── */
-  .about-journey-section {
-    padding-bottom: 0 !important;
+  /* photo first, centred; then name, description, buttons */
+  .about-hero-photo {
+    order: -1;
+    justify-self: center;
+    width: 75%;
+    padding: 0 16px 16px; /* equal sides: the arch itself sits in the centre */
+    --arch-offset: 16px;
   }
+  .about-arch { max-height: none; margin-left: 0; }
 
-  .about-journey-grid { grid-template-columns: 1fr; }
-
-  /* entire card = 320px */
-  .about-journey-grid > div {
-    height: 320px;
-    overflow: hidden;
-  }
-
-  /* iframe fills remaining space */
-  .about-journey-grid > div > div:first-child {
-    flex: 1 !important;
-    height: auto !important;
-  }
-
-  /* card text */
-  .about-journey-grid > div > div:last-child p {
-    font-size: 1rem !important;
+  /* ── My path ── */
+  .about-path-section {
+    padding-bottom: 0;
   }
 
   /* ── My Approach ── */
@@ -113,34 +426,34 @@
   }
 
   .about-approach-grid > div h3 {
-    font-size: 1.5rem !important;
+    font-size: 1.3rem !important;
   }
 
   .about-approach-grid > div p {
     font-size: 1rem !important;
   }
 
-  /* ── Beyond the Screen ── */
-  .about-beyond-section {
-    margin-bottom: 60px;
-
+  /* ── The shelf ── */
+  .about-shelf-section {
+    padding: 60px 0 60px;
   }
-
-  .about-beyond-desc {
-    font-size: 1.3rem !important;
-    max-width: 100% !important;
+  .about-shelf {
+    grid-template-columns: 1fr;
   }
-
-  .about-interest-tags {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+  .about-shelf__subtitle {
+    padding: 28px 20px 0;
   }
-
-  .about-interest-tags button,
-  .about-interest-tags span {
-    width: 100%;
-    justify-content: center;
-    font-size: 1rem !important;
-    padding: 8px 14px !important;
+  .about-shelf__col {
+    padding: 28px 20px;
   }
+  .about-shelf__subtitle + .about-shelf__col {
+    padding-top: 16px;
+  }
+  .about-shelf__col + .about-shelf__col {
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .about-shelf__text { font-size: 1rem; }
+  .about-chip,
+  .about-hobby { font-size: 1rem; }
 }

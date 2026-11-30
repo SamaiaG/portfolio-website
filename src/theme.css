@@ -1,29 +1,107 @@
+/* ── Design tokens ────────────────────────────────────────
+   Light values live in @theme (Tailwind exposes them as CSS variables).
+   Dark values override them when <html> has the class "dark"
+   (switched by the lamp; see src/theme.js).
+   Every UI colour must come from one of these variables. */
 @theme {
   /* Fonts */
-  --font-display: 'Playfair Display', serif;
-  --font-heading: 'DM Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;   /* headings */
+  --font-heading: 'DM Sans', sans-serif;       /* UI text: nav, labels, buttons */
+  --font-body:    'DM Sans', sans-serif;       /* body text */
 
-  /* Core */
-  --color-bg:     #F5F5F5;  /* page background */
-  --color-surface: rgb(255, 255, 255);  /* cards, navbar */
+  /* Surfaces */
+  --color-bg:      #F6ECDF;  /* page background (cream) */
+  --color-surface: #FFFDF8;  /* cards, nav, labels */
+  --color-card:    #FFF8EE;  /* project cards */
+  --color-frame:   #F3E6D6;  /* About page: the shelf frame */
+  --color-input:   #FFFFFF;  /* form fields */
+  --color-soft:    #F3E6D6;  /* shelf section, image placeholders */
+  --color-hover:   #EFE4DA;  /* hover background */
 
-  /* Text */
-  --color-text:        rgb(46, 42, 53);          /* primary — headings, body */
-  --color-text-muted:  rgb(69, 74, 106);         /* secondary — nav links, captions */
-  --color-text-subtle: rgba(46, 42, 53, 0.5);   /* dimmed — placeholders, meta */
+  /* Text (all pass 4.5:1 on bg and surface) */
+  --color-text:        #2E2420;  /* --text */
+  --color-text-muted:  #6B5248;  /* --text2: secondary */
+  --color-text-body:   #4A3A33;  /* --text3: paragraphs */
+  --color-text-subtle: #6B5248;  /* meta, placeholders (same as --text2) */
 
-  /* Accent */
-  --color-accent:       rgb(192, 143, 143);  /* dusty rose */
-  --color-accent-dark:  rgb(94, 64, 64);     /* dark rose — text on rose bg */
-  --color-accent-light: rgb(212, 181, 181);  /* light rose — tag bg */
+  /* Accent
+     --color-accent-strong = "--accent" in the design system: links, buttons, dots.
+     --color-accent = rose, decoration only (never text). */
+  --color-accent:              #C08F8F;
+  --color-accent-strong:       #8C4A4A;  /* --accent */
+  --color-accent-strong-hover: #6E3333;  /* --accent-h */
+  --color-accent-dark:         #6E3333;  /* text on tint (--accent-h) */
+  --color-on-accent:           #FFFFFF;  /* text on buttons */
+  --color-accent-light:        #F1E3E0;  /* --tint: tag bg, highlighted panels */
 
-  /* Tag palette */
-  --color-tag-green: rgb(181, 212, 192);  /* mint */
-  --color-tag-blue:  rgb(181, 196, 212);  /* steel blue */
-  --color-tag-rose:  rgb(212, 181, 181);  /* rose */
+  /* Status / category colours */
+  --color-sage-bg:  #E6ECE6;
+  --color-sage-fg:  #3E5543;
+  --color-amber-bg: #FBF0D4;
+  --color-amber-fg: #6B4E0A;
+  --color-blue-bg:  #E3EAF3;
+  --color-blue-fg:  #2D4566;
+  --color-err:      #A12C2C;
 
-  /* Borders & shadows */
-  --color-border:  rgba(46, 42, 53, 0.1);
-  --color-shadow:  rgba(51, 51, 51, 0.1);
+  /* Room palette (objects keep these in both modes) */
+  --color-sage:    #7F9583;
+  --color-mustard: #E0B83A;
+  --color-wood:    #9C6B4E;  /* frames */
+  --color-wall:    #F3E6D6;
+  --color-blue:    #8DA2BC;  /* About: My path card band */
+  --color-red:     #B5524A;  /* About: My path card band */
+
+  /* Dark skill tags (white text; same in both modes) */
+  --color-tag-dark-green: #3E5543;
+  --color-tag-dark-red:   #8C4A4A;
+  --color-tag-dark-blue:  #2D4566;
+  --color-tag-dark-yellow: #8C6A12;  /* white text passes 4.5:1 */
+
+  /* Tag palette (project thumbnail backgrounds) */
+  --color-tag-green: rgb(181, 212, 192);
+  --color-tag-blue:  rgb(181, 196, 212);
+  --color-tag-rose:  rgb(212, 181, 181);
+
+  /* Lines, shadows, scrims */
+  --color-border:        #E7DCCF;  /* --line */
+  --color-border-strong: #D9C7B5;  /* --line2 */
+  --color-shadow:        rgba(46, 36, 32, 0.08);
+  --color-scrim:         rgba(46, 36, 32, 0.45);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-bg:      #1C1613;
+  --color-surface: #2A221D;
+  --color-card:    #2A221D;
+  --color-frame:   #2A221D;
+  --color-input:   #241C18;
+  --color-soft:    #251E1A;
+  --color-hover:   #3A2F28;
+
+  --color-text:        #F3E9DF;
+  --color-text-muted:  #C9B6A6;
+  --color-text-body:   #E2D3C5;
+  --color-text-subtle: #C9B6A6;
+
+  /* buttons flip: light rose fill, dark text */
+  --color-accent-strong:       #E8B4B4;
+  --color-accent-strong-hover: #F5CFCF;
+  --color-accent-dark:         #F5CFCF;
+  --color-on-accent:           #2A1414;
+  --color-accent-light:        #3D2828;
+
+  --color-sage-bg:  #25302A;
+  --color-sage-fg:  #BFD6C4;
+  --color-amber-bg: #3A3020;
+  --color-amber-fg: #EDCF83;
+  --color-blue-bg:  #1F2A3A;
+  --color-blue-fg:  #BCD0EA;
+  --color-err:      #F4A6A6;
+
+  --color-border:        #3E332C;
+  --color-border-strong: #56473D;
+  --color-shadow:        rgba(0, 0, 0, 0.35);
+  --color-scrim:         rgba(0, 0, 0, 0.6);
 }

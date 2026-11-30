@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap');
 @import "tailwindcss";
 @import "./theme.css";
 
@@ -9,12 +9,15 @@
 html {
   scroll-behavior: smooth;
   font-size: 80%;
+  /* keep room for the scrollbar on every page, so pages that fit the screen
+     (e.g. Contact) are the same width as pages that scroll */
+  scrollbar-gutter: stable;
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  color: rgb(46, 42, 53);
+  color: var(--color-text);
   margin: 0;
   -webkit-font-smoothing: antialiased;
   }
@@ -26,24 +29,48 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
+/* Headings: Playfair Display 600 */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Day/night switch: colours fade over ~0.5s, only while switching
+   (src/theme.js adds the class; skipped under prefers-reduced-motion) */
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease !important;
+}
+
+/* Form fields follow the theme */
+input, textarea, select {
+  background-color: var(--color-input);
+  color: var(--color-text);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-accent-strong);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 h1 { font-size: 51px; font-weight: 600; }
 h2 { font-size: 32px; font-weight: 600; }
-h3 { font-size: 22px; font-weight: 500; }
+h3 { font-size: 22px; font-weight: 600; }
 h4 { font-size: 16px; font-weight: 500; }
 h5 { font-size: 13px; font-weight: 500; }
 h6 { font-size: 11px; font-weight: 500; letter-spacing: 0; }
 
 .container {
+  /* max content width 1200px + 24px side padding.
+     !important: some sections set an inline `padding: 'Npx 0'` */
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(1200px + 48px);
   margin: 0 auto;
-}
-
-@media (max-width: 1280px) and (min-width: 769px) {
-  .container {
-    padding-left: 60px !important;
-    padding-right: 60px !important;
-  }
+  padding-left: 24px !important;
+  padding-right: 24px !important;
 }
 
 @keyframes marquee {
@@ -70,22 +97,32 @@ button:active,
 }
 
 @media (max-width: 768px) {
-  .container {
-    padding-left: 30px !important;
-    padding-right: 30px !important;
-  }
-
   nav.container {
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
 
   .sg-btn {
-    font-size: 1rem !important;
-    padding: 6px 24px !important;
+    font-size: 1.15rem !important;
+    padding: 10px 24px !important; /* min-height 44px still applies */
   }
 
   .section-tag-label {
     font-size: 0.8rem !important;
+  }
+}
+
+/* Reduced motion: switch off loops (e.g. the skills marquee), fades and
+   smooth scrolling across the site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

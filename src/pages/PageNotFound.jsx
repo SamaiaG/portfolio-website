@@ -146,7 +146,7 @@ export default function PageNotFound() {
           <em style={{
             fontFamily: 'var(--font-display)',
             fontStyle: 'italic',
-            color: 'var(--color-accent)',
+            color: 'var(--color-accent-strong)',
           }}>not found</em>
         </h2>
 

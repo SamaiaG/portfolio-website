@@ -22,12 +22,12 @@ function FormField({ label, type = 'text', value, onChange, multiline }) {
     width: '100%',
     padding: '12px 16px',
     borderRadius: '12px',
-    border: `1px solid ${focused ? 'rgb(46, 42, 53)' : 'rgba(46, 42, 53, 0.18)'}`,
+    border: `1px solid ${focused ? 'var(--color-text)' : 'var(--color-border-strong)'}`,
     fontFamily: 'var(--font-body)',
     fontSize: '20px',
     lineHeight: 1.55,
     color: 'var(--color-text)',
-    backgroundColor: '#fff',
+    backgroundColor: 'var(--color-input)',
     outline: 'none',
     resize: multiline ? 'vertical' : 'none',
     transition: 'border-color 0.18s ease',
@@ -43,7 +43,7 @@ function FormField({ label, type = 'text', value, onChange, multiline }) {
         color: 'var(--color-text)',
       }}>
         {label}{' '}
-        <span style={{ color: 'var(--color-accent)' }}>•</span>
+        <span style={{ color: 'var(--color-accent-strong)' }}>•</span>
       </label>
       {multiline ? (
         <textarea
@@ -127,7 +127,7 @@ export default function ContactOverlay() {
     display: 'flex',
     alignItems: isDesktop ? 'center' : 'flex-start',
     justifyContent: 'center',
-    backgroundColor: isDesktop ? 'rgba(46, 42, 53, 0.45)' : '#fff',
+    backgroundColor: isDesktop ? 'var(--color-scrim)' : 'var(--color-surface)',
     backdropFilter: isDesktop ? 'blur(6px)' : 'none',
     padding: isDesktop ? '24px' : 0,
     overflowY: 'auto',
@@ -135,17 +135,17 @@ export default function ContactOverlay() {
 
   const cardStyle = isDesktop
     ? {
-        backgroundColor: '#fff',
+        backgroundColor: 'var(--color-surface)',
         borderRadius: '28px',
         padding: '48px',
         width: '100%',
         maxWidth: '1000px',
         position: 'relative',
-        boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
+        boxShadow: '0 32px 80px var(--color-shadow)',
         flexShrink: 0,
       }
     : {
-        backgroundColor: '#fff',
+        backgroundColor: 'var(--color-surface)',
         width: '100%',
         minHeight: '100vh',
         padding: '72px 24px 48px',
@@ -170,9 +170,9 @@ export default function ContactOverlay() {
             width: '36px',
             height: '36px',
             borderRadius: '100px',
-            border: `1px solid ${closeHovered ? 'rgb(46, 42, 53)' : 'rgba(46, 42, 53, 0.15)'}`,
-            backgroundColor: closeHovered ? 'rgb(46, 42, 53)' : 'transparent',
-            color: closeHovered ? '#fff' : 'var(--color-text)',
+            border: `1px solid ${closeHovered ? 'var(--color-text)' : 'var(--color-border-strong)'}`,
+            backgroundColor: closeHovered ? 'var(--color-text)' : 'transparent',
+            color: closeHovered ? 'var(--color-bg)' : 'var(--color-text)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -241,7 +241,7 @@ export default function ContactOverlay() {
               <p style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: '13px',
-                color: '#c0392b',
+                color: 'var(--color-err)',
                 margin: 0,
               }}>
                 Something went wrong. Please try again or email me directly at samaiagahramanov@gmail.com

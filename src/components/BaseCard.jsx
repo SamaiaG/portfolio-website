@@ -24,9 +24,9 @@ export default function BaseCard({
     flexWrap: 'nowrap',
     gap,
     padding,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'var(--color-surface)',
     borderRadius: '20px',
-    border: '0.5px solid rgba(46, 42, 53, 0.1)',
+    border: '1px solid var(--color-border)',
     overflowX: 'hidden',
     overflowY: scrollable ? 'auto' : 'hidden',
     scrollbarWidth: 'none',
@@ -34,7 +34,7 @@ export default function BaseCard({
     transition: 'transform 0.2s ease, box-shadow 0.2s ease',
     ...(hover && hovered && {
       transform: 'translateY(-4px)',
-      boxShadow: '0 12px 32px rgba(46, 42, 53, 0.08)',
+      boxShadow: '0 12px 32px var(--color-shadow)',
     }),
     ...style,
   }

@@ -1,7 +1,68 @@
+/* ── Footer ── */
+.footer {
+  width: 100%;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 56px 0 64px;
+}
+
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* plain links: same colour and size as the copyright line, a bit bolder;
+   underlined on hover / focus */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.footer-link:hover,
+.footer-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 10px 0;
+}
+.footer__bottom p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
 @media (min-width: 769px) {
-  .footer-link-label          { font-size: 20px !important; }
-  .footer-eyebrow             { font-size: 13px !important; }
-  .footer-copy                { font-size: 14px !important; }
-  .footer-tagline             { font-size: 15px !important; }
-  .footer-button .sg-btn      { font-size: 1.3rem !important; padding: 12px 32px !important; }
+  .footer-link     { font-size: 1.1rem; }
+  .footer__eyebrow { font-size: 1.05rem; }
+  .footer__bottom p { font-size: 1.1rem; }
 }

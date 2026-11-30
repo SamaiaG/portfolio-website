@@ -3,15 +3,10 @@ import ProjectCard from './ProjectCard'
 import FadeIn from './FadeIn'
 import '../pages/home.css'
 
-const projects = allProjects.filter(p => p.featured && p.status === 'live')
-
-function ArrowIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 17L17 7M17 7H7M17 7v10" />
-    </svg>
-  )
-}
+// newest first (same order as the Work page)
+const projects = allProjects
+  .filter(p => p.featured && p.status === 'live')
+  .sort((a, b) => (b.added ?? 0) - (a.added ?? 0))
 
 export default function SelectedWork() {
   return (
@@ -28,16 +23,13 @@ export default function SelectedWork() {
       }}>
         <h2 style={{
           fontFamily: 'var(--font-display)',
-          fontWeight: 400,
+          fontWeight: 600,
           fontSize: '32px',
           lineHeight: 1.2,
           margin: 0,
           color: 'var(--color-text)',
         }}>
-          Selected{' '}
-          <em style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--color-accent)' }}>
-            work
-          </em>
+          Selected work
         </h2>
 
         <a
@@ -45,9 +37,11 @@ export default function SelectedWork() {
           style={{
             fontFamily: 'var(--font-heading)',
             fontSize: '1.2rem',
-            color: 'var(--color-text)',
+            color: 'var(--color-accent-strong)',
+            fontWeight: 500,
             textDecoration: 'none',
             display: 'inline-flex',
+            minHeight: '44px',
             alignItems: 'center',
             gap: '6px',
             transition: 'color 0.2s',
@@ -62,15 +56,10 @@ export default function SelectedWork() {
         </a>
       </div>
 
-      {/* Cards grid */}
-      <div className="selected-work-grid" style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gridTemplateRows: 'auto auto',
-        gap: '20px',
-      }}>
+      {/* Cards grid: three in a row */}
+      <div className="selected-work-grid">
         {projects.map((p, i) => (
-          <FadeIn key={p.id} delay={i * 0.1} style={i === 0 ? { gridColumn: '1 / -1' } : undefined}>
+          <FadeIn key={p.id} delay={i * 0.1}>
             <ProjectCard {...p} variant="compact" />
           </FadeIn>
         ))}

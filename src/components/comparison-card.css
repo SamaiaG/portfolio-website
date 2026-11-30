@@ -1,0 +1,214 @@
+/* ── Comparison card (before / after / what changed) ──── */
+
+/* Cards: two in a row, one on narrow screens */
+.ccard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+/* wide cards (websites, desktop screens): one card per row,
+   so the wide pages have room */
+.ccard-grid:has(.ccard--wide),
+.cs-article .ccard-grid:has(.ccard--wide) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 900px) {
+  .ccard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ccard {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+}
+
+.ccard__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ccard__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+.ccard__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* before | after side by side, what changed underneath */
+.ccard__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 20px;
+  align-items: start;
+}
+/* with a mobile screen: before | after | mobile (narrower) */
+.ccard--mobile .ccard__grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+.ccard__col {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Before / After */
+.ccard__shot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ccard__pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ccard__shot--before .ccard__pill {
+  background-color: var(--color-soft);
+  color: var(--color-text-muted);
+}
+.ccard__shot--after .ccard__pill {
+  background-color: var(--color-accent-light);
+  color: var(--color-accent-dark);
+}
+.ccard__shot--mobile .ccard__pill {
+  background-color: var(--color-sage-bg);
+  color: var(--color-sage-fg);
+}
+/* the screen floats slightly above the card, so light screens
+   stay distinct from the light card behind them */
+.ccard__shot .ccard__img,
+.ccard__empty {
+  border-radius: 14px;
+  box-shadow:
+    0 1px 3px rgba(60, 40, 30, 0.10),
+    0 8px 22px rgba(60, 40, 30, 0.14);
+}
+html.dark .ccard__shot .ccard__img {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.35),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.ccard__frame {
+  position: relative;
+}
+.ccard__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* full-page screenshots: show the top of the page; the whole page opens on click.
+   The exports have transparent space around the page, so no frame or shadow here */
+.ccard--wide .ccard__img {
+  max-height: 640px;
+  object-fit: cover;
+  object-position: top;
+}
+.ccard--wide .ccard__shot .ccard__img,
+html.dark .ccard--wide .ccard__shot .ccard__img {
+  border-radius: 0;
+  box-shadow: none;
+}
+.ccard__empty {
+  aspect-ratio: 9 / 19.5;
+  border: 1px dashed var(--color-border-strong);
+  box-shadow: none;
+}
+
+/* What changed: full width under the two screens */
+.ccard__changes {
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+.ccard__changes-title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+.ccard__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ccard__list li {
+  position: relative;
+  padding-left: 20px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--color-text-body);
+}
+.ccard__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+/* landscape screens on small cards: before above after, so they stay readable */
+@container (max-width: 520px) {
+  .ccard--wide:not(.ccard--mobile) .ccard__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Small cards (phones) */
+@container (max-width: 420px) {
+  /* three equal columns, so the Mobile pill fits */
+  .ccard--mobile .ccard__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ccard--mobile .ccard__pill {
+    padding: 5px 8px;
+    letter-spacing: 0.04em;
+  }
+  .ccard__grid {
+    gap: 18px 12px;
+  }
+  .ccard__shot {
+    gap: 10px;
+  }
+  .ccard__pill {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+  .ccard__shot .ccard__img {
+    border-radius: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .ccard {
+    padding: 24px 18px;
+  }
+  .ccard__title {
+    font-size: 1.7rem;
+  }
+}

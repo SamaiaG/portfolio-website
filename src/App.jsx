@@ -1,9 +1,21 @@
 import { BrowserRouter, Routes, Route, useParams, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 
+/* New page: start at the top, or at #section when the link has one
+   (e.g. the room's shelf links to /about#skills) */
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return }
+    // wait a frame so the page has rendered its sections
+    const id = decodeURIComponent(hash.slice(1))
+    const frame = requestAnimationFrame(() => {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ block: 'start' })
+      else window.scrollTo(0, 0)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash])
   return null
 }
 import Home from './pages/Home'
@@ -15,6 +27,7 @@ import ProjectPage from './pages/ProjectPage'
 import PageNotFound from './pages/PageNotFound'
 import { ContactProvider } from './context/ContactContext'
 import ContactOverlay from './components/ContactOverlay'
+import SayHelloSticky from './components/SayHelloSticky'
 import projects from './data/projects.json'
 
 function ProjectRoute() {
@@ -38,6 +51,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
+        <SayHelloSticky />
       </BrowserRouter>
       <ContactOverlay />
     </ContactProvider>

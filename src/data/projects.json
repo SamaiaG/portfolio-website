@@ -1,303 +1,874 @@
 [
-  {
-    "id": "tierheim-helenenhof",
-    "added": 3,
-    "title": "Tierheim Helenenhof",
-    "year": 2026,
-    "type": "Website Redesign",
-    "slug": "/collection/tierheim-helenenhof",
-    "liveUrl": "https://www.tierheim-huerth.de/",
-    "liveLabel": null,
-    "prototypeUrlWeb": null,
-    "prototypeUrlMobile": null,
-    "cardColor": "rgb(212, 181, 181)",
-    "cardImage": "/assets/TierheimHelenenhof/cardImageth.webp",
-    "heroImage": "/assets/TierheimHelenenhof/cardImageth.webp",
-    "shortDescription": "A redesigned and restructured website that improves how users discover and adopt pets by making information clearer, navigation more intuitive, and the adoption process easier to understand.",
-    "tags": ["UX/UI", "UX Research", "Restructured Sitemap", "Volunteer Project"],
-    "roles": ["UX/UI Designer"],
-    "duration": "6 months",
-    "tools": ["Figma", "Webflow"],
-    "goal": "Help visitors quickly understand how they can help, discover pets' stories, and feel encouraged to get involved — without unnecessary effort.",
-    "overviewText": "I started this redesign while volunteering in the cat area at the Helenenhof animal shelter. Each time I tried to find information on their website, I struggled with its outdated layout, chaotic structure, and lack of a mobile version. I decided to redesign the entire website as a volunteer project, taking full ownership of the process — from user research and information architecture to wireframing, UI design, testing, and full implementation in Webflow.",
-    "problemText": "The website no longer reflected the warmth of the shelter, or supported people who wanted to adopt, donate, or help.",
-    "responsibilities": [
-      "UX/UI Design",
-      "Information Architecture",
-      "Webflow Implementation",
-      "User Research & Testing"
-    ],
-    "researchIntro": "Before starting the redesign, I conducted an online survey to understand how users perceived the old website. The goal was to uncover what users expected from a modern animal shelter website and identify the biggest pain points.",
-    "researchInsights": [
-      {
-        "label": "Why users visit:",
-        "text": "People come to adopt pets or find general information. Pet profiles are informative and help create a bond between visitors and the animals."
-      },
-      {
-        "label": "Navigation challenges:",
-        "text": "Overall navigation is not fully intuitive. Users particularly struggle with finding information about volunteering or becoming a member."
-      },
-      {
-        "label": "Trust & Credibility:",
-        "text": "Missing images, inconsistent layout, and incomplete information reduce users' trust in the website, even though it is somewhat credible."
-      },
-      {
-        "label": "Homepage & Engagement:",
-        "text": "The homepage feels boring and doesn't immediately engage users or reflect the warmth and character of the shelter."
-      }
-    ],
-    "personasIntro": "Two personas emerged from the survey: Emma, the adopter, and Lukas, the helper/donor.",
-    "persona1": {
-      "name": "Emma Schmidt",
-      "location": "Cologne, Germany",
-      "photo": "/assets/TierheimHelenenhof/persona1th.png",
-      "quote": "I want to find a pet that will stick to my soul, without getting lost and confused in the process.",
-      "goals": [
-        "Find a pet to adopt that fits her home and lifestyle",
-        "Learn about the pets' personality, needs, and health",
-        "Access the adoption process without confusion"
-      ],
-      "frustrations": [
-        "Outdated, non-responsive website",
-        "Homepage and navigation not engaging or intuitive",
-        "Adoption info is hard to find"
-      ]
+ {
+  "id": "tierheim-helenenhof",
+  "added": 3,
+  "title": "Tierheim Helenenhof",
+  "year": 2026,
+  "type": "Website Redesign",
+  "slug": "/collection/tierheim-helenenhof",
+  "liveUrl": "https://www.tierheim-huerth.de/",
+  "liveLabel": null,
+  "prototypeUrlWeb": null,
+  "prototypeUrlMobile": null,
+  "cardColor": "rgb(212, 181, 181)",
+  "cardImage": "/assets/TierheimHelenenhof/th-hero.png",
+  "heroImage": "/assets/TierheimHelenenhof/cardImageth.webp",
+  "shortDescription": "A redesign of an animal shelter's website that makes it easier to find a pet, understand adoption, and get involved, on any device.",
+  "tags": [
+    "Volunteer project",
+    "Website redesign"
+  ],
+  "roles": [
+    "UX/UI design & Webflow build"
+  ],
+  "client": "Tierheim Helenenhof, Hürth",
+  "clientUrl": "https://www.tierheim-huerth.de/",
+  "duration": [
+    "6 months"
+  ],
+  "tools": [
+    "Figma",
+    "Webflow"
+  ],
+  "summary": {
+    "problem": "An outdated site with no mobile version made adoption info and ways to help hard to find.",
+    "whatIDid": "Survey, personas, new sitemap, sketches, two design directions, usability test, Webflow build.",
+    "solution": "A warm, responsive site with a single 6-item navigation and a search bar, rich pet profiles and a full mobile version.",
+    "result": "All 10 test participants rated their first impression positive or very positive. The site is live."
+  },
+  "goal": "Help visitors quickly see how they can help, meet the animals, and feel encouraged to get involved.",
+  "overviewText": "While volunteering in the shelter's cat area, I kept struggling with its website: an outdated layout, a confusing structure and no mobile version. So I offered to redesign it, and took it from research to a live Webflow site.",
+  "problemText": "The website no longer reflected the warmth of the shelter, or supported people who wanted to adopt, donate, or help.",
+  "responsibilities": [
+    "User research & testing",
+    "Information architecture",
+    "UX/UI design",
+    "Webflow build"
+  ],
+  "researchIntro": "I ran an online survey with 10 people to learn how they used the old site and what they expected from a shelter website. Four themes came up:",
+  "researchInsights": [
+    {
+      "label": "Why people visit",
+      "text": "To adopt, or to find general information. Pet profiles build the first bond."
     },
-    "persona2": {
-      "name": "Lukas Weber",
-      "location": "Hürth, Germany",
-      "photo": "/assets/TierheimHelenenhof/persona2th.png",
-      "quote": "I want to help the shelter, but I shouldn't have to dig through an outdated site to figure out how.",
-      "goals": [
-        "Learn how to volunteer, donate, or become a member",
-        "Access relevant shelter support information",
-        "Feel connected to the animals and the shelter community"
-      ],
-      "frustrations": [
-        "Information is scattered and sometimes missing",
-        "Interface feels cold and uninviting"
-      ]
+    {
+      "label": "Navigation",
+      "text": "Info on volunteering and membership is hard to find."
     },
-    "auditIntro": null,
-    "auditImages": null,
-    "sitemapImage": "/assets/TierheimHelenenhof/tierheim_sitemap.png",
-    "sitemapDescription": "The new sitemap introduces a clear and concise hierarchy structured around primary navigation, reflecting how users naturally access information.",
-    "ideateIntro": "Before moving into digital design, I worked on paper sketches to give my ideas structure without being distracted by visual details. These wireframes helped me explore key user flows for both desktop and mobile.",
-    "sketchImages": [
-      { "image": "/assets/TierheimHelenenhof/sketch1.webp", "caption": "Home page" },
-      { "image": "/assets/TierheimHelenenhof/sketch2.webp", "caption": "Pets to adoption" }
+    {
+      "label": "Trust",
+      "text": "Missing images and an inconsistent layout make the site feel unreliable."
+    },
+    {
+      "label": "First impression",
+      "text": "The homepage feels flat and doesn't show the shelter's warmth."
+    }
+  ],
+  "personasIntro": "Two personas came out of the survey: Emma, who wants to adopt, and Lukas, who wants to help.",
+  "persona1": {
+    "name": "Emma Schmidt",
+    "location": "Cologne, Germany",
+    "photo": "/assets/TierheimHelenenhof/persona1th.png",
+    "quote": "I want to find a pet that truly fits me, without getting lost in the process.",
+    "goals": [
+      "Find a pet that fits her home and lifestyle",
+      "Understand the adoption process"
     ],
-    "designIntro": "Based on the client's wishes and user research, I developed a concept focused on clarity, warmth, and emotional connection. A friendly and cozy interface with soft shapes and nature-inspired colors felt right to represent the shelter.",
-    "moodboardImage": "/assets/TierheimHelenenhof/moodboardt.webp",
-    "uiKitImage": "/assets/TierheimHelenenhof/designsystemt.webp",
-    "lofiDescription": "Low-fidelity wireframes helped translate early ideas into a clearer structure, focusing on layout, hierarchy, and user flows before moving into high-fidelity design.",
-    "lofiImages": [
-      "/assets/TierheimHelenenhof/lo-fi-web.png",
-      "/assets/TierheimHelenenhof/lo-fi-mob.png"
+    "frustrations": [
+      "No mobile version",
+      "Adoption info is hard to find"
+    ]
+  },
+  "persona2": {
+    "name": "Lukas Weber",
+    "location": "Hürth, Germany",
+    "photo": "/assets/TierheimHelenenhof/persona2th.png",
+    "quote": "I want to help the shelter, but I shouldn't have to dig through an outdated site to figure out how.",
+    "goals": [
+      "Learn how to volunteer, donate or join",
+      "Feel connected to the shelter"
     ],
-    "hifiDescription": "The first iteration used a warm orange theme — approved by the client before testing began. After further discussion, the palette was refined to green tones from the original brand. Both versions are shown here because the orange theme captured the shelter's warmth so well.",
-    "hifiImages": [
-      "/assets/TierheimHelenenhof/tierheimV1.png",
-      "/assets/TierheimHelenenhof/tierheimV2.png"
-    ],
-    "testingIntro": "After completing the first design iteration, I conducted an online usability and perception survey to validate the concept, navigation, and overall user experience before implementation.",
-    "metrics": [
-      { "value": "100%", "label": "Positive or very positive first impression" },
-      { "value": "↑ High", "label": "Task completion rate across all tested scenarios" },
-      { "value": "3", "label": "Key navigation improvements identified for next iteration" }
-    ],
-    "testingOverall": "Participants described the website as warm, friendly, and trustworthy — qualities essential for an animal shelter.",
-    "refinementsIntro": "Based on testing results and stakeholder feedback, I made several refinements to improve clarity, navigation, and visual harmony — while preserving the shelter's existing logo for recognisability.",
-    "refinements": [
-      { "title": "Color palette", "text": "Adjusted to green tones and refined supporting colors for visual harmony with the shelter's existing identity." },
-      { "title": "Navigation", "text": "Simplified and condensed for better scannability and fewer clicks to key content." },
-      { "title": "Search over language switch", "text": "Replaced the language toggle with a search bar to improve content discoverability." },
-      { "title": "Logo preserved", "text": "Kept the shelter's existing logo to maintain recognisability and continuity." },
-      { "title": "Content reorganisation", "text": "Selected sections regrouped for improved clarity and logical flow." }
-    ],
-    "resultsDescription": "A fully responsive, user-centered website that improves clarity, accessibility, and emotional engagement — supporting users in making informed and emotional decisions while reflecting the shelter's values.",
-    "resultImages": [
-      { "image": "/assets/TierheimHelenenhof/th_result1.webp", "caption": "Home page — clarity, emotional entry, and primary actions" },
-      { "image": "/assets/TierheimHelenenhof/th_result2.png", "caption": "Pets to adopt — improved scannability and filtering" },
-      { "image": "/assets/TierheimHelenenhof/th_result3.webp", "caption": "Pet detail & adoption form — clear information hierarchy" }
-    ],
-    "mobileDescription": "The original website had no mobile version. Ensuring accessibility across all devices was one of the core goals of the redesign.",
-    "mobileImages": [
-      "/assets/TierheimHelenenhof/mob1.webp",
-      "/assets/TierheimHelenenhof/mob2.webp",
-      "/assets/TierheimHelenenhof/mob3.webp",
-      "/assets/TierheimHelenenhof/mob4.png",
-      "/assets/TierheimHelenenhof/mob5.png"
-    ],
-    "newScreensDescription": null,
-    "newScreensImages": null,
-    "resultVideos": [
-      null
-    ],
-    "reflections": [
-      {
-        "title": "Being aware of biases",
-        "text": "Working as designer, architect, and developer — while also being a website visitor and shelter volunteer — made it essential to continuously separate personal experience from user needs. Design decisions had to stay grounded in research, not assumptions."
+    "frustrations": [
+      "Information is scattered or missing",
+      "The site feels cold"
+    ]
+  },
+  "auditIntro": null,
+  "auditImages": null,
+  "sitemapImage": "/assets/TierheimHelenenhof/tierheim-sitemap.png",
+  "sitemapDescription": "I rebuilt the sitemap around what visitors come for: meeting the animals, adoption, and ways to help. Two navbars with 14 items became a single navbar with 6 items and a search bar.",
+  "ideateIntro": "Paper sketches let me test layouts for desktop and mobile quickly, before any visual decisions.",
+  "sketchImages": [
+    {
+      "image": "/assets/TierheimHelenenhof/sketch1.webp",
+      "caption": "Home page"
+    },
+    {
+      "image": "/assets/TierheimHelenenhof/sketch2.webp",
+      "caption": "Pets to adopt"
+    }
+  ],
+  "designIntro": "The shelter wanted warmth; users wanted clarity. I chose soft, organic shapes, nature-inspired colours and friendly, rounded type.",
+  "moodboardImage": "/assets/TierheimHelenenhof/moodboardt.webp",
+  "uiKitImage": "/assets/TierheimHelenenhof/designsystemt.webp",
+  "lofiDescription": "Wireframes turned the sketches into a clear page structure and user flows.",
+  "lofiImages": [
+    "/assets/TierheimHelenenhof/tierheim-lofi1.png",
+    "/assets/TierheimHelenenhof/tierheim-lofi2.png"
+  ],
+  "hifiDescription": "The first full design used a warm orange theme, approved by the shelter before testing. After testing and feedback, it moved to the green of the shelter's own brand.",
+  "hifiImages": [
+    "/assets/TierheimHelenenhof/tierheimV1.png",
+    "/assets/TierheimHelenenhof/tierheimV2.png"
+  ],
+  "testingIntro": "Before building, I tested the design with 10 participants through an online usability and perception survey.",
+  "metrics": [
+    {
+      "value": "10/10",
+      "label": "rated their first impression positive or very positive"
+    },
+    {
+      "value": "14 → 6",
+      "label": "navigation items, in a single navbar with search"
+    },
+    {
+      "value": "5",
+      "label": "changes after testing and the shelter's feedback"
+    }
+  ],
+  "testingOverall": "Participants described the website as warm, friendly and trustworthy: qualities essential for an animal shelter.",
+  "refinementsIntro": "Test results and the shelter's feedback led to five changes:",
+  "refinements": [
+    {
+      "title": "Colours",
+      "text": "Moved to green tones to match the shelter's existing identity."
+    },
+    {
+      "title": "Navigation",
+      "text": "Simplified, with fewer clicks to key content."
+    },
+    {
+      "title": "Search",
+      "text": "Replaced the language toggle with a search bar."
+    },
+    {
+      "title": "Logo",
+      "text": "Kept the shelter's logo for recognisability."
+    },
+    {
+      "title": "Content",
+      "text": "Regrouped sections for a clearer flow."
+    }
+  ],
+  "resultImages": null,
+  "mobileDescription": "The old site had no mobile version. The new one works just as well on a phone.",
+  "mobileImages": [
+    "/assets/TierheimHelenenhof/mob1.webp",
+    "/assets/TierheimHelenenhof/mob2.webp",
+    "/assets/TierheimHelenenhof/mob3.webp",
+    "/assets/TierheimHelenenhof/mob4.png",
+    "/assets/TierheimHelenenhof/mob5.png"
+  ],
+  "newScreensDescription": null,
+  "newScreensImages": null,
+  "resultVideos": null,
+  "reflections": [
+    {
+      "title": "Being aware of biases",
+      "text": "As designer, developer, visitor and volunteer at once, I had to keep separating my own experience from users' needs, and ground decisions in research."
+    },
+    {
+      "title": "Flexibility & iteration",
+      "text": "Testing validated the structure, the shelter shaped the visuals, and building in Webflow showed details no static design reveals."
+    },
+    {
+      "title": "What I'd do differently",
+      "text": "Measure from day one: set up analytics before launch, to show the impact in numbers."
+    }
+  ],
+  "nextProjectId": "side-by-side-redesign",
+  "previousProjectId": "pentis",
+  "featured": true,
+  "status": "live",
+  "comparisons": [
+    {
+      "title": "Home page",
+      "description": "Clarity, a warm first impression and clear primary actions.",
+      "before": {
+        "image": "/assets/TierheimHelenenhof/Home-old.png",
+        "alt": "Old home page of Tierheim Helenenhof"
       },
-      {
-        "title": "Flexibility & iteration",
-        "text": "User testing validated core structural decisions, while stakeholder feedback shaped the final visual direction. Implementing in Webflow revealed practical considerations not always visible in static designs — reinforcing how UX extends beyond design tools."
+      "after": {
+        "image": "/assets/TierheimHelenenhof/Home-new.png",
+        "alt": "New home page of Tierheim Helenenhof"
+      },
+      "mobile": {
+        "image": "/assets/TierheimHelenenhof/Home-new-mobile.png",
+        "alt": "New home page on a phone"
       }
-    ],
-    "nextProjectId": "side-by-side",
-    "previousProjectId": null,
-    "featured": true,
-    "status": "live"
+    },
+    {
+      "title": "Pets to adopt",
+      "description": "Easier to scan, with filters.",
+      "before": {
+        "image": "/assets/TierheimHelenenhof/Petstoadopt-old.png",
+        "alt": "Old pets to adopt page"
+      },
+      "after": {
+        "image": "/assets/TierheimHelenenhof/Petstoadopt-new.png",
+        "alt": "New pets to adopt page with filters"
+      },
+      "mobile": {
+        "image": "/assets/TierheimHelenenhof/Petstoadopt-new-mobile.png",
+        "alt": "New pets to adopt page on a phone"
+      }
+    },
+    {
+      "title": "Pet profile",
+      "description": "A clear information hierarchy.",
+      "before": {
+        "image": "/assets/TierheimHelenenhof/petprofile-old.png",
+        "alt": "Old pet profile page"
+      },
+      "after": {
+        "image": "/assets/TierheimHelenenhof/Petprofile-new.png",
+        "alt": "New pet profile page"
+      },
+      "mobile": {
+        "image": "/assets/TierheimHelenenhof/Petprofile-new-mobile.png",
+        "alt": "New pet profile page on a phone"
+      }
+    }
+  ],
+  "comparisonsDescription": "The finished site is responsive, warmer and much easier to navigate, and it's live."
   },
   {
-    "id": "pentis",
-    "added": 4,
-    "title": "Pentis",
-    "year": 2026,
-    "type": "Game UX & release",
-    "slug": "/collection/pentis",
-    "liveUrl": "https://grapefruit256.itch.io/pentis",
-    "liveLabel": "Play on itch.io",
-    "prototypeUrlWeb": null,
-    "prototypeUrlMobile": null,
-    "cardColor": "rgb(181, 212, 192)",
-    "cardImage": "/assets/Pentis/pentis-hero.png",
-    "heroImage": null,
-    "shortDescription": "A falling-block puzzle game in the spirit of Tetris, played with pentominoes (five blocks) instead of tetrominoes (four). The five-block shapes make the gameplay more complex and challenging.",
-    "tags": ["UX/UI", "Game UI", "Localisation", "Game Release"],
-    "roles": ["UX/UI Designer & Developer"],
-    "duration": ["6 months"],
-    "tools": ["Figma, VSCode, Python, GitHub, Notion, Claude Code"],
-    "goal": "Make Pentis understandable and dependable for a player who downloads it cold, without changing how it feels to its existing community.",
-    "overviewText": "Pentis was created by Martin (Grapefruit 256) in 2023. A small, competitive community grew around it on itch.io and Discord, including a community-run Pentis tournament. When I joined the project in April 2026, version 0.8.1 was fun for people who already knew it, but not ready for strangers. I took ownership of the player experience from first launch to final score. That meant auditing the game, restructuring the menus, rewriting the in-game help, localising the interface and building it all in Python with AI as my coding partner. I also prepared the release package that players download.",
-    "problemText": "The game engine itself was good. Everything around it assumed you already knew how to play.",
-    "responsibilities": [
-      "UX/UI design & game flow",
-      "Information architecture",
-      "Localisation (EN · DE · RO)",
-      "Python implementation with AI assistance",
-      "Testing & release package"
-    ],
-    "researchIntro": "I went through 0.8.1 the way a new player would: download, first launch, first game, first score. I combined that walkthrough with the owner's development notes and bug reports from community players. Two problems came before any design work: a fresh install crashed before a window appeared, so new players were locked out completely, and saving and showing high scores was broken, which hit the scoreboard the community competes on. Once those were fixed, four bigger UX problems stood out.",
-    "researchInsights": [
-      {
-        "label": "Chaotic, inconsistent interface:",
-        "text": "Every screen was laid out a little differently. There was no consistent footer, typefaces were mixed and some text fell back to a default system font. The HUD showed the score as a bare number with no label."
-      },
-      {
-        "label": "No clear actions or way back:",
-        "text": "Nothing told players what a key would do. Some screens showed 'Back – ESC' but also went back on Enter, and confirm dialogs used a generic Yes/No instead of naming the action, so players couldn't predict the result of a keypress."
-      },
-      {
-        "label": "A confusing path from menu to game:",
-        "text": "Username sat in the main menu next to Start Game, so it looked like a required step, yet it was easy to skip, and scores were then saved as 'Norbert Noname'. Mode and difficulty (labelled 'Pentominoes') were hidden in Options, so there was no clear order of steps."
-      },
-      {
-        "label": "Missing screens and steps:",
-        "text": "There was no help screen, only three key hints in the footer. There was no mode choice before a game, no first-game tips, no sound or language settings and no About screen. Scoring, difficulty levels and DAS were explained nowhere."
-      }
-    ],
-    "personasIntro": "Two proto-personas came out of the audit: Jonas, a scoreboard regular from the existing community, and Ioana, a newcomer who finds Pentis on itch.io.",
-    "persona1": {
-      "name": "Jonas",
-      "location": "Existing community, plays Pro",
-      "photo": "/assets/Pentis/persona1.png",
-      "quote": "Don't slow the game down for beginners. Just let me set it up the way I play.",
-      "goals": [
-        "Beat their own record on a specific difficulty",
-        "Fine-tune movement speed and key bindings",
-        "See their name rank against other players"
-      ],
-      "frustrations": [
-        "If he forgets to set his name, his best runs are saved as 'Norbert Noname'",
-        "Settings are split between the main menu and Options, and 'Pentominoes' doesn't say it means difficulty",
-        "Enter and Esc don't work the same way on every screen, so one wrong key can throw him out of a menu"
-      ]
-    },
-    "persona2": {
-      "name": "Ioana",
-      "location": "itch.io newcomer",
-      "photo": "/assets/Pentis/persona2.png",
-      "quote": "It looks like Tetris, so why do I keep losing? I just want to know what the keys do.",
-      "goals": [
-        "Understand the game within a minute",
-        "Try it without pressure first",
-        "Play in his own language"
-      ],
-      "frustrations": [
-        "No obvious first step: set a name, pick a mode, or just press Start?",
-        "No help screen, only three key hints, and nothing on how scoring works",
-        "English-only menus with terms like 'DAS' and 'Pentominoes'"
-      ]
-    },
-    "auditIntro": null,
-    "auditImages": null,
-    "sitemapImage": "/assets/Pentis/pentis-sitemap.png",
-    "sitemapDescription": "I reduced the main menu to four actions, which made the start of a game a guided path. Identity, preferences and information moved into Options. Help and Back work the same on every screen: H opens help, Esc goes back.",
-    "ideateIntro": null,
-    "sketchImages": null,
-    "sketchDescription": "",
-    "visualDirectionText": "The community already recognised Pentis by its block-letter title, purple highlight and arcade typeface, so I kept that identity. My work was to make the system consistent: one type scale, one highlight style, one footer and one way to go back.",
-    "moodboardImage": "/assets/Pentis/pentomino.png",
-    "uiKitImage": "/assets/Pentis/design-kit.png",
-    "lofiDescription": null,
-    "lofiImages": null,
-    "hifiDescription": null,
-    "hifiImages": null,
-    "testingIntro": "Five players tested the game: newcomers seeing Pentis for the first time and regulars from the existing community. Alongside their playtests, I added automated tests for the parts that silently lose data: saving scores, reading settings and logging crashes.",
-    "testingQuote": null,
-     "metrics": [
-      { "value": "5", "label": "players tested 0.9, from first-timers to scoreboard regulars" },
-      { "value": "100%", "label": "of new players can open the game. In 0.8.1, every fresh install crashed on first launch" },
-      { "value": "8", "label": "new screens that answer questions new players kept asking" }
-    ],
-    "testingOverall": "Five players tested 0.9, both newcomers and regulars from the community. They found it polished, calm and easy to get into, with menus and onboarding ahead of most indie games at this stage. The main takeaway was that the presentation is now ahead of the gameplay, so the next version will focus on the first 30 seconds after pressing Start: better controls, a ghost piece and a faster opening.",
-    "refinements": [
-      { "title": "Dialog buttons", "text": "'Yes' and 'No' became verbs that say what happens: Quit, Reset, End, Resume." },
-      { "title": "Help screen", "text": "Rebuilt from centred text to left-aligned label–value rows, with real point values in place of vague descriptions." },
-      { "title": "Enter vs. Esc", "text": "Enter also triggered 'back' on screens that only show 'Back – ESC'. Now each screen responds only to the keys it shows." },
-      { "title": "Sound defaults", "text": "Music and sound effects can be switched on and off separately. Music is off by default and plays only during a game, and effects start at 75% volume." },
-      { "title": "Piece randomiser", "text": "The same piece can no longer appear twice in a row, including across bag boundaries." },
-      { "title": "Practice feedback", "text": "The end screen says when a score was not saved because the game was played in Practice." },
-      { "title": "Language selector", "text": "Changed from a horizontal row to a column that grows with each language. Each name is shown in its own font, so 'Română' renders correctly before you pick it." }
-    ],
-    "resultsText": "Both versions below are rendered from the actual code: on the left, the 0.8.1 build I inherited; on the right, the 0.9 release. Pentis 0.9 beta is the game’s first public release for macOS and Windows. It ships with a step-by-step guide for opening the app on a Mac and a crash log that tells players where to send feedback.",
-    "resultImages": [
-      { "image": "/assets/Pentis/res1.png", "caption": "Main menu: four actions, consistent footer, help always one key away" },
-      { "image": "/assets/Pentis/res2.png", "caption": "Options: everything a player configures, in one place" },
-      { "image": "/assets/Pentis/res3.png", "caption": "Scoreboard: scores that save, in one table per difficulty" },
-      { "image": "/assets/Pentis/res4.png", "caption": "Username: asked once, at the moment it matters" },
-      { "image": "/assets/Pentis/res5.png", "caption": "Game screen: one typeface, clear labels, no guesswork." }
-
-
-    ],
-    "mobileDescription": null,
-    "mobileImages": [null],
-    "newScreensDescription": "These screens did not exist in 0.8.1. Each one answers a question new players kept running into.",
-    "newScreensImages": [
-      { "image": "/assets/Pentis/ns1.png", "caption": "Controls. Every piece control can be rebound, including three rotation keys: counter-clockwise, clockwise and 180°. Competitive players can set the game up the way they play." },
-      { "image": "/assets/Pentis/ns2.png", "caption": "English, Deutsch and Română sit in a column that can grow with more languages. Each name is shown in its own font, so “Română” renders correctly before you pick it." },
-      { "image": "/assets/Pentis/ns3.png", "caption": "Help (H, anywhere). Two columns of label–value rows. Scoring lists the real point values (lines² × 100), and Controls shows the player's own key bindings." },
-      { "image": "/assets/Pentis/ns4.png", "caption": "About. The version number and credits for Martin (Grapefruit 256), who created Pentis, in one place." },
-      { "image": "/assets/Pentis/ns5.png", "caption": "Name already taken. If the name already exists on a scoreboard, the game asks whether to play as that user or create a new one, so scores don’t end up under the wrong player." },
-      { "image": "/assets/Pentis/ns6.png", "caption": "Deutsch. The whole interface is translated, including menus, help, dialogs." }
-    ],
-    "resultVideos": [null],
-    "reflections": [
-      {
-        "title": "Design for the first-time player, not for myself",
-        "text": "After months inside Pentis, I knew every key and menu by heart, which made it easy to stop seeing what a newcomer sees. I kept reminding myself that someone might be opening the game for the very first time, so everything had to be, and stay, clear, easy to find and easy to understand. The menus, options and help took a lot of effort, but their job is to get out of the way. The game is the point."
-      },
-      {
-        "title": "AI as a coding partner, not a mind reader",
-        "text": "Writing the Python with Claude Code made the work much easier and faster. But it only did what I told it to, so I had to describe every change piece by piece, check the result and decide what stayed. I learned to treat it as a tool I manage, not as a colleague who understands what I mean without an explanation. The design decisions, the testing and the final call stayed with me."
-      }
-    ],
-    "nextProjectId": null,
-    "previousProjectId": "quickxchange",
-    "featured": true,
-    "status": "live"
+  "id": "pentis",
+  "added": 4,
+  "title": "Pentis",
+  "year": 2026,
+  "type": "Game UX & release",
+  "slug": "/collection/pentis",
+  "liveUrl": "https://grapefruit256.itch.io/pentis",
+  "liveLabel": "Play on itch.io",
+  "prototypeUrlWeb": null,
+  "prototypeUrlMobile": null,
+  "cardColor": "rgb(181, 212, 192)",
+  "cardImage": "/assets/Pentis/pentis-hero.png",
+  "heroImage": null,
+  "shortDescription": "A falling-block puzzle game played with five-block pentominoes. I made it easy to learn for new players, without changing it for the regulars.",
+  "tags": [
+    "Side project",
+    "Released game"
+  ],
+  "roles": [
+    "UX/UI design & development"
+  ],
+  "duration": [
+    "6 months"
+  ],
+  "tools": [
+    "Figma, Python, Claude Code"
+  ],
+  "client": "Martin (Grapefruit 256)",
+  "clientUrl": "https://grapefruit256.itch.io/",
+  "clientLabel": "Owner",
+  "summary": {
+    "problem": "Version 0.8.1 crashed on first launch, and its menus assumed you already knew how to play.",
+    "whatIDid": "Audit, proto-personas, new menu structure, consistent UI, help and onboarding, localisation (EN · DE · RO), Python build, playtests, release.",
+    "solution": "Four clear menu actions, one way back on every screen, 8 new screens and a full translation.",
+    "result": "Pentis 0.9 beta: the first public release for macOS and Windows. 0.8.1 crashed on every fresh install; 0.9 opens."
   },
+  "goal": "Make Pentis understandable and dependable for a player who downloads it cold, without changing how it feels to its existing community.",
+  "overviewText": "Martin created Pentis in 2023, and a small competitive community grew around it on itch.io and Discord. When I joined in April 2026, version 0.8.1 was fun if you already knew it, but not ready for newcomers. I took over the player experience, from first launch to final score.",
+  "problemText": "The game engine itself was good. Everything around it assumed you already knew how to play.",
+  "responsibilities": [
+    "UX/UI design & game flow",
+    "Information architecture",
+    "Localisation (EN · DE · RO)",
+    "Python build, with AI as coding partner",
+    "Testing & release package"
+  ],
+  "researchIntro": "I played 0.8.1 the way a new player would, from download to first score, and combined that with Martin's notes and bug reports from the community. First, I fixed what blocked everyone: a fresh install crashed before any window appeared, and high scores weren't saved. Then four UX problems stood out:",
+  "researchInsights": [
+    {
+      "label": "Inconsistent interface",
+      "text": "Every screen looked a little different: mixed fonts, no shared footer, and a score with no label."
+    },
+    {
+      "label": "No clear actions",
+      "text": "Keys did unexpected things. \"Back – ESC\" also reacted to Enter, and dialogs only said Yes/No."
+    },
+    {
+      "label": "Confusing path to the game",
+      "text": "Username sat next to Start Game, and difficulty was hidden in Options under \"Pentominoes.\""
+    },
+    {
+      "label": "Missing screens",
+      "text": "No help, no mode choice, no first-game tips, no sound or language settings, and no About screen."
+    }
+  ],
+  "personasIntro": "Two proto-personas came out of the audit: Jonas, a scoreboard regular from the existing community, and Ioana, a newcomer who finds Pentis on itch.io.",
+  "persona1": {
+    "name": "Jonas",
+    "location": "Existing community, plays Pro",
+    "photo": "/assets/Pentis/persona1.png",
+    "quote": "Don't slow the game down for beginners. Just let me set it up the way I play.",
+    "goals": [
+      "Beat his own record on a specific difficulty",
+      "Fine-tune movement speed and key bindings",
+      "See his name rank against other players"
+    ],
+    "frustrations": [
+      "Without a name set, his best runs are saved as \"Norbert Noname\"",
+      "Enter and Esc work differently on different screens"
+    ]
+  },
+  "persona2": {
+    "name": "Ioana",
+    "location": "itch.io newcomer",
+    "photo": "/assets/Pentis/persona2.png",
+    "quote": "It looks like Tetris, so why do I keep losing? I just want to know what the keys do.",
+    "goals": [
+      "Understand the game within a minute",
+      "Try it without pressure first",
+      "Play in her own language"
+    ],
+    "frustrations": [
+      "No obvious first step: set a name, pick a mode, or just press Start?",
+      "No help screen, and nothing on how scoring works"
+    ]
+  },
+  "auditIntro": null,
+  "auditImages": null,
+  "sitemapImage": "/assets/Pentis/pentis-sitemap@2x.png",
+  "sitemapDescription": "I cut the main menu to four actions: Start, Scoreboard, Options and Quit. Everything else moved into Options. On every screen, H opens help and Esc goes back.",
+  "ideateIntro": null,
+  "sketchImages": null,
+  "sketchDescription": "",
+  "visualDirectionText": "Players already knew Pentis by its block-letter title, purple highlight and arcade font, so I kept that identity and made it consistent: one type scale, one highlight style, one footer, one way back.",
+  "moodboardImage": "/assets/Pentis/pentomino.png",
+  "uiKitImage": "/assets/Pentis/design-kit.png",
+  "lofiDescription": null,
+  "lofiImages": null,
+  "hifiDescription": null,
+  "hifiImages": null,
+  "testingIntro": "Five players tested 0.9, from first-timers to scoreboard regulars. I also added automated tests for things that can fail silently: saving scores, reading settings and logging crashes.",
+  "testingQuote": null,
+  "metrics": [
+    {
+      "value": "5",
+      "label": "players tested 0.9, from first-timers to scoreboard regulars"
+    },
+    {
+      "value": "0",
+      "label": "first-launch crashes in 0.9 testing (0.8.1 crashed on every fresh install)"
+    },
+    {
+      "value": "8",
+      "label": "new screens that answer questions new players kept asking"
+    }
+  ],
+  "testingOverall": "\"Polished, calm and easy to get into\": that is how players described the menus and onboarding.",
+  "refinementsIntro": "Playtests led to seven changes:",
+  "refinements": [
+    {
+      "title": "Dialog buttons",
+      "text": "Yes/No became verbs: Quit, Reset, End, Resume."
+    },
+    {
+      "title": "Help screen",
+      "text": "Left-aligned rows with real point values."
+    },
+    {
+      "title": "Keys",
+      "text": "Each screen reacts only to the keys it shows."
+    },
+    {
+      "title": "Sound",
+      "text": "Music and effects toggle separately; music is off by default."
+    },
+    {
+      "title": "Randomiser",
+      "text": "The same piece never comes twice in a row."
+    },
+    {
+      "title": "Practice mode",
+      "text": "The end screen explains why the score wasn't saved."
+    },
+    {
+      "title": "Languages",
+      "text": "A list that grows, with each name in its own font."
+    }
+  ],
+  "resultImages": null,
+  "mobileDescription": null,
+  "mobileImages": null,
+  "newScreensDescription": "These screens didn't exist in 0.8.1. Each one answers a question new players kept asking.",
+  "newScreensImages": [
+    {
+      "image": "/assets/Pentis/ns1.png",
+      "caption": "Controls: every key can be rebound, including three rotation keys, so competitive players can set the game up their way."
+    },
+    {
+      "image": "/assets/Pentis/ns2.png",
+      "caption": "Languages: English, Deutsch and Română, each shown in its own font, in a list that can grow."
+    },
+    {
+      "image": "/assets/Pentis/ns3.png",
+      "caption": "Help (H, anywhere): real point values for scoring, and the player's own key bindings."
+    },
+    {
+      "image": "/assets/Pentis/ns4.png",
+      "caption": "About: the version number and credits for Martin (Grapefruit 256), who created Pentis."
+    },
+    {
+      "image": "/assets/Pentis/ns5.png",
+      "caption": "Name already taken: the game asks whether to play as that user or create a new one, so scores land under the right player."
+    },
+    {
+      "image": "/assets/Pentis/ns6.png",
+      "caption": "Deutsch: the whole interface is translated, including menus, help and dialogs."
+    }
+  ],
+  "resultVideos": null,
+  "reflections": [
+    {
+      "title": "Design for the first-time player, not for myself",
+      "text": "After months inside Pentis, I knew every key by heart and stopped seeing what a newcomer sees. So I kept asking: would this be clear to someone opening the game for the first time? The menus and help had one job, to get out of the way. The game is the point."
+    },
+    {
+      "title": "AI as a coding partner, not a mind reader",
+      "text": "Claude Code made writing the Python faster, but it only did what I asked. I had to describe each change, check the result and decide what stayed. The design decisions, the testing and the final call were mine."
+    },
+    {
+      "title": "What's next",
+      "text": "Testing showed the presentation is now ahead of the gameplay. The next version focuses on the first 30 seconds after Start: better controls, a ghost piece and a faster opening."
+    }
+  ],
+  "nextProjectId": "tierheim-helenenhof",
+  "previousProjectId": "side-by-side-redesign",
+  "featured": true,
+  "status": "live",
+  "comparisons": [
+    {
+      "title": "Main menu",
+      "description": "Four actions, consistent footer, help always one key away.",
+      "before": {
+        "image": "/assets/Pentis/start-before.png",
+        "alt": "Main menu in Pentis 0.8.1"
+      },
+      "after": {
+        "image": "/assets/Pentis/start-after.png",
+        "alt": "Main menu in Pentis 0.9"
+      }
+    },
+    {
+      "title": "Options",
+      "description": "Everything a player configures, in one place.",
+      "before": {
+        "image": "/assets/Pentis/options-before.png",
+        "alt": "Options screen in Pentis 0.8.1"
+      },
+      "after": {
+        "image": "/assets/Pentis/options-after.png",
+        "alt": "Options screen in Pentis 0.9"
+      }
+    },
+    {
+      "title": "Scoreboard",
+      "description": "Scores that save, in one table per difficulty.",
+      "before": {
+        "image": "/assets/Pentis/scoreboard-before.png",
+        "alt": "Scoreboard in Pentis 0.8.1"
+      },
+      "after": {
+        "image": "/assets/Pentis/scoreboard-after.png",
+        "alt": "Scoreboard in Pentis 0.9"
+      }
+    },
+    {
+      "title": "Username",
+      "description": "Asked once, at the moment it matters.",
+      "before": {
+        "image": "/assets/Pentis/username-before.png",
+        "alt": "Username screen in Pentis 0.8.1"
+      },
+      "after": {
+        "image": "/assets/Pentis/username-after.png",
+        "alt": "Username screen in Pentis 0.9"
+      }
+    },
+    {
+      "title": "Game screen",
+      "description": "One typeface, clear labels, no guesswork.",
+      "before": {
+        "image": "/assets/Pentis/game-before.png",
+        "alt": "Game screen in Pentis 0.8.1"
+      },
+      "after": {
+        "image": "/assets/Pentis/game-after.png",
+        "alt": "Game screen in Pentis 0.9"
+      }
+    }
+  ],
+  "comparisonsDescription": "Both versions are screenshots of the real game: 0.8.1 on the left, the 0.9 release on the right. Pentis 0.9 beta is the first public release for macOS and Windows."
+  },
+  {
+  "id": "side-by-side-redesign",
+  "added": 5,
+  "title": "SideBySide",
+  "year": 2026,
+  "type": "Mobile App",
+  "slug": "/collection/side-by-side-redesign",
+  "liveUrl": null,
+  "liveLabel": null,
+  "prototypeUrlWeb": null,
+  "prototypeUrlMobile": "https://www.figma.com/proto/X0CtYOMRXwbqSdfP5wz6uF/SideBySide-redesign?node-id=178-228&t=Quvkwxl0KVR7FfBa-1&starting-point-node-id=178%3A228",
+  "heroButtons": [
+    {
+      "label": "Try the prototype ↗",
+      "href": "https://www.figma.com/proto/X0CtYOMRXwbqSdfP5wz6uF/SideBySide-redesign?node-id=178-228&t=Quvkwxl0KVR7FfBa-1&starting-point-node-id=178%3A228"
+    }
+  ],
+  "cardColor": "#F9DDCD",
+  "cardImage": "/assets/SideBySideRedesign/sbs-hero.png",
+  "heroImage": "/assets/SideBySideRedesign/sbs-hero.png",
+  "shortDescription": "A mobile app that helps immigrants settle into a new country through emotional wellness tools, community and practical resources. This is round two: I first designed it early in my UX learning and rebuilt it with research behind every decision.",
+  "tags": [
+    "Concept Mobile App",
+    "App redesign"
+  ],
+  "roles": [
+    "UX/UI design & research"
+  ],
+  "duration": [
+    "6–8 weeks"
+  ],
+  "tools": [
+    "Figma, Miro, Notion"
+  ],
+  "client": "Self-initiated concept",
+  "clientLabel": "Type",
+  "summary": {
+    "problem": "My first version looked friendly but didn't hold together: it asked how you felt and ignored the answer, and every screen stood alone.",
+    "whatIDid": "Heuristic audit, survey with 18 people, competitor audit, 3 personas, new navigation, design system, lo-fi and hi-fi, usability survey.",
+    "solution": "Four tabs plus Sido, a companion that turns a mood check-in into a next step, and specialists two taps from Home.",
+    "result": "A clickable prototype with 54 screens, tested in a survey with 5 people who have lived abroad."
+  },
+  "goal": "Create a safe space where people who moved to a new country find emotional support, community and practical help.",
+  "overviewText": "SideBySide is an app for people who have moved to a new country, wherever they come from. My first version looked friendly but didn't hold together. I kept the idea and the illustration style, and redesigned everything else, with Germany as the first context.",
+  "problemText": "The first version asked how you felt, then ignored the answer.",
+  "responsibilities": [
+    "UX research & heuristic evaluation",
+    "Information architecture",
+    "UX/UI design",
+    "Design system",
+    "Usability testing"
+  ],
+  "researchIntro": "I audited the first version against Nielsen's 10 heuristics (23 findings, 9 critical) and surveyed 18 people who had moved to a new country or city. The sample is small and young, so I treated the results as strong signals, not proof.",
+  "researchInsights": [
+    {
+      "label": "Belonging",
+      "text": "83% reported loneliness. Connection is the core problem, not a side feature."
+    },
+    {
+      "label": "Mental health",
+      "text": "78% wanted professional counselling most, yet the first version buried it in a sub-tab."
+    },
+    {
+      "label": "Trust",
+      "text": "Privacy mattered 4.6 out of 5. Without trust, people won't open up, join a chat or contact a specialist."
+    },
+    {
+      "label": "Clarity",
+      "text": "A mood check-in with no effect, a mixed-up Relief section, and tab labels non-native speakers misread."
+    }
+  ],
+"personasIntro": "Three personas, defined by stage of the move rather than nationality: Yara has just arrived, Daniel is settling in, and Mei has lived in Germany for years.",  "persona1": {
+    "name": "Yara, student",
+    "location": "Cologne, 0–6 months",
+    "photo": "/assets/SideBySideRedesign/persona1.png",
+    "quote": null,
+    "goals": [
+      "Get through the paperwork without a breakdown",
+      "Find one real friend before university starts"
+    ],
+    "frustrations": [
+      "Apps assume you already know how Germany works",
+      "Loneliness hits hardest late at night"
+    ],
+    "behavior": [
+      "Prefers visuals over long text",
+      "Abandons apps with confusing onboarding"
+    ]
+  },
+  "persona2": {
+    "name": "Daniel, software engineer",
+    "location": "Berlin, 1–3 years",
+    "photo": "/assets/SideBySideRedesign/persona2.png",
+    "quote": null,
+    "goals": [
+      "Build a real social circle in Berlin",
+      "Meet locals, not just other expats"
+    ],
+    "frustrations": [
+      "Expat apps feel like an echo chamber",
+      "Mental health feels shameful to admit"
+    ],
+    "behavior": [
+      "Sceptical of new apps: needs value fast",
+      "Prefers low-pressure, async communication"
+    ]
+  },
+  "persona3": {
+    "name": "Mei, nurse",
+    "location": "Hamburg, 4+ years",
+    "photo": "/assets/SideBySideRedesign/persona3.png",
+    "quote": null,
+    "goals": [
+      "Mentor and support newer arrivals",
+      "Host events that bring locals and newcomers together"
+    ],
+    "frustrations": [
+      "Most immigrant apps are only for new arrivals",
+      "Worries the app feels too crisis-focused"
+    ],
+    "behavior": [
+      "Uses apps in short bursts",
+      "Would contribute if it's easy"
+    ]
+  },
+  "comparisons": [
+    {
+      "title": "First launch",
+      "description": "What does a new person see first?",
+      "before": {
+        "image": "/assets/SideBySideRedesign/sbs1b.png",
+        "alt": "Old welcome screen: dark blue, four tabs above the welcome"
+      },
+      "after": {
+        "image": "/assets/SideBySideRedesign/sbs1a.png",
+        "alt": "New welcome screen: light, illustration, one Let's get started button and a Sign in link"
+      },
+      "changes": [
+        "Four tabs sat above the welcome. Now: one line and one way in.",
+        "Sign in is a quiet link, not a competing button."
+      ]
+    },
+    {
+      "title": "Home",
+      "description": "How does the app greet someone today?",
+      "before": {
+        "image": "/assets/SideBySideRedesign/sbs2b.png",
+        "alt": "Old Explore screen: dark navy, mood picker above four illustrated cards, five tabs"
+      },
+      "after": {
+        "image": "/assets/SideBySideRedesign/sbs2a.png",
+        "alt": "New Home screen: warm header with greeting and mood picker, Sido prompt, today's tip and suggestions, four tabs"
+      },
+      "changes": [
+        "A long feed of articles. Now: one greeting, one question, one tip.",
+        "Guests are invited to sign up to keep their check-ins."
+      ]
+    },
+    {
+      "title": "Relief",
+      "description": "How does someone calm down in the moment?",
+      "before": {
+        "image": "/assets/SideBySideRedesign/sbs3b.png",
+        "alt": "Old Deep Calm Breathing screen: dark navy, 4-7-8 instructions and a large Start button"
+      },
+      "after": {
+        "image": "/assets/SideBySideRedesign/sbs3a.png",
+        "alt": "New breathing screen: calm green, breathing circle, In 4 / Hold 7 / Out 8 steps, progress and a pause button"
+      },
+      "changes": [
+        "Tabs, a mood row and a list. Now the exercise fills the screen.",
+        "The choice happens before, the calm happens here."
+      ]
+    },
+    {
+      "title": "Connect",
+      "description": "How does someone find people or support?",
+      "before": {
+        "image": "/assets/SideBySideRedesign/sbs4b.png",
+        "alt": "Old Connect screen: dark navy, chatroom cards, experts and a member profile"
+      },
+      "after": {
+        "image": "/assets/SideBySideRedesign/sbs4a.png",
+        "alt": "New Connect screen: Community and Support tabs, chatrooms with live counts, Find a friend and a link to specialists"
+      },
+      "changes": [
+        "Chatrooms and specialists shared one long screen.",
+        "Now two clear paths: Community and Support."
+      ]
+    }
+  ],
+  "auditIntro": "I compared three apps people already use. Each covers one side: mental health alone, community without emotion, or cold practical info. Nobody combines them for people who just moved, so that's where SideBySide invests.",
+  "auditImages": null,
+  "sitemapImage": "/assets/SideBySideRedesign/sidebyside-sitemap.webp",
+  "sitemapDescription": "I replaced five tabs with four (Home, Connect, Events, Profile) and made Sido a thread on every screen instead of a tab. Picture Yara at 11 pm after a bad day: every section has one clear job, help is never more than two taps from Home, and every label is written for non-native speakers.",
+  "ideateIntro": "Before any visual design, I sketched the new structure as lo-fi wireframes and walked through the Connect and Events flows.",
+  "sketchImages": null,
+  "sketchDescription": null,
+  "visualDirectionText": "The first version was dark navy and heavy. I kept the illustrations and the warm orange, and rebuilt the rest: a warm white background, navy text, terracotta for the main action. Purple belongs only to Sido and sage only to calm content, so colour carries meaning.",
+  "moodboardImage": null,
+  "uiKitImage": "/assets/SideBySideRedesign/sbs-designsystem.png",
+  "lofiDescription": "Five key screens from the lo-fi round. Click a screen to enlarge it.",
+  "lofiImages": [
+    "/assets/SideBySideRedesign/lofi1.png",
+    "/assets/SideBySideRedesign/lofi2.png",
+    "/assets/SideBySideRedesign/lofi3.png",
+    "/assets/SideBySideRedesign/lofi4.png",
+    "/assets/SideBySideRedesign/lofi5.png"
+  ],
+  "hifiDescription": "Guests can explore freely and only sign up when they want to join or save something. Specialists sit two taps from Home, and one heart saves anything.",
+  "hifiImages": null,
+  "testingIntro": "I tested the redesign in an unmoderated online survey with 5 people who have lived abroad, on three missions: calm down, make a friend or join a conversation, and find and save an event. They rated their confidence and how the app felt (1–5). Results are self-reported, and the original was tested earlier.",
+  "testingQuote": "A calming friend is always happy you are there, even with a problem.",
+  "metrics": [
+    {
+      "value": "15/15",
+      "label": "missions completed easily by 5 people"
+    },
+    {
+      "value": "5.0/5",
+      "label": "average confidence on all three missions"
+    },
+    {
+      "value": "3.4/5",
+      "label": "how clear it was what Sido is for"
+    }
+  ],
+  "testingOverall": "Everyone finished every mission, but Sido's purpose stayed unclear: two testers weren't sure what it is for.",
+  "refinementsIntro": "Testing led to four changes:",
+  "refinements": [
+    {
+      "title": "One heart",
+      "text": "Two save icons merged into one heart, so there's nothing to interpret."
+    },
+    {
+      "title": "Leaving an exercise",
+      "text": "The dialog now says \"Start over\" and \"Your progress won't be saved.\""
+    },
+    {
+      "title": "Mood responses",
+      "text": "Every mood leads to a next step. No dead ends."
+    },
+    {
+      "title": "Introducing Sido",
+      "text": "One short line explains what Sido is the first time it appears."
+    }
+  ],
+  "resultsText": null,
+  "resultImages": null,
+  "mobileDescription": null,
+  "mobileImages": null,
+  "newScreensDescription": null,
+  "newScreensImages": null,
+  "flowsTitle": "The result",
+  "flowsDescription": "Four short flows show it in use: talking to Sido, breathing, connecting with a friend and joining an event.",
+  "resultVideos": [
+    {
+      "src": "/assets/SideBySideRedesign/flow1.mp4",
+      "caption": "From how you feel to one next step, in three taps",
+      "alt": "Sido conversation: the user picks Missing home and Sido suggests a breathing exercise"
+    },
+    {
+      "src": "/assets/SideBySideRedesign/flow2.mp4",
+      "caption": "One breathing step at a time, and a check-in at the end",
+      "alt": "Breathing exercise: in 4, hold 7, out 8, then Well done and a mood check-in"
+    },
+    {
+      "src": "/assets/SideBySideRedesign/flow3.mp4",
+      "caption": "Find people who've been where you are",
+      "alt": "Connect: Find a friend, filter by language, open Anna's profile, connect and chat"
+    },
+    {
+      "src": "/assets/SideBySideRedesign/flow4.mp4",
+      "caption": "Find something nearby, save it with one heart",
+      "alt": "Events: list and map, open Sunday Hike, save it, join, You're going"
+    }
+  ],
+  "reflections": [
+    {
+      "title": "Research before pixels",
+      "text": "Doing the research and a design system first made every later decision faster and more consistent."
+    },
+    {
+      "title": "Designing for emotion",
+      "text": "For someone in a hard moment, the best screen is the quietest one. Less on the screen meant more room to breathe."
+    },
+    {
+      "title": "What's next",
+      "text": "I parked what I couldn't do well in time and wrote it down. Next: interviews with people at each stage of the move, to learn why they feel alone and what makes Sido clear. Then an emergency-help screen, working filters and RSVP, and an accessibility pass."
+    }
+  ],
+  "nextProjectId": "pentis",
+  "previousProjectId": "tierheim-helenenhof",
+  "featured": true,
+  "status": "live",
+  "competitorTable": {
+    "features": [
+      "Emotional support",
+      "Community",
+      "Practical help",
+      "Made for people who moved",
+      "Easy access to specialists"
+    ],
+    "apps": [
+      {
+        "name": "Headspace",
+        "values": ["yes", "no", "no", "no", "partial"]
+      },
+      {
+        "name": "Ankommen",
+        "values": ["no", "no", "yes", "yes", "no"]
+      },
+      {
+        "name": "InterNations",
+        "values": ["no", "yes", "partial", "yes", "no"]
+      },
+      {
+        "name": "SideBySide",
+        "values": ["yes", "yes", "yes", "yes", "yes"],
+        "highlight": true
+      }
+    ],
+    "legend": {
+      "yes": "✓",
+      "partial": "~",
+      "no": "–"
+    }
+  },
+  "hmw": "How might we help people who just moved feel less alone, and find the right help, without making them dig for it?",
+  "sido": {
+    "title": "Meet Sido",
+    "text": "Sido is a companion that lives on every screen. You tell it how you feel, and it suggests one next step: a breathing exercise, a chatroom, an event or a specialist.",
+    "points": [
+      {
+        "title": "Honest",
+        "text": "Sido always says it's an AI."
+      },
+      {
+        "title": "Within limits",
+        "text": "It never gives medical or legal advice it can't give."
+      },
+      {
+        "title": "Hands over to a person",
+        "text": "If you feel worse, it offers a specialist or a peer."
+      }
+    ],
+    "images": [
+      "/assets/SideBySideRedesign/meet-sido.png"
+    ],
+    "alt": [
+      "Meet Sido: the intro screen 'I'm Sido, your AI companion', next to the mood picker with Sad selected, Sido's reply 'That's alright to feel' with Something quiet and I want to talk, and a follow-up card 'It's okay that it's still heavy' with a Show me button"
+    ]
+  },
+  "resultsIntro": "A calm, clear app where mental health support and social connection are one experience, with Sido as the thread. The prototype has 54 screens and is clickable for guests and members."
+},
   {
     "id": "quickxchange",
     "added": 1,
@@ -313,10 +884,20 @@
     "cardImage": "/assets/QuickXChange/qxccover.webp",
     "heroImage": null,
     "shortDescription": "A currency exchange platform designed for travelers, offering real-time rates, secure transactions, and convenient payout options in cash or digital form.",
-    "tags": ["UX/UI Design", "UX Research", "Concept Project"],
-    "roles": ["UI/UX Designer"],
-    "duration": ["4 months"],
-    "tools": ["Figma"],
+    "tags": [
+      "UX/UI Design",
+      "UX Research",
+      "Concept Project"
+    ],
+    "roles": [
+      "UI/UX Designer"
+    ],
+    "duration": [
+      "4 months"
+    ],
+    "tools": [
+      "Figma"
+    ],
     "goal": "Design a simple and trustworthy currency exchange experience — without confusion, hidden fees, or outdated rates. A clean, intuitive app that shows up-to-date rates, clearly communicates fees, and allows quick conversions online and offline.",
     "overviewText": "QuickXChange is a concept for a fast and transparent currency exchange platform. The project explores how complex financial information can be simplified into a clear, user-friendly experience that supports confident decision-making — on the go and offline.The design covers both a mobile app for quick on-the-go exchanges and a website for account management and detailed financial overviews.",
     "problemText": "Small details — wording, layout, and feedback — can significantly impact user confidence in a financial context.",
@@ -370,27 +951,56 @@
     "sitemapImage": "/assets/QuickXChange/sitemap_qxc.png",
     "sitemapDescription": "The app is structured around five key sections: Exchange, Tools, Nearby ATMs, History, and Profile — ensuring intuitive navigation for performing financial tasks efficiently.",
     "ideateIntro": "During ideation, I translated user pain points into possible solutions — exploring ways to simplify the conversion flow and build trust through clarity and feedback. Early concepts kept the main action, currency conversion, front and centre.",
-    "sketchImages": [{ "image": "/assets/QuickXChange/sketch1.png", "caption": "Mobile app" }, { "image": "/assets/QuickXChange/sketch2.png", "caption": "Website" }],
+    "sketchImages": [
+      {
+        "image": "/assets/QuickXChange/sketch1.png",
+        "caption": "Mobile app"
+      },
+      {
+        "image": "/assets/QuickXChange/sketch2.png",
+        "caption": "Website"
+      }
+    ],
     "sketchDescription": "During ideation, I translated user pain points into possible solutions — exploring ways to simplify the conversion flow and build trust through clarity and feedback. Early concepts kept the main action, currency conversion, front and centre.",
     "visualDirectionText": "The design phase focused on clarity and usability. A lightweight visual style, clear hierarchy, and familiar UI patterns were used to help users feel confident and in control. Special attention was given to readability, spacing, and visual cues that guide users through the exchange process",
     "moodboardImage": null,
     "uiKitImage": "/assets/QuickXChange/design-system.png",
     "lofiDescription": "Low-fidelity wireframes were used to quickly explore layout options and key user flows — selecting currencies, entering amounts, and viewing results — without visual details getting in the way.",
-    "lofiImages": ["/assets/QuickXChange/lo-fi1.webp", "/assets/QuickXChange/lo-fi2.webp"],
+    "lofiImages": [
+      "/assets/QuickXChange/lo-fi1.webp",
+      "/assets/QuickXChange/lo-fi2.webp"
+    ],
     "hifiDescription": "High-fidelity wireframes brought the concept to life with refined visuals, colours, typography, and interactions — demonstrating how users move through the exchange flow and access key information with minimal effort.",
-    "hifiImages": ["/assets/QuickXChange/hi-fi1.png", "/assets/QuickXChange/hi-fi2.png"],
+    "hifiImages": [
+      "/assets/QuickXChange/hi-fi1.png",
+      "/assets/QuickXChange/hi-fi2.png"
+    ],
     "testingIntro": null,
     "testingQuote": null,
     "metrics": [],
     "testingOverall": null,
     "refinements": [],
     "resultsText": "The final design delivers a clear and user-friendly currency exchange experience — allowing users to quickly convert currencies and understand rates and fees at a glance. The mobile app supports on-the-go use, while the website focuses on account management and a more detailed financial overview.",
-    "resultImages": [{ "image": "/assets/QuickXChange/result-web.webp", "caption": null }],
+    "resultImages": [
+      {
+        "image": "/assets/QuickXChange/result-web.webp",
+        "caption": null
+      }
+    ],
     "mobileDescription": null,
-    "mobileImages": ["/assets/QuickXChange/mob1.png", "/assets/QuickXChange/mob2.png", "/assets/QuickXChange/mob3.png", "/assets/QuickXChange/mob4.png", "/assets/QuickXChange/mob5.png", "/assets/QuickXChange/mob6.png"],
+    "mobileImages": [
+      "/assets/QuickXChange/mob1.png",
+      "/assets/QuickXChange/mob2.png",
+      "/assets/QuickXChange/mob3.png",
+      "/assets/QuickXChange/mob4.png",
+      "/assets/QuickXChange/mob5.png",
+      "/assets/QuickXChange/mob6.png"
+    ],
     "newScreensDescription": null,
     "newScreensImages": null,
-    "resultVideos": [null],
+    "resultVideos": [
+      null
+    ],
     "reflections": [
       {
         "title": "Designing for trust",
@@ -404,7 +1014,7 @@
     "nextProjectId": "pentis",
     "previousProjectId": "side-by-side",
     "featured": false,
-    "status": "live"
+    "status": "archived"
   },
   {
     "id": "side-by-side",
@@ -421,10 +1031,21 @@
     "cardImage": "/assets/SideBySide/sidebysidecover.webp",
     "heroImage": null,
     "shortDescription": "A mobile application designed to support expats and immigrants adapting to new countries by integrating emotional wellness tools, community features, and practical integration resources.",
-    "tags": ["UX/UI Design", "UX Research", "Mobile App", "Concept Project"],
-    "roles": ["UI/UX Designer"],
-    "duration": ["3 months"],
-    "tools": ["Figma"],
+    "tags": [
+      "UX/UI Design",
+      "UX Research",
+      "Mobile App",
+      "Concept Project"
+    ],
+    "roles": [
+      "UI/UX Designer"
+    ],
+    "duration": [
+      "3 months"
+    ],
+    "tools": [
+      "Figma"
+    ],
     "goal": "Create a safe digital space where people navigating emigration can access emotional support, community, and practical tools.",
     "overviewText": "SideBySide is a mobile app concept designed to support expats and immigrants adapting to new countries or cities. It combines emotional well-being tools, community features, and practical resources to help users manage loneliness, cultural differences, and integration challenges. My own experience with relocation shaped this project from the start — and every design decision was validated through user research.",
     "problemText": "Thoughtful digital experiences can help people feel supported, even when navigating the hardest life changes.",
@@ -475,23 +1096,42 @@
     "sitemapImage": "/assets/SideBySide/sitemap_sbs.png",
     "sitemapDescription": "The information architecture is structured around five core sections — Relief, Connect, Explore, Offline Events, and Profile — each addressing a different aspect of the expat experience.",
     "ideateIntro": "The visual direction was designed to feel calming and emotionally safe — reinforcing trust and approachability at every step. Special attention was given to readability, spacing, and emotional tone.",
-    "sketchImages": [{ "image": "/assets/SideBySide/sketch.png", "caption": "Home page" }],
+    "sketchImages": [
+      {
+        "image": "/assets/SideBySide/sketch.png",
+        "caption": "Home page"
+      }
+    ],
     "sketchDescription": null,
     "visualDirectionText": "The visual direction was designed to feel calming and emotionally safe — reinforcing trust and approachability at every step.",
     "moodboardImage": null,
     "uiKitImage": "/assets/SideBySide/design-system.webp",
     "lofiDescription": "Low-fidelity wireframes resolved navigation challenges, improved accessibility, and established visual hierarchy, prioritizing structure over style.",
-    "lofiImages": ["/assets/SideBySide/lo-fi.webp"],
+    "lofiImages": [
+      "/assets/SideBySide/lo-fi.webp"
+    ],
     "hifiDescription": "High-fidelity wireframes define four main flows — Explore/Home (mood check-ins), Connect (community), Offline Events (local meetups), and Relief (guided exercises) — designed around calm, intuitive interactions.",
-    "hifiImages": ["/assets/SideBySide/hi-fi1.png", "/assets/SideBySide/hi-fi2.png"],
+    "hifiImages": [
+      "/assets/SideBySide/hi-fi1.png",
+      "/assets/SideBySide/hi-fi2.png"
+    ],
     "testingIntro": "I conducted exploratory usability testing with 5 participants from the target audience to validate the clarity and usability of the proposed solution.",
     "testingQuote": "Users found the app intuitive and emotionally supportive — main features and flows were understood without guidance.",
     "metrics": [
-      { "value": "18", "label": "Survey participants for qualitative and quantitative research" },
-      { "value": "5", "label": "Usability testing participants validated the solution" },
-      { "value": "↑", "label": "Intuitive, easy to navigate, emotionally supportive" }
+      {
+        "value": "18",
+        "label": "Survey participants for qualitative and quantitative research"
+      },
+      {
+        "value": "5",
+        "label": "Usability testing participants validated the solution"
+      },
+      {
+        "value": "↑",
+        "label": "Intuitive, easy to navigate, emotionally supportive"
+      }
     ],
-    "testingOverall": "Users found the app intuitive and emotionally supportive — main features and flows were understood without guidance.", 
+    "testingOverall": "Users found the app intuitive and emotionally supportive — main features and flows were understood without guidance.",
     "refinements": [
       {
         "title": "Navigation clarity",
@@ -512,7 +1152,12 @@
     "mobileImages": null,
     "newScreensDescription": null,
     "newScreensImages": null,
-    "resultVideos": ["/assets/SideBySide/video1.mp4","/assets/SideBySide/video2.mp4","/assets/SideBySide/video3.mp4","/assets/SideBySide/video4.mp4"],
+    "resultVideos": [
+      "/assets/SideBySide/video1.mp4",
+      "/assets/SideBySide/video2.mp4",
+      "/assets/SideBySide/video3.mp4",
+      "/assets/SideBySide/video4.mp4"
+    ],
     "reflections": [
       {
         "title": "Empathy without bias",
@@ -525,7 +1170,20 @@
     ],
     "nextProjectId": "quickxchange",
     "previousProjectId": "tierheim-helenenhof",
-    "featured": true,
-    "status": "live"
+    "featured": false,
+    "status": "archived"
+  },
+  
+  {
+    "id": "bracekit",
+    "added": 6,
+    "title": "BraceKit",
+    "year": null,
+    "type": "E-commerce website",
+    "slug": null,
+    "cardImage": "/assets/BraceKit/bracekit-cover.png",
+    "shortDescription": "Mobile-first online shop for braces and aligner wearers in Germany — including people treated abroad who have no local orthodontist to ask.",
+    "featured": false,
+    "status": "upcoming"
   }
 ]

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Links open in the full window, also when the room is embedded in an iframe -->
+    <base target="_top">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
+    <link rel="stylesheet" href="./css/scene.css">
+    <link rel="stylesheet" href="./css/objects.css">
+    <link rel="stylesheet" href="./css/interactive.css">
+    <link rel="stylesheet" href="./css/character.css">
+    <link rel="stylesheet" href="./css/motion.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <title>The room</title>
+    <script>
+      // Apply the saved day/night theme before anything renders (same key as the site)
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('room-theme'); } catch (e) {}
+        if (t !== 'day' && t !== 'night') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        }
+        if (t === 'night') document.documentElement.classList.add('dark');
+      })();
+    </script>
+</head>
+<body>
+<div class="scene-wrap">
+  <!-- wall + floor, edge to edge -->
+  <div class="scene-backdrop" aria-hidden="true">
+    <div class="floor"></div>
+  </div>
+
+  <section class="scene" data-theme="day" aria-label="My room — each object opens part of the portfolio">
+    <span class="tap-hint" aria-hidden="true">Tap the room</span>
+
+    <!-- Wall and wall objects. DOM order = Tab order: left to right. -->
+    <div class="room">
+        <!-- Gallery wall: one frame per featured project.
+             To show a picture instead of the drawing, put the image path in
+             data-frame-img (e.g. data-frame-img="/assets/Pentis/frame.png").
+             js/scene.js loads it; until it loads, the drawing stays. -->
+        <div class="gallery">
+        <a class="obj frame frame--tierheim" href="/collection/tierheim-helenenhof" data-project="tierheim-helenenhof" data-frame-img="/assets/TierheimHelenenhof/tierheim-onhome.png">
+            <span class="frame-art" aria-hidden="true">
+                <svg viewBox="0 0 100 100" focusable="false">
+                    <g class="paw">
+                        <ellipse cx="50" cy="66" rx="21" ry="18"/>
+                        <ellipse cx="25" cy="40" rx="8.5" ry="10.5" transform="rotate(-20 25 40)"/>
+                        <ellipse cx="41" cy="25" rx="9" ry="11"/>
+                        <ellipse cx="59" cy="25" rx="9" ry="11"/>
+                        <ellipse cx="75" cy="40" rx="8.5" ry="10.5" transform="rotate(20 75 40)"/>
+                    </g>
+                </svg>
+            </span>
+            <span class="obj__dot" aria-hidden="true"></span>
+            <span class="obj__label">Tierheim Helenenhof</span>
+        </a>
+
+        <a class="obj frame frame--sidebyside" href="/collection/side-by-side-redesign" data-project="side-by-side-redesign" data-frame-img="/assets/SideBySideRedesign/sidebyside-onhome.png">
+            <span class="frame-art" aria-hidden="true">
+                <svg viewBox="16 6 92 78" focusable="false">
+                    <g transform="rotate(-8 42 45)">
+                        <rect class="card-a" x="24" y="12" width="36" height="66" rx="6"/>
+                        <rect class="card-line" x="30" y="22" width="20" height="4" rx="2"/>
+                        <rect class="card-line" x="30" y="30" width="24" height="12" rx="3"/>
+                        <rect class="card-line" x="30" y="46" width="24" height="12" rx="3"/>
+                    </g>
+                    <g transform="rotate(7 80 45)">
+                        <rect class="card-b" x="62" y="12" width="36" height="66" rx="6"/>
+                        <rect class="card-line" x="68" y="22" width="16" height="4" rx="2"/>
+                        <circle class="card-line" cx="80" cy="44" r="9"/>
+                        <rect class="card-line" x="68" y="60" width="24" height="6" rx="3"/>
+                    </g>
+                </svg>
+            </span>
+            <span class="obj__dot" aria-hidden="true"></span>
+            <span class="obj__label">Side By Side</span>
+        </a>
+
+        <a class="obj frame frame--pentis" href="/collection/pentis" data-project="pentis" data-frame-img="/assets/Pentis/pentis_onhome.png">
+            <span class="frame-art" aria-hidden="true">
+                <!-- three pentominoes on a 1-unit grid (P, L, T) -->
+                <svg viewBox="-0.25 0.85 5.5 6.3" focusable="false">
+                    <g class="piece-p">
+                        <rect x="1.05" y="1.05" width="0.9" height="0.9"/>
+                        <rect x="2.05" y="1.05" width="0.9" height="0.9"/>
+                        <rect x="1.05" y="2.05" width="0.9" height="0.9"/>
+                        <rect x="2.05" y="2.05" width="0.9" height="0.9"/>
+                        <rect x="1.05" y="3.05" width="0.9" height="0.9"/>
+                    </g>
+                    <g class="piece-l">
+                        <rect x="3.05" y="1.05" width="0.9" height="0.9"/>
+                        <rect x="3.05" y="2.05" width="0.9" height="0.9"/>
+                        <rect x="3.05" y="3.05" width="0.9" height="0.9"/>
+                        <rect x="3.05" y="4.05" width="0.9" height="0.9"/>
+                        <rect x="4.05" y="4.05" width="0.9" height="0.9"/>
+                    </g>
+                    <g class="piece-t">
+                        <rect x="0.05" y="4.05" width="0.9" height="0.9"/>
+                        <rect x="1.05" y="4.05" width="0.9" height="0.9"/>
+                        <rect x="2.05" y="4.05" width="0.9" height="0.9"/>
+                        <rect x="1.05" y="5.05" width="0.9" height="0.9"/>
+                        <rect x="1.05" y="6.05" width="0.9" height="0.9"/>
+                    </g>
+                </svg>
+            </span>
+            <span class="obj__dot" aria-hidden="true"></span>
+            <span class="obj__label">Pentis</span>
+        </a>
+        </div>
+
+        <div class="shelf" aria-hidden="true"></div>
+        <!-- Shelf items: three separate links -->
+        <div class="shelf-items">
+            <a class="obj shelf-books" href="/about#skills">
+                <span class="book bk1" aria-hidden="true"></span>
+                <span class="book bk2" aria-hidden="true"></span>
+                <span class="book bk3" aria-hidden="true"></span>
+                <span class="book bk4" aria-hidden="true"></span>
+                <span class="obj__dot" aria-hidden="true"></span>
+                <span class="obj__label">Skills</span>
+            </a>
+            <a class="obj shelf-camera" href="/about#hobbies">
+                <svg class="camera" viewBox="0 0 60 46" aria-hidden="true" focusable="false">
+                    <rect class="camera-top" x="8" y="2" width="18" height="10" rx="3"/>
+                    <rect class="camera-body" x="0" y="8" width="60" height="38" rx="6"/>
+                    <rect class="camera-band" x="0" y="20" width="60" height="14"/>
+                    <rect class="camera-flash" x="45" y="12" width="9" height="5" rx="1.5"/>
+                    <circle class="camera-ring" cx="30" cy="27" r="14"/>
+                    <circle class="camera-glass" cx="30" cy="27" r="9.5"/>
+                    <circle class="camera-shine" cx="26.5" cy="23.5" r="2.5"/>
+                </svg>
+                <span class="obj__dot" aria-hidden="true"></span>
+                <span class="obj__label">Hobbies</span>
+            </a>
+            <a class="obj shelf-globe" href="/about#languages">
+                <svg class="globe" viewBox="0 0 50 64" aria-hidden="true" focusable="false">
+                    <defs>
+                        <clipPath id="globe-clip"><circle cx="25" cy="25" r="18"/></clipPath>
+                    </defs>
+                    <circle class="globe-sea" cx="25" cy="25" r="18"/>
+                    <g class="globe-land" clip-path="url(#globe-clip)">
+                        <path d="M8 14 q7 -7 15 -3 q3 6 -3 9 q-1 7 -8 6 q-6 -4 -4 -12z"/>
+                        <path d="M27 27 q7 -3 11 3 q-1 9 -9 11 q-5 -6 -2 -14z"/>
+                        <path d="M30 9 q5 -1 9 3 q-3 3 -8 1z"/>
+                    </g>
+                    <path class="globe-arc" d="M25 3 A22 22 0 0 1 25 47"/>
+                    <rect class="globe-stand" x="23" y="47" width="4" height="10"/>
+                    <ellipse class="globe-stand" cx="25" cy="59" rx="12" ry="4"/>
+                </svg>
+                <span class="obj__dot" aria-hidden="true"></span>
+                <span class="obj__label">Languages</span>
+            </a>
+        </div>
+
+        <div class="curtain-rod" aria-hidden="true"></div>
+        <div class="window-sill" aria-hidden="true"></div>
+        <a class="obj window" href="/about">
+            <span class="window-pane" aria-hidden="true">
+                <span class="cloud c1"></span>
+                <span class="cloud c2"></span>
+                <span class="moon"></span>
+                <!-- View: Köln skyline with the cathedral (Kölner Dom) -->
+                <svg class="skyline" viewBox="0 0 186 246" preserveAspectRatio="xMidYMax meet" focusable="false">
+                    <!-- two low buildings -->
+                    <g class="city">
+                        <rect x="26" y="216" width="34" height="30"/>
+                        <rect x="126" y="220" width="34" height="26"/>
+                    </g>
+                    <!-- lit windows (night) -->
+                    <g class="lit">
+                        <rect x="31" y="222" width="6" height="6"/>
+                        <rect x="47" y="222" width="6" height="6"/>
+                        <rect x="39" y="233" width="6" height="6"/>
+                        <rect x="131" y="227" width="6" height="6"/>
+                        <rect x="147" y="234" width="6" height="6"/>
+                    </g>
+                    <!-- Kölner Dom: two towers with pointed spires -->
+                    <g class="cathedral">
+                        <rect x="86" y="206" width="14" height="40"/>
+                        <rect x="67" y="180" width="22" height="66"/>
+                        <polygon points="67,181 78,124 89,181"/>
+                        <rect x="97" y="180" width="22" height="66"/>
+                        <polygon points="97,181 108,124 119,181"/>
+                    </g>
+                </svg>
+            </span>
+            <!-- curtains are part of the link: on hover they open -->
+            <span class="curtain cu1" aria-hidden="true"></span>
+            <span class="curtain cu2" aria-hidden="true"></span>
+            <span class="obj__dot" aria-hidden="true"></span>
+            <span class="obj__label">About me</span>
+        </a>
+
+        <!-- Corkboard: CV, Germany flag, LinkedIn -->
+        <div class="board">
+            <a class="obj board-cv" href="https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view" target="_blank" rel="noopener">
+                <svg class="board-art" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
+                    <rect class="paper" x="2" y="4" width="96" height="64" rx="2"/>
+                    <rect class="cv-line" x="16" y="20" width="44" height="5" rx="2.5"/>
+                    <rect class="cv-line" x="16" y="32" width="68" height="5" rx="2.5"/>
+                    <rect class="cv-line" x="16" y="44" width="68" height="5" rx="2.5"/>
+                    <rect class="cv-line" x="16" y="56" width="52" height="5" rx="2.5"/>
+                    <circle class="pin" cx="50" cy="8" r="5.5"/>
+                    <circle class="pin-shine" cx="48.3" cy="6.3" r="1.6"/>
+                </svg>
+                <span class="obj__dot" aria-hidden="true"></span>
+                <span class="obj__label">My CV</span>
+            </a>
+
+            <!-- not a link: shows a label on hover / keyboard focus -->
+            <span class="obj obj--info board-flag" tabindex="0" role="img" aria-label="Based in Cologne, Germany">
+                <svg class="board-art" viewBox="0 0 50 34" aria-hidden="true" focusable="false">
+                    <rect class="flag-black" x="0" y="2" width="50" height="10.67"/>
+                    <rect class="flag-red" x="0" y="12.67" width="50" height="10.67"/>
+                    <rect class="flag-gold" x="0" y="23.33" width="50" height="10.67"/>
+                    <circle class="pin pin--sage" cx="6" cy="6" r="3.6"/>
+                    <circle class="pin-shine" cx="5" cy="5" r="1"/>
+                </svg>
+                <span class="obj__label" aria-hidden="true">Based in Cologne, Germany</span>
+            </span>
+
+            <a class="obj board-linkedin" href="https://www.linkedin.com/in/samaia-gahramanov/" target="_blank" rel="noopener">
+                <svg class="board-art" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+                    <rect class="paper" x="2" y="4" width="76" height="74" rx="2"/>
+                    <rect class="linkedin-box" x="21" y="24" width="38" height="38" rx="6"/>
+                    <circle class="linkedin-mark" cx="31" cy="33" r="3.3"/>
+                    <path class="linkedin-stroke" d="M31 39 V54 M40.5 54 V39.5 M40.5 45 Q40.5 39.5 46 39.5 Q51 39.5 51 45 V54"/>
+                    <circle class="pin" cx="40" cy="8" r="4.5"/>
+                    <circle class="pin-shine" cx="38.6" cy="6.6" r="1.3"/>
+                </svg>
+                <span class="obj__dot" aria-hidden="true"></span>
+                <span class="obj__label">LinkedIn</span>
+            </a>
+        </div>
+
+        <!-- night: dark overlay over the wall objects (below the girl and the desk) -->
+        <div class="night-shade" aria-hidden="true"></div>
+    </div>
+
+    <!-- Girl and desk -->
+    <div class="canvas">
+        <div class="background" aria-hidden="true"></div>
+
+        <div class="girl" aria-hidden="true">
+            <div class="head">
+                <div class="face">
+                    <div class="eyebrows">
+                        <div class="eyebrow eb1"></div>
+                        <div class="eyebrow eb2"></div>
+                    </div>
+                    <div class="eyes">
+                        <div class="eye e1">
+                            <div class="iris">
+                                <div class="light l1"></div>
+                            </div>
+                        </div>
+                        <div class="eye e2">
+                            <div class="iris">
+                                <div class="light l2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blushes">
+                        <div class="blush b1"></div>
+                        <div class="nose"></div>
+                        <div class="blush b2"></div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="hair">
+                    <div class="hair-front">
+                        <div class="front f1"></div>
+                        <div class="front f2"></div>
+                    </div>
+                    <div class="hair-back"></div>
+                </div>
+            </div>
+            <div class="neck"></div>
+            <div class="body">
+                <div class="shirt">
+                    <div class="shirt-neck s1"></div>
+                    <div class="shirt-neck s2"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table">
+            <div class="on-table">
+                <!-- night: warm light around the lamp and on the desk -->
+                <div class="lamp-light" aria-hidden="true">
+                    <span class="lamp-light__glow"></span>
+                    <span class="lamp-light__cone"></span>
+                </div>
+                <button class="obj lamp" type="button" aria-pressed="false">
+                    <span class="lamp-head" aria-hidden="true"></span>
+                    <span class="lamp-cord" aria-hidden="true"></span>
+                    <span class="lamp-leg" aria-hidden="true"></span>
+                    <span class="lamp-base" aria-hidden="true"></span>
+                    <span class="obj__dot" aria-hidden="true"></span>
+                    <span class="obj__label">Switch the lamp on (dark mode)</span>
+                </button>
+                <!-- laptop: decoration only, not interactive -->
+                <div class="laptop" aria-hidden="true">
+                    <span class="logo">
+                        <span class="bite"></span>
+                    </span>
+                </div>
+                <a class="obj mug" href="/contact">
+                    <svg class="mug-art" viewBox="0 0 70 61.8" aria-hidden="true" focusable="false">
+                        <!-- handle (outline + fill) -->
+                        <path class="mug-handle-line" d="M51 18 C67 18 64 45 47 45"/>
+                        <path class="mug-handle" d="M51 18 C67 18 64 45 47 45"/>
+                        <!-- cup -->
+                        <!-- tapered: wider on top, narrower at the bottom -->
+                        <path class="mug-body" d="M4 10 H54 L46.5 54 Q45.5 61 38.5 61 H19.5 Q12.5 61 11.5 54 Z"/>
+                        <ellipse class="mug-rim" cx="29" cy="10" rx="25" ry="4.5"/>
+                        <ellipse class="mug-coffee" cx="29" cy="10.6" rx="21.5" ry="3"/>
+                    </svg>
+                    <span class="obj__dot" aria-hidden="true"></span>
+                    <span class="obj__label">Say hello</span>
+                </a>
+                <a class="obj sketchbook" href="/explorations">
+                    <svg class="sketchbook-art" viewBox="0 0 112 34.6" aria-hidden="true" focusable="false">
+                        <!-- lying flat on the desk, seen from slightly above -->
+                        <ellipse class="sketchbook-shadow" cx="52" cy="33.4" rx="48" ry="1.2"/>
+                        <!-- bottom cover -->
+                        <path class="sketchbook-cover" d="M5 26 H97 V32 Q97 34 95 34 H7 Q5 34 5 32 Z"/>
+                        <!-- page block (front edge) -->
+                        <rect class="sketchbook-pages" x="7" y="23" width="88" height="8"/>
+                        <path class="sketchbook-page-lines" d="M8 26 H94 M8 28.5 H94"/>
+                        <!-- top cover, in perspective -->
+                        <path class="sketchbook-cover" d="M15 6 H105 Q107 6 106 8 L97 23 H5 L14 7 Q14.5 6 15 6 Z"/>
+                        <!-- label on the cover -->
+                        <path class="sketchbook-label" d="M40 10 H72 L68.5 18 H36.5 Z"/>
+                        <!-- spiral along the left edge -->
+                        <g class="sketchbook-spiral">
+                            <path d="M17 7 q-6 0 -5 4"/>
+                            <path d="M14.5 11.5 q-6 0 -5 4"/>
+                            <path d="M12 16 q-6 0 -5 4"/>
+                            <path d="M9.5 20.5 q-6 0 -5 4"/>
+                        </g>
+                        <!-- pencil lying on top -->
+                        <g class="sketchbook-pencil">
+                            <path d="M58 21 L96 9 L98 12 L60 24 Z"/>
+                            <path class="sketchbook-pencil-end" d="M96 9 L100 7.8 L102 10.8 L98 12 Z"/>
+                            <path class="sketchbook-pencil-tip" d="M58 21 L60 24 L52 24.5 Z"/>
+                        </g>
+                    </svg>
+                    <span class="obj__dot" aria-hidden="true"></span>
+                    <span class="obj__label">Coding explorations</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+  </section>
+
+  <!-- Mobile only: greeting and buttons under the room -->
+  <div class="hero-intro">
+    <p class="hero-intro__eyebrow">UX/UI designer | Germany</p>
+    <!-- visual copy of the page's heading (the site's h1 is read instead) -->
+    <h1 aria-hidden="true">Hi, I'm <em>Samaia</em>.</h1>
+    <p>A UX/UI Designer shaping clarity into complex, structured and trust-sensitive interfaces.</p>
+    <a class="btn btn--primary" href="/work">See my work</a>
+    <a class="btn btn--secondary" href="https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view" target="_blank" rel="noopener">View CV</a>
+    <svg class="scroll-hint" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+<script src="./js/eyes.js"></script>
+<script src="./js/scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* ── Project card ─────────────────────────────────────────
+   Framed thumbnail (8px wood border), tag, title, short text, arrow.
+   The whole card is one link. */
+.pcard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 20px;
+  background-color: var(--color-card);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.pcard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--color-shadow);
+}
+
+/* Thumbnail in a wooden frame */
+.pcard__thumb {
+  padding: 20px 20px 0;
+}
+.pcard__frame {
+  position: relative;
+  height: 22rem;
+  border: 8px solid var(--color-wood);
+  border-radius: 4px;
+  /* one beige for every thumbnail (the room's wall colour; same in both themes) */
+  background-color: var(--color-wall);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(120, 90, 60, 0.15);
+}
+.pcard--compact .pcard__frame {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.pcard__frame img {
+  position: absolute;
+  inset: 20px 20px 0;
+  width: calc(100% - 40px);
+  height: calc(100% - 20px);
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Text */
+.pcard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px 24px;
+}
+.pcard__tag {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--color-accent-light);
+  color: var(--color-accent-dark);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.pcard__title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+.pcard__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.pcard--compact .pcard__text {
+  /* short: two lines at most */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Upcoming project (not clickable yet) ─────────────── */
+.pcard--upcoming {
+  cursor: default;
+}
+.pcard--upcoming:hover {
+  transform: none;
+  box-shadow: none;
+}
+.pcard--upcoming .pcard__frame img {
+  filter: blur(12px);
+  transform: scale(1.08);   /* hides the soft blurred edge */
+  opacity: 0.85;
+}
+.pcard__soon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 14px var(--color-shadow);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-accent-dark);
+}
+.pcard--upcoming .pcard__title {
+  color: var(--color-text-muted);
+}

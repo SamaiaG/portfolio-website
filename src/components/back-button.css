@@ -1,0 +1,25 @@
+/* Back button (top left of a page) */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.back-btn svg {
+  transition: transform 0.2s ease;
+}
+.back-btn:hover {
+  color: var(--color-accent-strong);
+}
+.back-btn:hover svg {
+  transform: translateX(-3px);
+}

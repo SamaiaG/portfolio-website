@@ -1,101 +1,100 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import Button from './Button'
-import { useContact } from '../context/ContactContext'
+import { Link, useLocation } from 'react-router-dom'
+import { useTheme, toggleTheme } from '../theme'
+import './navbar.css'
 
-const linkStyle = {
-  fontFamily: '"DM Sans", sans-serif',
-  color: 'rgb(69, 74, 106)',
-  fontSize: '1.2rem',
+const links = [
+  // case studies live under /collection, so Work stays highlighted there
+  { to: '/', label: 'Home', match: p => p === '/' },
+  { to: '/work', label: 'Work', match: p => p.startsWith('/work') || p.startsWith('/collection') },
+  // Explorations is not in the menu: it's reached from the sketchbook on the
+  // room's desk and from the "CSS Illustrations" link on the About page
+  { to: '/about', label: 'About me', match: p => p.startsWith('/about') },
+  { to: '/contact', label: 'Contact', match: p => p.startsWith('/contact') },
+]
+
+
+function NavLinks({ pathname, onNavigate }) {
+  return (
+    <>
+      {links.map(l => (
+        <Link
+          key={l.to}
+          to={l.to}
+          className="nav__link"
+          aria-current={l.match(pathname) ? 'page' : undefined}
+          onClick={onNavigate}
+        >
+          {l.label}
+        </Link>
+      ))}
+    </>
+  )
+}
+
+/* Lamp: switches the whole site (and the room) between day and night */
+function LampToggle() {
+  const dark = useTheme() === 'night'
+  const label = dark ? 'Switch the lamp off (light mode)' : 'Switch the lamp on (dark mode)'
+  return (
+    <button type="button" className="nav__lamp" onClick={toggleTheme} aria-pressed={dark} aria-label={label} title={label}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {/* shade, stem, base */}
+        <path d="M8 3h8l3 7H5z" fill={dark ? 'currentColor' : 'none'} />
+        <path d="M12 10v11M8 21h8" />
+        {/* light rays when on */}
+        {dark && <path d="M7 13l-2 2M17 13l2 2M12 13v1.5" />}
+      </svg>
+    </button>
+  )
 }
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { open: openContact } = useContact()
   const { pathname } = useLocation()
-  const navigate = useNavigate()
-
-  const navStyle = (path) => ({
-    ...linkStyle,
-    fontWeight: pathname === path ? 700 : undefined,
-  })
+  const close = () => setMenuOpen(false)
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center md:top-4 md:px-4">
-      <nav
-        className="container rounded-none md:rounded-[54px] backdrop-blur-[25px] bg-white/90 border-b border-white/30"
-        style={{
-          boxShadow: 'rgba(0, 0, 0, 0.1) 0px 8px 24px 0px',
-          height: menuOpen ? '100dvh' : undefined,
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        <div className="flex items-center justify-between px-5 py-2 md:px-10 md:py-3">
-          {/* Logo */}
-          <a href="/" className="opacity-100 md:opacity-80 md:hover:opacity-100 transition-opacity flex items-center md:w-auto">
-            <img
-              src="/logo.png"
-              alt="Logo"
-              className="h-16 w-auto md:h-20"
-            />
-          </a>
+    <div className="nav-wrap">
+      <nav className="nav" aria-label="Main">
+        <div className="nav__bar">
+          <Link to="/" className="nav__brand" onClick={close}>
+            {/* The logo is the only thing in this link, so its alt names the link.
+                Two versions: the CSS shows the light or dark one to match the theme
+                (the hidden one is display: none, so it is never read out twice) */}
+            <img className="nav__logo nav__logo--light" src="/assets/sg-logo.svg" alt="Samaia Gahramanov, home" width="44" height="44" />
+            <img className="nav__logo nav__logo--dark" src="/assets/sg-logo-dark.svg" alt="Samaia Gahramanov, home" width="44" height="44" />
+          </Link>
 
-          {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-10" style={linkStyle}>
-            <li><a href="/" className="hover:opacity-60 transition-opacity" style={navStyle('/')}>Home</a></li>
-            <li>
-              <Link to="/work" className="hover:opacity-60 transition-opacity" style={navStyle('/work')}>
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link to="/explorations" className="hover:opacity-60 transition-opacity" style={navStyle('/explorations')}>
-                Explorations
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="hover:opacity-60 transition-opacity" style={navStyle('/about')}>
-                About
-              </Link>
-            </li>
-          </ul>
+          {/* Right: links (desktop) + lamp, or lamp + menu toggle (mobile) */}
+          <div className="nav__right">
+            <div className="nav__links">
+              <NavLinks pathname={pathname} />
+            </div>
+            <LampToggle />
 
-          {/* Get in touch — desktop only */}
-          <div className="hidden md:block">
-            <Button onClick={openContact} variant="secondary"> Get in touch </Button>
+            {/* Mobile menu toggle */}
+            <button
+              type="button"
+              className="nav__toggle"
+              onClick={() => setMenuOpen(o => !o)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                {menuOpen
+                  ? <path d="M6 6l12 12M18 6L6 18" />
+                  : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
           </div>
-
-          {/* Mobile hamburger / close */}
-          <button
-            className="md:hidden flex items-center justify-center w-9 h-11"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            style={{ color: 'rgb(45, 42, 53)', position: 'relative' }}
-          >
-            {menuOpen ? (
-              <div style={{ position: 'relative', width: '36px', height: '36px' }}>
-                <span className="block w-9 h-0.5 bg-current rounded-full" style={{ position: 'absolute', top: '50%', left: 0, transform: 'rotate(45deg)' }} />
-                <span className="block w-9 h-0.5 bg-current rounded-full" style={{ position: 'absolute', top: '50%', left: 0, transform: 'rotate(-45deg)' }} />
-              </div>
-            ) : (
-              <div className="flex flex-col gap-[8px]">
-                <span className="block w-9 h-0.5 bg-current rounded-full" />
-                <span className="block w-9 h-0.5 bg-current rounded-full" />
-                <span className="block w-9 h-0.5 bg-current rounded-full" />
-              </div>
-            )}
-          </button>
         </div>
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="md:hidden flex flex-col items-center justify-start flex-1 w-full" style={{ gap: '50px', paddingTop: '40px' }}>
-            <a href="/" onClick={() => setMenuOpen(false)} className="hover:opacity-60 active:scale-95 transition-all" style={navStyle('/')}>Home</a>
-            <Link to="/work" onClick={() => setMenuOpen(false)} className="hover:opacity-60 active:scale-95 transition-all" style={navStyle('/work')}>Projects</Link>
-            <Link to="/explorations" onClick={() => setMenuOpen(false)} className="hover:opacity-60 active:scale-95 transition-all" style={navStyle('/explorations')}>Explorations</Link>
-            <Link to="/about" onClick={() => setMenuOpen(false)} className="hover:opacity-60 active:scale-95 transition-all" style={navStyle('/about')}>About</Link>
-            <Button onClick={() => { setMenuOpen(false); navigate('/contact') }} variant="secondary">Get in touch</Button>
+          <div id="mobile-menu" className="nav__menu">
+            <NavLinks pathname={pathname} onNavigate={close} />
           </div>
         )}
       </nav>

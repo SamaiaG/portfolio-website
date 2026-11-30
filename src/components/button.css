@@ -1,0 +1,67 @@
+/* ── Buttons ──────────────────────────────────────────────
+   primary:   filled wine, white text
+   secondary: wine outline, wine text
+   Fully round, at least 44px tall. Focus ring comes from index.css. */
+.sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 28px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-btn--primary {
+  background-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+.sg-btn--primary:hover {
+  background-color: var(--color-accent-strong-hover);
+}
+
+.sg-btn--secondary {
+  background-color: transparent;
+  color: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+.sg-btn--secondary:hover {
+  background-color: var(--color-accent-light);
+}
+
+.sg-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Round arrow (used on cards) ── */
+.sg-arrow {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-accent-strong);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+.sg-arrow:hover,
+.sg-arrow.is-active {
+  background-color: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}

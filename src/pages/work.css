@@ -1,7 +1,50 @@
+/* Back button at the same height as on the About page */
+.work-page {
+  padding-top: 110px;
+  padding-bottom: 100px;
+}
 @media (max-width: 768px) {
-  /* section tag: no top margin, 1rem label */
-  .work-section-tag {
-    margin-top: 0 !important;
+  .work-page { padding-top: 100px; }
+}
+
+/* Page header: back link, title, description */
+.work-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 0 48px;
+}
+.work-page > .back-btn {
+  margin-bottom: 24px;
+}
+.work-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.12;
+  color: var(--color-text);
+}
+.work-title em {
+  font-style: italic;
+  color: var(--color-accent-strong);
+}
+.work-desc {
+  max-width: 56ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+}
+
+@media (max-width: 768px) {
+  .work-head {
+    margin: 0 0 32px;
+  }
+  .work-desc {
+    font-size: 1.15rem;
   }
 
   /* projects stack to single column */

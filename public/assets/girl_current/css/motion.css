@@ -1,0 +1,74 @@
+/* ---------- Motion ----------
+   Subtle loops: blink, a cloud drifting past the window, pulsing hotspot dots.
+   Only transform and opacity are animated (including the individual
+   `translate` / `scale` / `rotate` properties). */
+
+@keyframes drift {
+  from {
+    translate: calc(-9 * var(--u)) 0;
+  }
+  to {
+    translate: calc(22 * var(--u)) 0;
+  }
+}
+
+@keyframes cheeks {
+  0%,
+  100% {
+    opacity: 0.66;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.08);
+  }
+}
+
+/* Blink: a quick close every ~5s */
+@keyframes blink {
+  0%, 93%, 100% { scale: 1 1; }
+  95.5% { scale: 1 0.1; }
+}
+
+@keyframes dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes lamp-shake {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -3deg; }
+  40% { rotate: 2.5deg; }
+  60% { rotate: -1.5deg; }
+  80% { rotate: 1deg; }
+}
+
+@keyframes cord-swing {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: 14deg; }
+  45% { rotate: -10deg; }
+  70% { rotate: 5deg; }
+  85% { rotate: -2deg; }
+}
+
+@keyframes smile {
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+/* ---------- Reduced motion: no loops, no transitions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene-wrap *,
+  .scene-wrap *::before,
+  .scene-wrap *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

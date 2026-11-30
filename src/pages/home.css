@@ -1,29 +1,157 @@
-@media (max-width: 768px) {
-  /* single column, same gap as work page */
+/* ── Home: below the room ─────────────────────────────── */
+
+/* Intro */
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 96px !important;
+  padding-bottom: 48px !important;
+}
+.home-intro__eyebrow {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.home-intro__title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1.12;
+  color: var(--color-text);
+}
+.home-intro__title em {
+  font-style: italic;
+  color: var(--color-accent-strong);
+}
+/* web: the line breaks after "complex," (the <br> is ignored when the text is hidden on phones) */
+.home-intro__text {
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.45rem;
+  line-height: 1.65;
+  color: var(--color-text-body);
+}
+.home-intro__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Selected work: three cards in a row */
+.selected-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
   .selected-work-grid {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile-only pieces are hidden on larger screens */
+.mobile-tiles {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* On phones the room already shows the same greeting and the two buttons
+     (girl_current/index.html, .hero-intro), so they aren't repeated here */
+  .home-intro__eyebrow,
+  .home-intro__buttons {
+    display: none;
+  }
+  /* keep the page's h1 for screen readers, hide it visually */
+  .home-intro__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  /* nothing visible is left in this block on phones, so it takes no space */
+  .home-intro {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    gap: 0;
+  }
+  /* the description is already in the room's greeting too */
+  .home-intro__text {
+    display: none;
+  }
+  /* Case studies: horizontal swipe carousel, next card peeking in */
+  #work {
+    padding-top: 40px !important;
+    padding-bottom: 32px !important;
+  }
+  .selected-work-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    margin: 0 -24px;          /* run to the screen edges */
+    padding: 4px 24px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .selected-work-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .selected-work-grid > * {
+    scroll-snap-align: start;
   }
 
-  /* first card loses its full-width span */
-  .selected-work-grid > *:first-child {
-    grid-column: auto !important;
+  /* 2 × 2 tiles with mini room objects */
+  .mobile-tiles {
+    display: block;
+    padding-bottom: 48px !important;
+  }
+  .mobile-tiles__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 132px;
+    padding: 18px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background-color: var(--color-surface);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: var(--color-text);
+    text-decoration: none;
+    text-align: center;
+  }
+  .tile svg {
+    width: 64px;
+    height: 48px;
+  }
+  .tile:active {
+    background-color: var(--color-hover);
   }
 
-  /* card image area */
-  .selected-work-grid a > div:first-child {
-    flex: 0 0 16rem !important;
-  }
-
-  /* card title */
-  .selected-work-grid h3 {
-    font-size: 1.6rem !important;
-  }
-
-  /* type label */
-  .selected-work-grid p:first-of-type {
-    font-size: 0.7rem !important;
-  }
-
-  
 }

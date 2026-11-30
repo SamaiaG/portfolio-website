@@ -12,6 +12,17 @@
     <meta property="og:url" content="https://samaiagahramanov.de" />
     <meta property="og:type" content="website" />
     <script>
+      // Apply the saved day/night theme before anything renders (see src/theme.js)
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('room-theme'); } catch (e) {}
+        if (t !== 'day' && t !== 'night') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        }
+        if (t === 'night') document.documentElement.classList.add('dark');
+      })();
+    </script>
+    <script>
       (function(l) {
         if (l.search[1] === '/') {
           var decoded = l.search.slice(1).split('&').map(function(s) {
