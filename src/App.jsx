@@ -25,8 +25,6 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import ProjectPage from './pages/ProjectPage'
 import PageNotFound from './pages/PageNotFound'
-import { ContactProvider } from './context/ContactContext'
-import ContactOverlay from './components/ContactOverlay'
 import SayHelloSticky from './components/SayHelloSticky'
 import Seo from './seo/Seo'
 import { workPath } from './seo/pages'
@@ -48,23 +46,20 @@ function LegacyProjectRoute() {
 
 export default function App() {
   return (
-    <ContactProvider>
-<BrowserRouter>
-        <ScrollToTop />
-        <Seo />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/explorations" element={<Explorations />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/work/:slug" element={<ProjectRoute />} />
-          <Route path="/collection/:slug" element={<LegacyProjectRoute />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<PageNotFound />} />
-        </Routes>
-        <SayHelloSticky />
-      </BrowserRouter>
-      <ContactOverlay />
-    </ContactProvider>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Seo />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/explorations" element={<Explorations />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/work/:slug" element={<ProjectRoute />} />
+        <Route path="/collection/:slug" element={<LegacyProjectRoute />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+      <SayHelloSticky />
+    </BrowserRouter>
   )
 }

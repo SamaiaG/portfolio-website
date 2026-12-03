@@ -1,6 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { useContact } from '../context/useContact'
+import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 import Button from '../components/Button'
 
 const textStyle = {
@@ -13,7 +13,7 @@ const mutedStyle = {
   color: 'var(--color-text-muted)',
 }
 
-function QuickLink({ href, onClick, label }) {
+function QuickLink({ href, label }) {
   const shared = {
     ...mutedStyle,
     fontSize: '15px',
@@ -26,20 +26,6 @@ function QuickLink({ href, onClick, label }) {
     background: 'none',
     border: 'none',
     padding: 0,
-  }
-
-  if (onClick) {
-    return (
-      <button
-        onClick={onClick}
-        style={shared}
-        onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-        onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-      >
-        <span style={{ fontSize: '14px' }}>→</span>
-        {label}
-      </button>
-    )
   }
 
   return (
@@ -56,17 +42,6 @@ function QuickLink({ href, onClick, label }) {
 }
 
 export default function PageNotFound() {
-  const { open: openContact } = useContact()
-  const navigate = useNavigate()
-
-  function handleContact() {
-    if (window.innerWidth < 768) {
-      navigate('/contact')
-    } else {
-      openContact()
-    }
-  }
-
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
@@ -81,8 +56,9 @@ export default function PageNotFound() {
         textAlign: 'center',
       }}>
 
-        {/* 404 illustration block */}
-        <div style={{
+        {/* 404 illustration block: decoration ("4", the illustration, "4");
+            the heading below says it in words */}
+        <div aria-hidden="true" style={{
           position: 'relative',
           display: 'flex',
           alignItems: 'center',
@@ -117,6 +93,7 @@ export default function PageNotFound() {
             <iframe
               src="https://samaiag.github.io/css-fun/anxiety/index.html"
               title="404 illustration"
+              tabIndex={-1}
               style={{ width: '100%', height: '100%', border: 'none', pointerEvents: 'none' }}
             />
           </div>
@@ -169,10 +146,12 @@ export default function PageNotFound() {
         <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <QuickLink href="/work" label="Projects" />
           <QuickLink href="/about" label="About" />
-          <QuickLink onClick={handleContact} label="Contact" />
+          <QuickLink href="/contact" label="Contact" />
         </div>
 
       </main>
+
+      <Footer />
     </div>
   )
 }
