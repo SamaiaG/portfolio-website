@@ -2,7 +2,9 @@
    The room is drawn on a 225 × 100 grid (1440 × 640 at desktop).
    --u is one grid unit: 1% of the stage height, or 1/225 of its width.
    Positions use %, sizes use --u (based on cqw), so the whole room
-   scales together as one piece. */
+   scales together as one piece.
+   The visible room (.room-view) has a fixed shape and shows a fixed number
+   of grid rows, so the floor never grows; narrower shapes crop the sides. */
 
 * {
   box-sizing: border-box;
@@ -25,19 +27,30 @@ html.theme-fading *::after {
               fill 0.5s ease, opacity 0.5s ease !important;
 }
 
-/* ---------- Full-page hero ----------
-   .scene-wrap fills the whole viewport.
-   .scene-backdrop paints wall + floor edge to edge.
-   .scene (the drawn room) keeps its 225 × 100 proportions, is scaled to the
-   largest size that fits ("contain") and centred. The backdrop uses the same
-   unit and offsets, so wallpaper dots and floorboards line up with the room. */
+/* ---------- Hero: a room seen from the front ----------
+   One-point perspective, like looking into a box:
+   - .room-view is the BACK WALL: fixed aspect ratio (--cols × --wall-rows grid
+     units), normally the full width of the hero. Everything that hangs on the
+     wall, the girl and the desk are drawn on it (.scene, positions in %).
+   - Ceiling: the back wall is a fixed number of grid rows (--wall-above rows
+     above the drawing), so it scales with everything on it. Space above it is
+     ceiling (--ceil); shorter screens have none and the wall runs to the top.
+   - The FLOOR (with the rug) and, rarely, SIDE WALLS fill the space around it.
+     They are drawn by js/scene.js into svg.room-shell from the back wall's corners.
+   - Free height (hero minus the drawn wall) is split evenly between wall above
+     the drawing and floor, with a minimum above that clears the site's nav.
+     Narrower, taller screens get more of both; the drawing never changes.
+   - Very wide, short screens: the back wall is capped at --cap of the height,
+     gets narrower than the hero, and side walls appear left and right.
+   Grid rows of the drawing: back wall 6–103 (floor line), tabletop 92–97,
+   desk front 97–109 (it stands on the floor, in front of the wall). */
 .scene-wrap {
   /* UI tokens (design system; dark values below) */
   --bg: #F6ECDF;
   --surface: #FFFDF8;     /* labels, hint pill */
   --text: #2E2420;
   --text-2: #6B5248;
-  --accent: #8C4A4A;      /* links, buttons, dots */
+  --accent: #8C4A4A;      /* links, buttons */
   --accent-h: #6E3333;
   --on-accent: #FFFFFF;
   --tint: #F1E3E0;
@@ -53,7 +66,7 @@ html.theme-fading *::after {
   --curtain: #E6C766;
 
   /* Room surfaces: swapped at night */
-  --wall: #F3E6D6;
+  --wall: #EADCCB;
   --wall-dot: #E7D4BB;
   --wood-floor: #A87B5A;
   --floor-line: #96694A;
@@ -69,6 +82,41 @@ html.theme-fading *::after {
   --shade: 0;       /* dark overlay over the wall */
   --moon: 0;        /* moon + lit windows */
   --lamp-on: 0;     /* lamp light circle + cone */
+  --rug: #A9B3A1;   /* muted sage, darker at night */
+  --rug-edge: #C3CBBB;
+
+  /* Ceiling (taller screens) and side walls (very wide screens); js/scene.js draws them */
+  --ceiling: #EFE4D6;     /* a step off the wall colour */
+  --ceiling-line: #E2D3C0; /* lines on the ceiling, in the floor's perspective */
+  --side-wall: #EADCCB;   /* a step darker than the wall */
+
+  /* Back wall: --cols × --wall-rows grid units, starting at grid row --wall-top.
+     cqw / cqh are the wrap's size (the wrap is the size container). */
+  --cols: 225;
+  --wall-top: 6;
+  --wall-rows: 97;
+  --cap: 0.88;              /* back wall at most this share of the room's height */
+  --room-h: 100cqh;         /* top of the hero to the front edge of the floor */
+  --wall-ratio: calc(var(--cols) / var(--wall-rows));
+  --bh: min(calc(100cqw / var(--wall-ratio)), calc(var(--room-h) * var(--cap)));
+  --bw: calc(var(--bh) * var(--wall-ratio));
+  --ru: calc(var(--bw) / var(--cols));                    /* one grid unit */
+  --bl: calc((100cqw - var(--bw)) / 2);                   /* back wall left */
+  /* Free height --f = wall above the drawing + floor, split evenly. The part
+     above is at least --ceil-min, so the wall objects and their hover labels
+     sit below the site's floating nav; the floor keeps at least 5% of the
+     height in front of the desk (which stands 6 rows in front of the wall). */
+  --ceil-min: 88px;
+  --f: calc(var(--room-h) - var(--bh));
+  --desk-depth: calc(6 * var(--ru));
+  --bt: min(max(calc(0.5 * var(--f)), var(--ceil-min)),
+            calc(var(--f) - var(--desk-depth) - 0.05 * var(--room-h)));   /* top of the drawn wall (row --wall-top) */
+  /* The back wall has a fixed size in grid units: --wall-above rows above the
+     drawing, down to the floor line. Whatever space is left above it is
+     ceiling; on shorter screens there is none and the wall's top is cut off
+     by the top of the hero, as if the view ended there. */
+  --wall-above: 16;
+  --ceil: max(0px, calc(var(--bt) - var(--wall-above) * var(--ru)));    /* ceiling depth */
 
   position: relative;
   width: 100%;
@@ -76,50 +124,59 @@ html.theme-fading *::after {
   height: 100svh;  /* full height on mobile browsers too */
   overflow: hidden;
   container-type: size; /* cqw / cqh below refer to the viewport-sized wrap */
-  display: grid;
-  place-items: center;
 }
-
+/* Ceiling, side walls and floor (svg filled in by js/scene.js) */
 .scene-backdrop {
-  --stage-w: min(100cqw, 225cqh);
-  --u: calc(var(--stage-w) / 225);
-  --stage-x: calc((100cqw - var(--stage-w)) / 2);
-  --stage-y: calc((100cqh - 100 * var(--u)) / 2);
-
-  position: absolute;
-  inset: 0;
-  background-color: var(--wall);
-  /* subtle dotted wallpaper, aligned with the room */
-  background-image: radial-gradient(var(--wall-dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
-  background-size: calc(5 * var(--u)) calc(5 * var(--u));
-  background-position: var(--stage-x) var(--stage-y);
-}
-
-.scene-backdrop .floor {
   position: absolute;
   left: 0;
-  right: 0;
-  top: calc(var(--stage-y) + 86 * var(--u));
-  bottom: 0;
-  border-top: calc(1.2 * var(--u)) solid var(--baseboard); /* skirting board */
-  background-color: var(--wood-floor);
-  background-image: linear-gradient(
-    90deg,
-    var(--wood-floor) 0 calc(14 * var(--u)),
-    var(--floor-line) calc(14 * var(--u)) calc(14.4 * var(--u))
-  );
-  background-size: calc(14.4 * var(--u)) 100%;
-  background-position: var(--stage-x) 0;
+  top: 0;
+  width: 100%;
+  height: var(--room-h);
+  background-color: var(--side-wall); /* until the script has drawn */
+}
+.room-shell {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shell-side    { fill: var(--side-wall); }
+.shell-ceiling { fill: var(--ceiling); }
+.shell-beam    { fill: var(--ceiling-line); }
+.shell-floor   { fill: var(--wood-floor); }
+.shell-plank   { fill: var(--floor-line); }
+.shell-rug     { fill: var(--rug); }
+.shell-rug-edge { fill: none; stroke: var(--rug-edge); }
+.shell-base    { fill: var(--baseboard); } /* skirting board along the back of the floor */
+
+/* The back wall, with the dotted wallpaper aligned to the drawing's grid.
+   It starts under the ceiling (--ceil, often 0: then at the top of the hero);
+   the drawing itself starts --bt below the top, so the nav stays clear of it. */
+.room-view {
+  --u: var(--ru);
+
+  position: absolute;
+  left: var(--bl);
+  top: var(--ceil);
+  width: var(--bw);
+  height: calc(var(--bt) - var(--ceil) + var(--bh));
+  background-color: var(--wall);
+  background-image: radial-gradient(var(--wall-dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
+  background-size: calc(5 * var(--u)) calc(5 * var(--u));
+  background-position: calc((var(--cols) - 225) / 2 * var(--u)) calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--u));
 }
 
 /* ---------- Stage (the drawn room) ----------
    The room is drawn on a 225 × 100 grid (1440 × 640 at desktop).
-   --u is one grid unit: 1% of the stage height, or 1/225 of its width. */
+   --u is one grid unit: 1% of the stage height, or 1/225 of its width.
+   Anchored to the back wall: grid row --wall-top at the wall's top edge,
+   centred (phones show only the middle --cols columns). */
 .scene {
   --u: calc(100cqw / 225);
 
-  position: relative;
-  width: min(100cqw, 225cqh); /* contain: as big as fits in the viewport */
+  position: absolute;
+  left: calc(50% - 112.5 * var(--ru));
+  top: calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--ru));
+  width: calc(225 * var(--ru));
   aspect-ratio: 1440 / 640;
   container-type: inline-size; /* makes cqw inside refer to the stage */
   isolation: isolate; /* keeps the negative z-indexes inside the stage */
@@ -194,19 +251,26 @@ html.dark .scene-wrap {
   --shade: 0.42;
   --moon: 1;
   --lamp-on: 1;
+  --rug: #505A4E;
+  --rug-edge: #626C5F;
+  /* the back wall is darkened by .night-shade; this matches it, a step darker */
+  --side-wall: #463935;
+  /* ceiling: under the same night overlay as the wall, so night colours a step off the wall */
+  --ceiling: #85705F;
+  --ceiling-line: #77624F;
 }
 
-/* Dark overlay over the wall and the wall objects: one layer inside the
-   room, stretched to the screen edges and down to the floor line, so the
-   floor (own night colours) and the girl + desk (drawn above) stay bright. */
+/* Dark overlay over the back wall and the wall objects: exactly the back
+   wall's area (in % of the stage), so the side walls and floor (own
+   night colours) and the girl + desk (drawn above) stay as they are. */
 .night-shade {
   position: absolute;
-  top: -100vh;
-  left: -100vw;
-  right: -100vw;
-  bottom: 14%; /* floor starts at 86% of the room */
+  top: -100vh; /* up to the top of the hero (the wall has no ceiling) */
+  bottom: calc((100 - var(--wall-top) - var(--wall-rows)) * 1%);
+  left: calc((225 - var(--cols)) / 450 * 100%);
+  right: calc((225 - var(--cols)) / 450 * 100%);
   background: #140F1A;
   opacity: var(--shade);
   pointer-events: none;
-  z-index: 40; /* above curtains and window bars; below dots/labels (50) and hovered objects (60) */
+  z-index: 40; /* above curtains and window bars; below labels (50) and hovered objects (60) */
 }

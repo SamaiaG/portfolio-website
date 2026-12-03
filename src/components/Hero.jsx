@@ -1,6 +1,8 @@
-// Hero: the interactive room, full page (width and height).
+// Hero: the interactive room.
 // The room lives as a standalone page in public/assets/girl_current/ and is
 // embedded here. Links inside it open in the full window (<base target="_top">).
+// Full screen height: the room scales to fill it without adding floor
+// (girl_current/css/scene.css); on phones the greeting and buttons sit under it.
 export default function Hero() {
   return (
     <section

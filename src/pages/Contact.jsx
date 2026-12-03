@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { usePageTitle } from '../hooks/usePageTitle'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Button from '../components/Button'
@@ -11,7 +10,7 @@ import './contact.css'
 const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
 const EMAIL = 'samaiagahramanov@gmail.com'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/samaia-gahramanov/'
-const CV_URL = 'https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view'
+const CV_URL = 'https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing'
 
 function FormField({ label, type = 'text', value, onChange, multiline }) {
   const [focused, setFocused] = useState(false)
@@ -49,7 +48,6 @@ function FormField({ label, type = 'text', value, onChange, multiline }) {
 }
 
 export default function Contact() {
-  usePageTitle('Contact | Samaia Gahramanov')
   const navigate = useNavigate()
   const [form, setForm] = useState({ Name: '', Email: '', Message: '' })
   const [status, setStatus] = useState('idle')

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../hooks/usePageTitle'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import BaseSectionTag from '../components/BaseSectionTag'
@@ -27,7 +26,7 @@ const principles = [
   },
 ]
 
-const CV_URL = 'https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view'
+const CV_URL = 'https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing'
 
 /* My path. Every field except text is optional:
    years, title, tags, image (+ imageAlt), tone ('pink').
@@ -96,7 +95,6 @@ const hobbies = [
 ]
 
 export default function About() {
-  usePageTitle('About · Samaia Gahramanov')
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
@@ -129,7 +127,7 @@ export default function About() {
               {/* arch frame: cream mat, thin outline, offset pink block behind */}
               <div className="about-hero-photo">
                 <div className="about-arch">
-                  <img src="/assets/my-photo2.png" alt="Samaia Gahramanov" />
+                  <img src="/assets/my-photo2.png" alt="Samaia Gahramanov" width="750" height="761" />
                 </div>
               </div>
             </div>

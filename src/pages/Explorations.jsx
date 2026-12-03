@@ -1,4 +1,3 @@
-import { usePageTitle } from '../hooks/usePageTitle'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import FadeIn from '../components/FadeIn'
@@ -60,7 +59,6 @@ function IllustrationCard({ title, folder }) {
 }
 
 export default function Explorations() {
-  usePageTitle('Explorations · Samaia Gahramanov')
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
@@ -100,7 +98,7 @@ export default function Explorations() {
             <h2 id="xp-practical" className="xp-subtitle">When curiosity gets practical</h2>
             <article className="xp-feature">
               <div className="xp-feature__img">
-                <img src="/assets/pickperfect.webp" alt="PickPerfect: the app's main screen" loading="lazy" />
+                <img src="/assets/pickperfect.webp" alt="PickPerfect: the app's main screen" width="1902" height="881" loading="lazy" />
               </div>
               <div className="xp-feature__body">
                 <h3 className="xp-feature__title">PickPerfect</h3>

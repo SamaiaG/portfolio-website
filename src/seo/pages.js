@@ -1,0 +1,92 @@
+/* Page titles, descriptions and social preview tags for every route.
+   Used in two places so they always match:
+   - src/seo/Seo.jsx updates the tags while you click around the site
+   - scripts/prerender-head.mjs writes them into a static HTML file per route
+     at build time, because LinkedIn, WhatsApp and Slack don't run JavaScript */
+
+export const SITE_URL = 'https://samaiagahramanov.de'
+export const SITE_NAME = 'Samaia Gahramanov'
+// TODO: add public/og-image.jpg (1200 × 630). Until it exists, previews show no image.
+export const DEFAULT_IMAGE = { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Samaia Gahramanov, UX/UI Designer in Cologne' }
+
+const HOME = {
+  title: 'Samaia Gahramanov – UX/UI Designer in Cologne',
+  description: 'UX/UI designer near Cologne. I take projects from first research to a live product: user research, prototyping, usability testing and Webflow builds.',
+  ogDescription: 'From first research to a live product. Case studies, process and results.',
+}
+
+const PAGES = {
+  '/': HOME,
+  '/work': {
+    title: `Work – ${SITE_NAME}`,
+    description: 'Case studies: a live website redesign for an animal shelter, a released desktop game and a mobile app concept.',
+  },
+  '/explorations': {
+    title: `Explorations – ${SITE_NAME}`,
+    description: 'Small things I made with HTML and CSS: illustrations, animations and experiments.',
+  },
+  '/about': {
+    title: `About – ${SITE_NAME}`,
+    description: 'UX/UI designer with a background in applied computer science and software testing, based near Cologne.',
+  },
+  '/contact': {
+    title: `Contact – ${SITE_NAME}`,
+    description: 'Get in touch about a project, a role or a collaboration.',
+  },
+}
+
+// Case study titles (the description comes from the project's shortDescription)
+const CASE_TITLES = {
+  'tierheim-helenenhof': 'Tierheim Helenenhof: website redesign',
+  'pentis': 'Pentis: game UX and release',
+  'side-by-side-redesign': 'SideBySide: mobile app redesign',
+}
+
+const NOT_FOUND = {
+  title: `Page not found – ${SITE_NAME}`,
+  description: 'This page does not exist. Go back to the home page or see the work.',
+  noindex: true,
+}
+
+// Keep descriptions under ~155 characters: use the first sentence if the text is longer
+function shorten(text = '') {
+  if (text.length <= 155) return text
+  const first = text.match(/^.*?[.!?](\s|$)/)?.[0].trim()
+  return first && first.length <= 155 ? first : text.slice(0, 152).replace(/\s+\S*$/, '') + '…'
+}
+
+export const liveProjects = projects => projects.filter(p => p.status === 'live')
+
+/* Every route that gets its own static HTML file and a sitemap entry */
+export function allRoutes(projects) {
+  return [...Object.keys(PAGES), ...liveProjects(projects).map(p => `/collection/${p.id}`)]
+}
+
+/* Tags for one path. imageSizes is src/data/image-sizes.json ({ path: [w, h] }) */
+export function seoFor(pathname, projects, imageSizes = {}) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  let page = PAGES[path]
+  let image = DEFAULT_IMAGE
+
+  const slug = path.match(/^\/collection\/([^/]+)$/)?.[1]
+  if (slug) {
+    const p = liveProjects(projects).find(x => x.id === slug)
+    if (p) {
+      page = { title: `${CASE_TITLES[p.id] || p.title} – ${SITE_NAME}`, description: shorten(p.shortDescription) }
+      // The case study's hero is the preview image when it is big enough
+      const hero = p.heroImage || p.cardImage
+      const size = imageSizes[hero]
+      if (hero && size && size[0] >= 1200) {
+        image = { url: SITE_URL + encodeURI(hero), width: size[0], height: size[1], alt: `${p.title}: final design shown on screen` }
+      }
+    }
+  }
+
+  if (!page) return { ...NOT_FOUND, url: SITE_URL + path, ogDescription: NOT_FOUND.description, image }
+  return {
+    ...page,
+    ogDescription: page.ogDescription || page.description,
+    url: path === '/' ? `${SITE_URL}/` : SITE_URL + path,
+    image,
+  }
+}

@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { usePageTitle } from '../hooks/usePageTitle'
 import ReadingProgress from '../components/ReadingProgress'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -263,7 +262,6 @@ function buildSections(p) {
 }
 
 export default function ProjectPage({ project: p }) {
-  usePageTitle(`${p.title} · Samaia Gahramanov`)
 
   const tags = list(p.tags)
 

@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./css/motion.css">
     <link rel="stylesheet" href="./css/mobile.css">
     <title>The room</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <script>
       // Apply the saved day/night theme before anything renders (same key as the site)
       (function () {
@@ -29,13 +30,40 @@
 </head>
 <body>
 <div class="scene-wrap">
-  <!-- wall + floor, edge to edge -->
+  <!-- Ceiling (taller screens), floor and (very wide screens) side walls around the back wall, drawn in perspective
+       by js/scene.js from the back wall's corners (css/scene.css) -->
   <div class="scene-backdrop" aria-hidden="true">
-    <div class="floor"></div>
+    <svg class="room-shell" focusable="false">
+      <defs>
+        <clipPath id="floor-clip"><polygon class="shell-floor-clip"/></clipPath>
+        <clipPath id="ceiling-clip"><polygon class="shell-ceiling-clip"/></clipPath>
+      </defs>
+      <!-- ceiling: only on taller screens, lines running to the same vanishing point as the floor -->
+      <polygon class="shell-ceiling"/>
+      <g class="shell-beams" clip-path="url(#ceiling-clip)"></g>
+      <polygon class="shell-side shell-side--left"/>
+      <polygon class="shell-side shell-side--right"/>
+      <polygon class="shell-floor"/>
+      <g class="shell-planks" clip-path="url(#floor-clip)"></g>
+      <!-- rug: a rectangle lying on the floor under the desk, running off the front edge -->
+      <g clip-path="url(#floor-clip)">
+        <polygon class="shell-rug"/>
+        <path class="shell-rug-edge"/>
+      </g>
+      <rect class="shell-base"/>
+    </svg>
   </div>
 
+  <!-- Quiet hint, bottom left (top left on phones). Text depends on the device (css/interactive.css) -->
+  <p class="room-hint">
+    <span class="room-hint__mouse">Click around the room to explore</span>
+    <span class="room-hint__touch">Tap around the room to explore</span>
+  </p>
+
+  <!-- The back wall: fixed shape, full width (css/scene.css) -->
+  <div class="room-view">
+
   <section class="scene" data-theme="day" aria-label="My room — each object opens part of the portfolio">
-    <span class="tap-hint" aria-hidden="true">Tap the room</span>
 
     <!-- Wall and wall objects. DOM order = Tab order: left to right. -->
     <div class="room">
@@ -56,7 +84,6 @@
                     </g>
                 </svg>
             </span>
-            <span class="obj__dot" aria-hidden="true"></span>
             <span class="obj__label">Tierheim Helenenhof</span>
         </a>
 
@@ -77,7 +104,6 @@
                     </g>
                 </svg>
             </span>
-            <span class="obj__dot" aria-hidden="true"></span>
             <span class="obj__label">Side By Side</span>
         </a>
 
@@ -108,7 +134,6 @@
                     </g>
                 </svg>
             </span>
-            <span class="obj__dot" aria-hidden="true"></span>
             <span class="obj__label">Pentis</span>
         </a>
         </div>
@@ -121,7 +146,6 @@
                 <span class="book bk2" aria-hidden="true"></span>
                 <span class="book bk3" aria-hidden="true"></span>
                 <span class="book bk4" aria-hidden="true"></span>
-                <span class="obj__dot" aria-hidden="true"></span>
                 <span class="obj__label">Skills</span>
             </a>
             <a class="obj shelf-camera" href="/about#hobbies">
@@ -134,7 +158,6 @@
                     <circle class="camera-glass" cx="30" cy="27" r="9.5"/>
                     <circle class="camera-shine" cx="26.5" cy="23.5" r="2.5"/>
                 </svg>
-                <span class="obj__dot" aria-hidden="true"></span>
                 <span class="obj__label">Hobbies</span>
             </a>
             <a class="obj shelf-globe" href="/about#languages">
@@ -152,7 +175,6 @@
                     <rect class="globe-stand" x="23" y="47" width="4" height="10"/>
                     <ellipse class="globe-stand" cx="25" cy="59" rx="12" ry="4"/>
                 </svg>
-                <span class="obj__dot" aria-hidden="true"></span>
                 <span class="obj__label">Languages</span>
             </a>
         </div>
@@ -192,13 +214,12 @@
             <!-- curtains are part of the link: on hover they open -->
             <span class="curtain cu1" aria-hidden="true"></span>
             <span class="curtain cu2" aria-hidden="true"></span>
-            <span class="obj__dot" aria-hidden="true"></span>
             <span class="obj__label">About me</span>
         </a>
 
         <!-- Corkboard: CV, Germany flag, LinkedIn -->
         <div class="board">
-            <a class="obj board-cv" href="https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view" target="_blank" rel="noopener">
+            <a class="obj board-cv" href="https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing" target="_blank" rel="noopener">
                 <svg class="board-art" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
                     <rect class="paper" x="2" y="4" width="96" height="64" rx="2"/>
                     <rect class="cv-line" x="16" y="20" width="44" height="5" rx="2.5"/>
@@ -208,7 +229,6 @@
                     <circle class="pin" cx="50" cy="8" r="5.5"/>
                     <circle class="pin-shine" cx="48.3" cy="6.3" r="1.6"/>
                 </svg>
-                <span class="obj__dot" aria-hidden="true"></span>
                 <span class="obj__label">My CV</span>
             </a>
 
@@ -233,7 +253,6 @@
                     <circle class="pin" cx="40" cy="8" r="4.5"/>
                     <circle class="pin-shine" cx="38.6" cy="6.6" r="1.3"/>
                 </svg>
-                <span class="obj__dot" aria-hidden="true"></span>
                 <span class="obj__label">LinkedIn</span>
             </a>
         </div>
@@ -301,7 +320,6 @@
                     <span class="lamp-cord" aria-hidden="true"></span>
                     <span class="lamp-leg" aria-hidden="true"></span>
                     <span class="lamp-base" aria-hidden="true"></span>
-                    <span class="obj__dot" aria-hidden="true"></span>
                     <span class="obj__label">Switch the lamp on (dark mode)</span>
                 </button>
                 <!-- laptop: decoration only, not interactive -->
@@ -321,7 +339,6 @@
                         <ellipse class="mug-rim" cx="29" cy="10" rx="25" ry="4.5"/>
                         <ellipse class="mug-coffee" cx="29" cy="10.6" rx="21.5" ry="3"/>
                     </svg>
-                    <span class="obj__dot" aria-hidden="true"></span>
                     <span class="obj__label">Say hello</span>
                 </a>
                 <a class="obj sketchbook" href="/explorations">
@@ -351,14 +368,19 @@
                             <path class="sketchbook-pencil-tip" d="M58 21 L60 24 L52 24.5 Z"/>
                         </g>
                     </svg>
-                    <span class="obj__dot" aria-hidden="true"></span>
                     <span class="obj__label">Coding explorations</span>
                 </a>
+            </div>
+            <!-- desk front: tabletop down to the floor, two drawers -->
+            <div class="desk-front" aria-hidden="true">
+                <span class="drawer"></span>
+                <span class="drawer"></span>
             </div>
         </div>
     </div>
 
   </section>
+  </div>
 
   <!-- Mobile only: greeting and buttons under the room -->
   <div class="hero-intro">
@@ -367,7 +389,7 @@
     <h1 aria-hidden="true">Hi, I'm <em>Samaia</em>.</h1>
     <p>A UX/UI Designer shaping clarity into complex, structured and trust-sensitive interfaces.</p>
     <a class="btn btn--primary" href="/work">See my work</a>
-    <a class="btn btn--secondary" href="https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view" target="_blank" rel="noopener">View CV</a>
+    <a class="btn btn--secondary" href="https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing" target="_blank" rel="noopener">View CV</a>
     <svg class="scroll-hint" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>

@@ -124,15 +124,18 @@
 
 /* The window itself stays still; the curtains slide apart instead */
 .obj.window:hover,
-.obj.window:focus-visible {
+.obj.window:focus-visible,
+.obj.window.is-hinting {
   translate: none; /* overrides the lift from interactive.css */
 }
 .window:hover .cu1,
-.window:focus-visible .cu1 {
+.window:focus-visible .cu1,
+.window.is-hinting .cu1 {
   translate: calc(-4 * var(--u)) 0;
 }
 .window:hover .cu2,
-.window:focus-visible .cu2 {
+.window:focus-visible .cu2,
+.window.is-hinting .cu2 {
   translate: calc(4 * var(--u)) 0;
 }
 
@@ -373,9 +376,54 @@
 .table {
   width: calc(100 * var(--u));
   height: calc(5 * var(--u));
-  background-color: var(--desk);
+  /* front edge of the tabletop: a little lighter than the drawer front */
+  background-color: color-mix(in srgb, var(--desk) 90%, #FFFFFF);
   position: relative;
   top: calc(12 * var(--u));
+}
+
+/* Desk front: from the tabletop down to the floor (rows 97–109), as wide as
+   the desk, a little darker than the top. Covers everything below the top.
+   The back wall ends at row 103, so the desk stands on the floor in front of it. */
+.desk-front {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(12 * var(--u));
+  display: flex;
+  gap: calc(3 * var(--u));
+  padding: calc(1.8 * var(--u)) calc(3 * var(--u)) calc(2.4 * var(--u));
+  background-color: color-mix(in srgb, var(--desk) 86%, #3B2A1E);
+  z-index: 3; /* above the girl, below the objects on the desk */
+}
+/* kick plate: a darker strip along the bottom of the desk front (6–8px on desktop) */
+.desk-front::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(3px, calc(1.1 * var(--u)), 8px);
+  background: color-mix(in srgb, var(--desk) 62%, #3B2A1E);
+}
+.drawer {
+  position: relative;
+  flex: 1;
+  border: calc(0.35 * var(--u)) solid color-mix(in srgb, var(--desk) 70%, #3B2A1E);
+  border-radius: calc(0.6 * var(--u));
+}
+/* small round knob in the middle of each drawer */
+.drawer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(1.6 * var(--u));
+  height: calc(1.6 * var(--u));
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--desk) 45%, #3B2A1E);
 }
 
 .on-table {
@@ -533,12 +581,14 @@
   transform-origin: 50% 100%;
 }
 .obj.lamp:hover,
-.obj.lamp:focus-visible {
+.obj.lamp:focus-visible,
+.obj.lamp.is-hinting {
   translate: none; /* overrides the lift from interactive.css */
   animation: lamp-shake 0.6s ease-in-out;
 }
 .obj.lamp:hover .lamp-cord,
-.obj.lamp:focus-visible .lamp-cord {
+.obj.lamp:focus-visible .lamp-cord,
+.obj.lamp.is-hinting .lamp-cord {
   animation: cord-swing 0.9s ease-in-out;
 }
 

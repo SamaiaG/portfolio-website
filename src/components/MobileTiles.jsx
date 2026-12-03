@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const CV_URL = 'https://drive.google.com/file/d/1EgJ6MqRQmT7_guZtThFwSn7cDFkXl-4Y/view'
+const CV_URL = 'https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing'
 
 /* Mini versions of the room objects. They keep their own colours in both
    themes (they are things in the room). */

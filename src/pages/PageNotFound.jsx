@@ -1,5 +1,4 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { usePageTitle } from '../hooks/usePageTitle'
 import { useContact } from '../context/ContactContext'
 import Navbar from '../components/Navbar'
 import Button from '../components/Button'
@@ -57,7 +56,6 @@ function QuickLink({ href, onClick, label }) {
 }
 
 export default function PageNotFound() {
-  usePageTitle('Page Not Found · Samaia Gahramanov')
   const { open: openContact } = useContact()
   const navigate = useNavigate()
 
@@ -136,7 +134,7 @@ export default function PageNotFound() {
         </div>
 
         {/* Heading */}
-        <h2 style={{
+        <h1 style={{
           ...textStyle,
           fontSize: 'clamp(22px, 4vw, 32px)',
           fontWeight: 500,
@@ -148,7 +146,7 @@ export default function PageNotFound() {
             fontStyle: 'italic',
             color: 'var(--color-accent-strong)',
           }}>not found</em>
-        </h2>
+        </h1>
 
         {/* Description */}
         <p style={{

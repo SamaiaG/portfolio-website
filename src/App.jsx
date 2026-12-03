@@ -28,6 +28,7 @@ import PageNotFound from './pages/PageNotFound'
 import { ContactProvider } from './context/ContactContext'
 import ContactOverlay from './components/ContactOverlay'
 import SayHelloSticky from './components/SayHelloSticky'
+import Seo from './seo/Seo'
 import projects from './data/projects.json'
 
 function ProjectRoute() {
@@ -42,6 +43,7 @@ export default function App() {
     <ContactProvider>
 <BrowserRouter>
         <ScrollToTop />
+        <Seo />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />

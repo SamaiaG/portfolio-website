@@ -2,15 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: light)" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Samaia Gahramanov · UX/UI Designer</title>
-    <meta name="description" content="Samaia Gahramanov — UX/UI Designer based in Cologne, Germany. Crafting thoughtful, human-centered digital experiences." />
-    <meta property="og:title" content="Samaia Gahramanov · UX/UI Designer" />
-    <meta property="og:description" content="Crafting thoughtful, human-centered digital experiences." />
-    <meta property="og:url" content="https://samaiagahramanov.de" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Title, description and social tags are per page: src/seo/pages.js.
+         These are the home page values; the build writes each route's own (scripts/prerender-head.mjs). -->
+    <title>Samaia Gahramanov – UX/UI Designer in Cologne</title>
+    <meta name="description" content="UX/UI designer near Cologne. I take projects from first research to a live product: user research, prototyping, usability testing and Webflow builds." />
+    <link rel="canonical" href="https://samaiagahramanov.de/" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#F6ECDF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)" />
+
+    <!-- Social previews (LinkedIn, WhatsApp, Slack, Facebook) -->
+    <!-- TODO: og-image.jpg (1200 × 630) is not in public/ yet; until it is, previews show no image -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Samaia Gahramanov" />
+    <meta property="og:title" content="Samaia Gahramanov – UX/UI Designer in Cologne" />
+    <meta property="og:description" content="From first research to a live product. Case studies, process and results." />
+    <meta property="og:url" content="https://samaiagahramanov.de/" />
+    <meta property="og:image" content="https://samaiagahramanov.de/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Samaia Gahramanov, UX/UI Designer in Cologne" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- X / Twitter -->
+    <!-- TODO: same og-image.jpg as above -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Samaia Gahramanov – UX/UI Designer in Cologne" />
+    <meta name="twitter:description" content="From first research to a live product. Case studies, process and results." />
+    <meta name="twitter:image" content="https://samaiagahramanov.de/og-image.jpg" />
+
+    <!-- Structured data for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Samaia Gahramanov",
+      "jobTitle": "UX/UI Designer",
+      "url": "https://samaiagahramanov.de/",
+      "image": "https://samaiagahramanov.de/og-image.jpg",
+      "address": { "@type": "PostalAddress", "addressLocality": "Cologne", "addressCountry": "DE" },
+      "sameAs": ["https://www.linkedin.com/in/samaia-gahramanov"],
+      "knowsAbout": ["UX design", "UI design", "User research", "Usability testing", "Prototyping", "Figma", "Webflow"]
+    }
+    </script>
     <script>
       // Apply the saved day/night theme before anything renders (see src/theme.js)
       (function () {

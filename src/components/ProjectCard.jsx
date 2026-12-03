@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import imageSizes from '../data/image-sizes.json'
 import './project-card.css'
 
 /**
@@ -19,12 +20,13 @@ export default function ProjectCard({
   style,
 }) {
   const upcoming = status === 'upcoming'
+  const [w, h] = imageSizes[cardImage] ?? []
 
   const content = (
     <>
       <div className="pcard__thumb">
         <div className="pcard__frame">
-          {cardImage && <img src={cardImage} alt="" loading="lazy" />}
+          {cardImage && <img src={cardImage} alt="" width={w} height={h} loading="lazy" />}
           {upcoming && <span className="pcard__soon">Coming soon</span>}
         </div>
       </div>

@@ -5,7 +5,6 @@ import allProjects from '../data/projects.json'
 import ProjectCard from '../components/ProjectCard'
 import BackButton from '../components/BackButton'
 import FadeIn from '../components/FadeIn'
-import { usePageTitle } from '../hooks/usePageTitle'
 
 // newest first: higher "added" = added more recently
 const byNewest = (a, b) => (b.added ?? 0) - (a.added ?? 0)
@@ -16,7 +15,6 @@ const projects = [
 ]
 
 export default function Work() {
-  usePageTitle('Projects | Samaia Gahramanov')
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
