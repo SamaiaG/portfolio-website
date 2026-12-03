@@ -68,6 +68,7 @@
   /* Lines, shadows, scrims */
   --color-border:        #E7DCCF;  /* --line */
   --color-border-strong: #D9C7B5;  /* --line2 */
+  --color-border-input:  #9A8472;  /* form field borders: 3.5:1 on the field (WCAG 1.4.11) */
   --color-shadow:        rgba(46, 36, 32, 0.08);
   --color-scrim:         rgba(46, 36, 32, 0.45);
 }
@@ -105,6 +106,7 @@ html.dark {
 
   --color-border:        #3E332C;
   --color-border-strong: #56473D;
+  --color-border-input:  #806F62;  /* 3.5:1 on the field */
   --color-shadow:        rgba(0, 0, 0, 0.35);
   --color-scrim:         rgba(0, 0, 0, 0.6);
 }
