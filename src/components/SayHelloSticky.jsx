@@ -36,14 +36,17 @@ export default function SayHelloSticky() {
     }
   }, [pathname])
 
+  // in a landmark (aside), like everything else on the page; hidden from
+  // screen readers while it's hidden on screen
   return (
-    <Link
-      to="/contact"
-      className={`say-hello-sticky${visible ? ' is-visible' : ''}`}
-      aria-hidden={!visible}
-      tabIndex={visible ? undefined : -1}
-    >
-      Say hello
-    </Link>
+    <aside aria-label="Say hello" aria-hidden={!visible}>
+      <Link
+        to="/contact"
+        className={`say-hello-sticky${visible ? ' is-visible' : ''}`}
+        tabIndex={visible ? undefined : -1}
+      >
+        Say hello
+      </Link>
+    </aside>
   )
 }

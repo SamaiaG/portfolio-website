@@ -59,7 +59,7 @@
   }
 
   /* project card title */
-  .work-projects-grid h3 {
+  .work-projects-grid .pcard__title {
     font-size: 1.6rem !important;
   }
 

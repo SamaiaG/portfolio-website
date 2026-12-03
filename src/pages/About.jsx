@@ -149,7 +149,7 @@ export default function About() {
                 </p>
                 <div className="about-hero-ctas">
                   <Button variant="primary" href={CV_URL} target="_blank" rel="noopener">
-                    View CV<ExternalArrow /><span className="sr-only"> (opens in a new tab)</span>
+                    View CV<ExternalArrow /><span className="sr-only"> (PDF, opens in a new tab)</span>
                   </Button>
                   <Link to="/contact" className="sg-btn sg-btn--secondary">Say hello</Link>
                 </div>

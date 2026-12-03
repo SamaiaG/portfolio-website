@@ -8,6 +8,8 @@ import './project-card.css'
  *
  * status="upcoming" — not clickable yet: the image is blurred and a
  * "Coming soon" tag sits on top of it.
+ * headingLevel — the title's heading level: 3 under the home page's
+ * "Selected work" (h2), 2 on the Work page (straight under its h1).
  */
 export default function ProjectCard({
   title,
@@ -17,8 +19,10 @@ export default function ProjectCard({
   slug,
   status,
   variant = 'full',
+  headingLevel = 3,
   style,
 }) {
+  const Heading = `h${headingLevel}`
   const upcoming = status === 'upcoming'
   const [w, h] = imageSizes[cardImage] ?? []
 
@@ -33,7 +37,7 @@ export default function ProjectCard({
 
       <div className="pcard__body">
         {type && <span className="pcard__tag">{type}</span>}
-        <h3 className="pcard__title">{title}</h3>
+        <Heading className="pcard__title">{title}</Heading>
         {shortDescription && <p className="pcard__text">{shortDescription}</p>}
       </div>
     </>

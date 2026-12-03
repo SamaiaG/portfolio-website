@@ -282,7 +282,8 @@ export function PersonaCard({ persona }) {
   return (
     <li className="cs-card cs-persona">
       <div className="cs-persona__head">
-        {persona.photo && <Img src={persona.photo} alt={persona.name} className="cs-persona__photo" />}
+        {/* the name is printed right next to the photo: alt="" so it isn't read twice */}
+        {persona.photo && <Img src={persona.photo} alt="" className="cs-persona__photo" />}
         <div>
           <h3 className="cs-card__title">{persona.name}</h3>
           {persona.location && <p className="cs-card__text">{persona.location}</p>}

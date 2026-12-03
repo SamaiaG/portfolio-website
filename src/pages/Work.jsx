@@ -42,7 +42,7 @@ export default function Work() {
             gap: '20px',
           }}>
             {projects.map(project => (
-              <ProjectCard key={project.id} {...project} variant="full" />
+              <ProjectCard key={project.id} {...project} variant="full" headingLevel={2} />
             ))}
           </div>
         </FadeIn>
