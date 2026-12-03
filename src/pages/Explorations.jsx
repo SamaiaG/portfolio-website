@@ -38,7 +38,9 @@ function IllustrationCard({ title, folder }) {
   const path = encodeURIComponent(folder)
   return (
     <li className="xp-card">
-      <div className="xp-card__art">
+      {/* live preview: decoration (the card's title link names it), so hidden
+          from screen readers and out of the tab order */}
+      <div className="xp-card__art" aria-hidden="true">
         <iframe src={`${LIVE}/${path}/index.html`} title={title} loading="lazy" tabIndex={-1} />
       </div>
       <div className="xp-card__body">
