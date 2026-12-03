@@ -22,10 +22,10 @@ function Shot({ label, variant, shot }) {
       <figcaption className="ccard__pill">{label}</figcaption>
       {shot?.image ? (
         <ImageLightbox src={shot.image} alt={shot.alt ?? ''} triggerStyle={{ borderRadius: '14px' }}>
-          <div className="ccard__frame">
+          <span className="ccard__frame">
             <Img className="ccard__img" src={shot.image} alt={shot.alt ?? ''} />
             <span className="cs-img__pill" aria-hidden="true">Click to enlarge</span>
-          </div>
+          </span>
         </ImageLightbox>
       ) : (
         <div className="ccard__empty" aria-hidden="true" />

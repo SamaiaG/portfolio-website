@@ -109,6 +109,7 @@ html.dark .ccard__shot .ccard__img {
     0 8px 22px rgba(0, 0, 0, 0.45);
 }
 .ccard__frame {
+  display: block;
   position: relative;
 }
 .ccard__img {

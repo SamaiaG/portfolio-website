@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import ImageLightbox from '../ImageLightbox'
+import { trapFocus } from '../trapFocus'
 import ExternalArrow from '../ExternalArrow'
 import imageSizes from '../../data/image-sizes.json'
 import './case-study.css'
@@ -216,11 +217,12 @@ export function OverviewWithGoal({ children, goal, responsibilities }) {
    zoom: opens in a lightbox, with a "Click to enlarge" pill. */
 function Figure({ src, alt, caption, zoom = true, className = '' }) {
   if (!src) return null
+  // a span (display: block), so it can sit inside the lightbox's <button>
   const image = (
-    <div className="cs-img">
+    <span className="cs-img">
       <Img src={src} alt={alt} />
       {zoom && <span className="cs-img__pill" aria-hidden="true">Click to enlarge</span>}
-    </div>
+    </span>
   )
   return (
     <figure className={`cs-figure ${className}`.trim()}>
@@ -572,10 +574,14 @@ function PhonePlayer({ src, alt, inView = false, startAt, onEnlarge }) {
    Closes with the ✕, Escape or a click outside the phone. */
 function VideoLightbox({ flow, startAt, onClose }) {
   const closeRef = useRef(null)
+  const rootRef = useRef(null)
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
-    const onKey = e => { if (e.key === 'Escape') onClose() }
+    const onKey = e => {
+      if (e.key === 'Escape') onClose()
+      else trapFocus(e, rootRef.current)  // Tab stays inside (video controls + close)
+    }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
@@ -583,7 +589,7 @@ function VideoLightbox({ flow, startAt, onClose }) {
     }
   }, [onClose])
   return createPortal(
-    <div className="cs-vlb" onClick={onClose}>
+    <div className="cs-vlb" ref={rootRef} onClick={onClose}>
       <div
         className="cs-vlb__box"
         role="dialog"

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { trapFocus } from './trapFocus'
 
 /* Magnifier for the enlarged image: a round lens that follows the
    pointer (mouse, pen or finger) and shows that spot ZOOM× larger */
@@ -15,6 +16,19 @@ function MagnifierIcon() {
   )
 }
 
+// a <button> that looks like the block it wraps
+const buttonReset = {
+  display: 'block',
+  width: '100%',
+  padding: 0,
+  margin: 0,
+  border: 0,
+  background: 'none',
+  font: 'inherit',
+  color: 'inherit',
+  textAlign: 'inherit',
+}
+
 export default function ImageLightbox({ src, alt = '', radius = '20px', style, triggerStyle, imageStyle, children }) {
   const [open, setOpen] = useState(false)
   const [closeHovered, setCloseHovered] = useState(false)
@@ -24,6 +38,7 @@ export default function ImageLightbox({ src, alt = '', radius = '20px', style, t
   const [veryTall, setVeryTall] = useState(false)
   const triggerRef = useRef(null)
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
   const [magnify, setMagnify] = useState(false)
   const [lens, setLens] = useState(null) // { x, y, bgX, bgY, bgW, bgH } in screen pixels
   const [magHovered, setMagHovered] = useState(false)
@@ -56,7 +71,10 @@ export default function ImageLightbox({ src, alt = '', radius = '20px', style, t
     if (!open) return
     const trigger = triggerRef.current
     closeRef.current?.focus()
-    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = e => {
+      if (e.key === 'Escape') setOpen(false)
+      else trapFocus(e, dialogRef.current)  // Tab stays inside the dialog
+    }
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
@@ -66,17 +84,18 @@ export default function ImageLightbox({ src, alt = '', radius = '20px', style, t
 
   return (
     <>
+      {/* the trigger is a native button (Enter / Space for free); its
+          content is spans only, which is valid inside a button */}
       {children
-        ? <div
+        ? <button
+            type="button"
             ref={triggerRef}
-            role="button"
-            tabIndex={0}
             aria-label={alt ? `Open larger image: ${alt}` : 'Open larger image'}
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox() } }}
             onClick={openBox}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             style={{
+              ...buttonReset,
               cursor: 'zoom-in',
               height: '100%',
               transition: 'transform 0.2s ease',
@@ -84,16 +103,15 @@ export default function ImageLightbox({ src, alt = '', radius = '20px', style, t
               borderRadius: '16px',
               ...triggerStyle,
             }}
-          >{children}</div>
+          >{children}</button>
         : (
-          <div
+          <button
+            type="button"
             ref={triggerRef}
-            role="button"
-            tabIndex={0}
             aria-label={alt ? `Open larger image: ${alt}` : 'Open larger image'}
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox() } }}
             onClick={openBox}
             style={{
+              ...buttonReset,
               borderRadius: radius,
               overflow: 'hidden',
               border: '1px solid var(--color-border)',
@@ -104,7 +122,7 @@ export default function ImageLightbox({ src, alt = '', radius = '20px', style, t
             }}
           >
             <img src={src} alt={alt} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />
-          </div>
+          </button>
         )
       }
 
@@ -124,6 +142,7 @@ export default function ImageLightbox({ src, alt = '', radius = '20px', style, t
           }}
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={alt || 'Enlarged image'}
