@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import Button from '../components/Button'
 import BackButton from '../components/BackButton'
 import FadeIn from '../components/FadeIn'
+import ContactList from '../components/ContactList'
 import './contact.css'
 
 const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
@@ -91,19 +92,7 @@ export default function Contact() {
               I usually reply within 1–2 days.
             </p>
 
-            <ul className="contact-links" aria-label="Other ways to reach me">
-              <li><a className="contact-link contact-link--green" href={`mailto:${EMAIL}`} title={EMAIL}>Email</a></li>
-              <li>
-                <a className="contact-link contact-link--blue" href={LINKEDIN_URL} target="_blank" rel="noopener">
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a className="contact-link contact-link--yellow" href={CV_URL} target="_blank" rel="noopener">
-                  CV<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
+            <ContactList email={EMAIL} linkedinUrl={LINKEDIN_URL} cvUrl={CV_URL} />
           </div>
 
           {/* Right: the frame with the fields (or the thank-you message after sending) */}

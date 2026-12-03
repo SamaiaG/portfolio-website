@@ -5,7 +5,7 @@
   "title": "Tierheim Helenenhof",
   "year": 2026,
   "type": "Website Redesign",
-  "slug": "/collection/tierheim-helenenhof",
+  "slug": "/work/tierheim-helenenhof",
   "liveUrl": "https://www.tierheim-huerth.de/",
   "liveLabel": null,
   "prototypeUrlWeb": null,
@@ -95,7 +95,7 @@
   },
   "auditIntro": null,
   "auditImages": null,
-  "sitemapImage": "/assets/TierheimHelenenhof/tierheim-sitemap.png",
+  "sitemapImage": "/assets/TierheimHelenenhof/tierheim-sitemap.webp",
   "sitemapDescription": "I rebuilt the sitemap around what visitors come for: meeting the animals, adoption, and ways to help. Two navbars with 14 items became a single navbar with 6 items and a search bar.",
   "ideateIntro": "Paper sketches let me test layouts for desktop and mobile quickly, before any visual decisions.",
   "sketchImages": [
@@ -186,7 +186,7 @@
       "text": "Measure from day one: set up analytics before launch, to show the impact in numbers."
     }
   ],
-  "nextProjectId": "side-by-side-redesign",
+  "nextProjectId": "side-by-side",
   "previousProjectId": "pentis",
   "featured": true,
   "status": "live",
@@ -248,7 +248,7 @@
   "title": "Pentis",
   "year": 2026,
   "type": "Game UX & release",
-  "slug": "/collection/pentis",
+  "slug": "/work/pentis",
   "liveUrl": "https://grapefruit256.itch.io/pentis",
   "liveLabel": "Play on itch.io",
   "prototypeUrlWeb": null,
@@ -275,7 +275,7 @@
   "clientLabel": "Owner",
   "summary": {
     "problem": "Version 0.8.1 crashed on first launch, and its menus assumed you already knew how to play.",
-    "whatIDid": "Audit, proto-personas, new menu structure, consistent UI, help and onboarding, localisation (EN · DE · RO), Python build, playtests, release.",
+    "whatIDid": "Audit, proto-personas, new menu structure, consistent UI, help and onboarding, localisation (EN, DE, RO), Python build, playtests, release.",
     "solution": "Four clear menu actions, one way back on every screen, 8 new screens and a full translation.",
     "result": "Pentis 0.9 beta: the first public release for macOS and Windows. 0.8.1 crashed on every fresh install; 0.9 opens."
   },
@@ -341,7 +341,7 @@
   },
   "auditIntro": null,
   "auditImages": null,
-  "sitemapImage": "/assets/Pentis/pentis-sitemap@2x.png",
+  "sitemapImage": "/assets/Pentis/pentis-sitemap.webp",
   "sitemapDescription": "I cut the main menu to four actions: Start, Scoreboard, Options and Quit. Everything else moved into Options. On every screen, H opens help and Esc goes back.",
   "ideateIntro": null,
   "sketchImages": null,
@@ -447,7 +447,7 @@
     }
   ],
   "nextProjectId": "tierheim-helenenhof",
-  "previousProjectId": "side-by-side-redesign",
+  "previousProjectId": "side-by-side",
   "featured": true,
   "status": "live",
   "comparisons": [
@@ -515,12 +515,12 @@
   "comparisonsDescription": "Both versions are screenshots of the real game: 0.8.1 on the left, the 0.9 release on the right. Pentis 0.9 beta is the first public release for macOS and Windows."
   },
   {
-  "id": "side-by-side-redesign",
+  "id": "side-by-side",
   "added": 5,
   "title": "SideBySide",
   "year": 2026,
   "type": "Mobile App",
-  "slug": "/collection/side-by-side-redesign",
+  "slug": "/work/side-by-side",
   "liveUrl": null,
   "liveLabel": null,
   "prototypeUrlWeb": null,
@@ -875,7 +875,7 @@
     "title": "QuickXchange",
     "year": 2025,
     "type": "Concept Mobile App & Website",
-    "slug": "/collection/quickxchange",
+    "slug": "/work/quickxchange",
     "liveUrl": null,
     "liveLabel": null,
     "prototypeUrlWeb": "https://www.figma.com/proto/KNzcyIJ2DhsyAXAwa5rVnH/QuickXChange?node-id=1051-9553&t=mznK5R8FoVAx4JIB-1",
@@ -1012,17 +1012,17 @@
       }
     ],
     "nextProjectId": "pentis",
-    "previousProjectId": "side-by-side",
+    "previousProjectId": "side-by-side-v1",
     "featured": false,
     "status": "archived"
   },
   {
-    "id": "side-by-side",
+    "id": "side-by-side-v1",
     "added": 2,
     "title": "Side By Side",
     "year": 2026,
     "type": "Concept Mobile App",
-    "slug": "/collection/side-by-side",
+    "slug": "/work/side-by-side-v1",
     "liveUrl": null,
     "liveLabel": null,
     "prototypeUrlWeb": null,

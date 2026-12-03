@@ -258,31 +258,40 @@
   .about-approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ── The shelf: two columns in one frame ── */
+/* ── On my shelf: bookshelf of skills | languages and outside of UX ── */
 .about-shelf-section {
   padding: 80px 0 100px;
 }
 .about-shelf {
+  --shelf-line: #E2D3C1;   /* the line between the two columns */
+  --pill-bg: #FBF6F0;      /* language pills and link cards */
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 55fr 45fr;
+  padding: 48px;
   border-radius: 20px;
   background-color: var(--color-frame);
+}
+html.dark .about-shelf {
+  --shelf-line: var(--color-border);
+  --pill-bg: var(--color-surface);
 }
 .about-shelf__col {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 24px 48px 48px;
+  min-width: 0;
 }
-.about-shelf__col + .about-shelf__col {
-  border-left: 1px solid var(--color-border);
+.about-shelf__col--books {
+  padding-right: 40px;
+  container-type: inline-size; /* the bookshelf adapts to this column's width */
+}
+.about-shelf__col--side {
+  padding-left: 40px;
+  border-left: 1px solid var(--shelf-line);
 }
 /* same style as "UX/UI designer | Germany" on the home page */
-/* spans both columns, so "Skills" and "Languages" start on the same line */
 .about-shelf__subtitle {
   grid-column: 1 / -1;
-  margin: 0;
-  padding: 48px 48px 0;
+  margin: 0 0 28px;
   font-family: var(--font-heading);
   font-weight: 500;
   font-size: 1.1rem;
@@ -296,89 +305,172 @@
   scroll-margin-top: 160px;
 }
 .about-shelf__label {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-family: var(--font-heading);
   font-weight: 500;
-  font-size: 1.2rem;
+  font-size: 17px;
   color: var(--color-text);
 }
-.about-shelf__label ~ .about-shelf__label {
-  margin-top: 28px;
-}
+.about-shelf__label--gap { margin-top: 36px; }
 .about-shelf__text {
-  margin: 32px 0 20px;
+  margin: 0 0 20px;
   font-family: var(--font-body);
-  font-size: 1.2rem;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--color-text-muted);
 }
 
-.about-chips,
-.about-hobbies {
+/* The bookshelf: two shelves, one above the other, books standing on a wooden plank */
+.bookshelf {
+  display: grid;
+  gap: 36px;
+}
+.bookshelf__books {
+  --scale: 1;
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 200px;
+  margin: 0;
+  padding: 0 14px;
+  list-style: none;
+}
+.bookshelf__plank {
+  height: 12px;
+  border-radius: 3px;
+  background: #A0704F;
+  box-shadow: 0 6px 0 -2px #8A5E43;
+}
+.book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: calc(var(--book-h) * var(--scale) * 1px);
+  border-radius: 4px 4px 2px 2px;
+  background: var(--book-bg);
+  color: var(--book-fg);
+  box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+.book--wide { width: 46px; }
+.book--light { border: 1.5px solid #D9C7B5; }
+.book:hover { transform: translateY(-6px); }
+.book__title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book { transition: none; }
+  .book:hover { transform: none; }
+}
+
+/* Languages: 2 × 2 pills, language left, level right */
+.about-langs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* languages: two columns, filled top to bottom
-   (Romanian, Russian | German, English) */
-.about-chips--langs {
-  display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  column-gap: 10px;
-  row-gap: 10px;
-}
-.about-chip {
-  display: inline-flex;
+.about-lang {
+  display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 8px;
-  padding: 8px 18px;
+  padding: 12px 18px;
   border: 1px solid var(--color-border);
-  border-radius: 100px;
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  font-family: var(--font-body);
+  font-size: 16px;
   color: var(--color-text);
 }
-/* coloured skill tags */
-.about-chip--green,
-.about-chip--red,
-.about-chip--blue {
-  border-color: transparent;
-  color: #FFFFFF;
-}
-.about-chip--green { background-color: var(--color-tag-dark-green); }
-.about-chip--red   { background-color: var(--color-tag-dark-red); }
-.about-chip--blue  { background-color: var(--color-tag-dark-blue); }
-.about-chip__level {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
+.about-lang__level {
+  font-size: 14px;
+  font-weight: 700;
   color: var(--color-accent-strong);
 }
 
-/* hobbies: plain text links (same style as the links on Explorations) */
-.about-hobbies {
-  gap: 4px 28px;
+/* Outside of UX: two link cards with a small picture */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.about-hobby {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.2rem;
-  color: var(--color-accent-strong);
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--pill-bg);
+  color: var(--color-text);
   text-decoration: none;
+  transition: border-color 0.2s ease;
 }
-.about-hobby:hover,
-.about-hobby:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.about-card:hover,
+.about-card:focus-visible { border-color: var(--color-accent); }
+.about-card__thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.about-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+.about-card__title {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+}
+.about-card__arrow { color: var(--color-accent-strong); }
+
+/* Under 900px: one column, no line between them */
+@media (max-width: 900px) {
+  .about-shelf { grid-template-columns: 1fr; }
+  .about-shelf__col--books { padding-right: 0; }
+  .about-shelf__col--side {
+    padding-left: 0;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-left: 0;
+  }
+}
+/* Narrow column (the 9-book shelf needs about 454px): slimmer books, smaller titles */
+@container (max-width: 459px) {
+  .bookshelf__books { gap: 4px; padding: 0 8px; }
+  .book { width: 26px; }
+  .book--wide { width: 28px; }
+  .book__title { font-size: 12px; }
+}
+/* Small screens: books a little shorter so each shelf still fits */
+@media (max-width: 600px) {
+  .bookshelf__books { --scale: 0.85; min-height: 170px; padding: 0 8px; }
+  .about-lang { padding: 12px 14px; }
 }
 
 @media (max-width: 768px) {
@@ -438,22 +530,6 @@
     padding: 60px 0 60px;
   }
   .about-shelf {
-    grid-template-columns: 1fr;
-  }
-  .about-shelf__subtitle {
-    padding: 28px 20px 0;
-  }
-  .about-shelf__col {
     padding: 28px 20px;
   }
-  .about-shelf__subtitle + .about-shelf__col {
-    padding-top: 16px;
-  }
-  .about-shelf__col + .about-shelf__col {
-    border-left: 0;
-    border-top: 1px solid var(--color-border);
-  }
-  .about-shelf__text { font-size: 1rem; }
-  .about-chip,
-  .about-hobby { font-size: 1rem; }
 }

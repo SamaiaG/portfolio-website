@@ -13,6 +13,8 @@ const illustrations = [
   { title: 'Flower pot',              folder: 'flower pot' },
   { title: 'My Duolingo avatar',      folder: 'duolingoavatar' },
   { title: 'Rabbit in the hat',       folder: 'rabbit' },
+  { title: 'Girl',                    folder: 'girl_moved' },
+  { title: 'Graduating girl',         folder: 'scene_1' }, /* small girl -> graduating, on a loop */
   { title: 'A cute shark',            folder: 'shark' },
   { title: 'Anxiety',                 folder: 'anxiety' },
   { title: 'Me at 6 drawing sunsets', folder: 'sunset' },

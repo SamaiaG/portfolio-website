@@ -60,39 +60,68 @@ const path = [
   },
 ]
 
-/* On my shelf */
-/* every skill from the home page strip (src/components/Skills.jsx), plus JavaScript and Vue.js.
-   tone: green = methods, red = design tools, blue = code (mixed on purpose) */
-const skills = [
-  { label: 'UX Research',      tone: 'green' },
-  { label: 'Figma',            tone: 'red' },
-  { label: 'UX Design',        tone: 'green' },
-  { label: 'HTML',             tone: 'blue' },
-  { label: 'CSS',              tone: 'blue' },
-  { label: 'UI Design',        tone: 'green' },
-  { label: 'Webflow',          tone: 'red' },
-  { label: 'Wireframing',      tone: 'green' },
-  { label: 'Prototyping',      tone: 'green' },
-  { label: 'JavaScript',       tone: 'blue' },
-  { label: 'User Testing',     tone: 'green' },
-  { label: 'Framer',           tone: 'red' },
-  { label: 'Design Systems',   tone: 'green' },
-  { label: 'Vue.js',           tone: 'blue' },
-  { label: 'Systems Thinking', tone: 'green' },
+/* On my shelf: two shelves of books. To change a skill, edit this array.
+   name: not shown, it's the shelf's name for screen readers.
+   bg / fg: book and title colour (books keep their colours in dark mode),
+   h: height in px at desktop size (scaled down on small screens),
+   light: cream book, gets a border. */
+const CREAM = '#F5EFE4'
+const shelves = [
+  { name: 'Design and research', books: [
+    { title: 'Figma',                    bg: '#8C4A4A', fg: '#FFF8EE', h: 150 },
+    { title: 'Prototyping',              bg: '#7F9583', fg: '#FFF8EE', h: 168 },
+    { title: 'Wireframing',              bg: '#E0B83A', fg: '#3B2A10', h: 160 },
+    { title: 'Design systems',           bg: '#3E5C86', fg: '#FFF8EE', h: 182 },
+    { title: 'UX research',              bg: '#C98B6B', fg: '#2E2420', h: 160 },
+    { title: 'Usability testing',        bg: '#8C4A4A', fg: '#FFF8EE', h: 184 },
+    { title: 'Information architecture', bg: CREAM,     fg: '#2E2420', h: 196, light: true },
+  ] },
+  { name: 'Build and tools', books: [
+    { title: 'Webflow',     bg: '#8C4A4A', fg: '#FFF8EE', h: 146 },
+    { title: 'Framer',      bg: '#C98B6B', fg: '#2E2420', h: 140 },
+    { title: 'Notion',      bg: CREAM,     fg: '#2E2420', h: 138, light: true },
+    { title: 'Miro',        bg: '#E0B83A', fg: '#3B2A10', h: 124 },
+    { title: 'HTML',        bg: '#3E5C86', fg: '#FFF8EE', h: 132 },
+    { title: 'CSS',         bg: '#E0B83A', fg: '#3B2A10', h: 126 },
+    { title: 'JavaScript',  bg: '#7F9583', fg: '#FFF8EE', h: 158 },
+    { title: 'Git/GitHub',  bg: '#3E5C86', fg: '#FFF8EE', h: 156 },
+    { title: 'Claude Code', bg: '#7F9583', fg: '#FFF8EE', h: 164 },
+  ] },
 ]
 
+/* 2 × 2: Romanian, German / Russian, English */
 const languages = [
   { lang: 'Romanian', level: 'Native' },
-  { lang: 'Russian',  level: 'C1' },
   { lang: 'German',   level: 'C1' },
+  { lang: 'Russian',  level: 'C1' },
   { lang: 'English',  level: 'B2' },
 ]
 
-/* Off the clock */
+/* Outside of UX: link cards with a small picture */
 const hobbies = [
-  { label: 'CSS Illustrations', to: '/explorations' },
-  { label: 'Photography',       href: 'https://unsplash.com/@samy_96g' },
+  { label: 'CSS illustrations', to: '/explorations', a11y: 'CSS illustrations, opens Explorations',
+    img: '/assets/css-cat-thumb.webp', w: 640, h: 320, pos: 'right center' }, /* the cat peeks in from the right */
+  { label: 'Photography', href: 'https://unsplash.com/@samy_96g', a11y: 'Photography, opens my Unsplash profile in a new tab',
+    img: '/assets/photography-thumb.webp', w: 680, h: 328 },
 ]
+
+function HobbyCard({ h }) {
+  const inner = (
+    <>
+      <span className="about-card__thumb">
+        <img src={h.img} alt="" width={h.w} height={h.h} loading="lazy"
+             style={h.pos ? { objectPosition: h.pos } : undefined} />
+      </span>
+      <span className="about-card__row">
+        <span className="about-card__title">{h.label}</span>
+        <span className="about-card__arrow" aria-hidden="true">→</span>
+      </span>
+    </>
+  )
+  return h.to
+    ? <Link to={h.to} className="about-card" aria-label={h.a11y}>{inner}</Link>
+    : <a href={h.href} target="_blank" rel="noopener" className="about-card" aria-label={h.a11y}>{inner}</a>
+}
 
 export default function About() {
 
@@ -127,7 +156,7 @@ export default function About() {
               {/* arch frame: cream mat, thin outline, offset pink block behind */}
               <div className="about-hero-photo">
                 <div className="about-arch">
-                  <img src="/assets/my-photo2.png" alt="Samaia Gahramanov" width="750" height="761" />
+                  <img src="/assets/myphoto-denoised.webp" alt="Samaia Gahramanov" width="900" height="889" />
                 </div>
               </div>
             </div>
@@ -206,50 +235,50 @@ export default function About() {
         </section>
         </FadeIn>
 
-        {/* ── The shelf: skills | languages and hobbies ── */}
+        {/* ── On my shelf: a bookshelf of skills | languages and outside of UX ── */}
         <FadeIn>
         <section className="container about-shelf-section" aria-label="Skills, languages and hobbies">
           <div className="about-shelf">
             <p className="about-shelf__subtitle">On my shelf</p>
 
-            <div className="about-shelf__col">
-
+            <div className="about-shelf__col about-shelf__col--books">
               <h2 id="skills" className="about-shelf__label">Skills</h2>
-              <ul className="about-chips">
-                {skills.map(t => <li key={t.label} className={`about-chip about-chip--${t.tone}`}>{t.label}</li>)}
-              </ul>
+              <div className="bookshelf">
+                {shelves.map(shelf => (
+                  <div key={shelf.name} className="bookshelf__shelf">
+                    <ul className="bookshelf__books" aria-label={shelf.name}>
+                      {shelf.books.map(b => (
+                        <li key={b.title}
+                            className={`book${b.h >= 150 ? ' book--wide' : ''}${b.light ? ' book--light' : ''}`}
+                            style={{ '--book-bg': b.bg, '--book-fg': b.fg, '--book-h': b.h }}>
+                          <span className="book__title">{b.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="bookshelf__plank" aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="about-shelf__col">
+            <div className="about-shelf__col about-shelf__col--side">
               <h2 id="languages" className="about-shelf__label">Languages</h2>
-              <ul className="about-chips about-chips--langs">
+              <ul className="about-langs">
                 {languages.map(({ lang, level }) => (
-                  <li key={lang} className="about-chip">
-                    {lang} <span className="about-chip__level">{level}</span>
+                  <li key={lang} className="about-lang">
+                    <span>{lang}</span> <span className="about-lang__level">{level}</span>
                   </li>
                 ))}
               </ul>
 
-              <p id="hobbies" className="about-shelf__text">
+              <h2 id="hobbies" className="about-shelf__label about-shelf__label--gap">Outside of UX</h2>
+              <p className="about-shelf__text">
                 Outside of UX, I explore ideas through travel, photography, and building small
                 HTML/CSS illustrations — an exercise in observation, patience, and creativity
                 that keeps my eye sharp.
               </p>
-              <ul className="about-hobbies">
-                {hobbies.map(h => (
-                  <li key={h.label}>
-                    {h.to ? (
-                      <Link to={h.to} className="about-hobby">
-                        {h.label}
-                      </Link>
-                    ) : (
-                      <a href={h.href} target="_blank" rel="noopener" className="about-hobby">
-                        {h.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    )}
-                  </li>
-                ))}
+              <ul className="about-cards">
+                {hobbies.map(h => <li key={h.label}><HobbyCard h={h} /></li>)}
               </ul>
             </div>
 

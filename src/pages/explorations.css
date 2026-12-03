@@ -86,6 +86,10 @@
   padding: 0;
   list-style: none;
 }
+/* wide screens: five cards per row */
+@media (min-width: 1100px) {
+  .xp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 .xp-card {
   display: flex;
   flex-direction: column;
@@ -95,7 +99,7 @@
   overflow: hidden;
 }
 .xp-card__art {
-  height: 240px;
+  aspect-ratio: 1 / 1; /* the drawing area is always square */
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
@@ -104,21 +108,22 @@
   width: 100%;
   height: 100%;
   border: 0;
-  pointer-events: none; /* the drawing is a picture here; the link opens the code */
+  /* the mouse reaches the drawing, so hover effects inside it work
+     (flower pot: a leaf falls; rabbit: the ears wiggle). The title links to the code. */
 }
 .xp-card__body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 16px 20px 10px;
+  padding: 8px 14px 6px;
 }
 .xp-card__title {
   margin: 0;
   width: 100%;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: 1.15rem;
   line-height: 1.2;
   color: var(--color-text);
 }
@@ -128,7 +133,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: 36px;
   color: inherit;
   text-decoration: none;
 }
@@ -171,6 +176,7 @@
 /* touch screens have no hover: keep the arrow visible */
 @media (hover: none) {
   .xp-card__arrow { opacity: 1; }
+  .xp-card__link { min-height: 44px; } /* comfortable tap target */
 }
 
 /* PickPerfect: full-width card, image left, text right */
@@ -241,7 +247,7 @@
     font-size: 1.15rem;
   }
   .xp-card__title {
-    font-size: 1.35rem;
+    font-size: 1.1rem;
   }
   .xp-feature__title {
     font-size: 1.6rem;
@@ -259,13 +265,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  .xp-card__art {
-    height: 160px;
-  }
   .xp-card__body {
-    padding: 12px 14px 6px;
+    padding: 6px 10px 4px;
   }
   .xp-card__title {
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 }

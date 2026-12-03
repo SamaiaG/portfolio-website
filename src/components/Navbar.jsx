@@ -4,9 +4,9 @@ import { useTheme, toggleTheme } from '../theme'
 import './navbar.css'
 
 const links = [
-  // case studies live under /collection, so Work stays highlighted there
+  // case studies live under /work/..., so Work stays highlighted there
   { to: '/', label: 'Home', match: p => p === '/' },
-  { to: '/work', label: 'Work', match: p => p.startsWith('/work') || p.startsWith('/collection') },
+  { to: '/work', label: 'Work', match: p => p.startsWith('/work') },
   // Explorations is not in the menu: it's reached from the sketchbook on the
   // room's desk and from the "CSS Illustrations" link on the About page
   { to: '/about', label: 'About me', match: p => p.startsWith('/about') },

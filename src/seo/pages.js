@@ -39,7 +39,7 @@ const PAGES = {
 const CASE_TITLES = {
   'tierheim-helenenhof': 'Tierheim Helenenhof: website redesign',
   'pentis': 'Pentis: game UX and release',
-  'side-by-side-redesign': 'SideBySide: mobile app redesign',
+  'side-by-side': 'SideBySide: mobile app redesign',
 }
 
 const NOT_FOUND = {
@@ -59,8 +59,17 @@ export const liveProjects = projects => projects.filter(p => p.status === 'live'
 
 /* Every route that gets its own static HTML file and a sitemap entry */
 export function allRoutes(projects) {
-  return [...Object.keys(PAGES), ...liveProjects(projects).map(p => `/collection/${p.id}`)]
+  return [...Object.keys(PAGES), ...liveProjects(projects).map(p => `/work/${p.id}`)]
 }
+
+/* Case studies used to live at /collection/<id>; one id changed too.
+   Old links are sent to the new address (src/App.jsx, and static redirect
+   pages written at build time by scripts/prerender-head.mjs). */
+export const LEGACY_IDS = {
+  'side-by-side-redesign': 'side-by-side',
+}
+export const LEGACY_ROUTES = ['tierheim-helenenhof', 'pentis', 'side-by-side-redesign']
+export const workPath = oldId => `/work/${LEGACY_IDS[oldId] || oldId}`
 
 /* Tags for one path. imageSizes is src/data/image-sizes.json ({ path: [w, h] }) */
 export function seoFor(pathname, projects, imageSizes = {}) {
@@ -68,7 +77,7 @@ export function seoFor(pathname, projects, imageSizes = {}) {
   let page = PAGES[path]
   let image = DEFAULT_IMAGE
 
-  const slug = path.match(/^\/collection\/([^/]+)$/)?.[1]
+  const slug = path.match(/^\/work\/([^/]+)$/)?.[1]
   if (slug) {
     const p = liveProjects(projects).find(x => x.id === slug)
     if (p) {

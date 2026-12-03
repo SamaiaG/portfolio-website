@@ -52,10 +52,13 @@
   --color-red:     #B5524A;  /* About: My path card band */
 
   /* Dark skill tags (white text; same in both modes) */
-  --color-tag-dark-green: #3E5543;
-  --color-tag-dark-red:   #8C4A4A;
+  /* sage, wine and mustard at 90% opacity (#546D59, #7B2E3E, #87620C).
+     Sage and mustard are a touch darker so white text still passes 4.5:1
+     on every light background once the 10% shows through. */
+  --color-tag-dark-green: rgb(84 109 89 / 0.9);    /* sage    (white text ≥ 4.55:1) */
+  --color-tag-dark-red:   rgb(123 46 62 / 0.9);    /* wine    (white text ≥ 7:1) */
   --color-tag-dark-blue:  #2D4566;
-  --color-tag-dark-yellow: #8C6A12;  /* white text passes 4.5:1 */
+  --color-tag-dark-yellow: rgb(135 98 12 / 0.9);   /* mustard (white text ≥ 4.52:1) */
 
   /* Tag palette (project thumbnail backgrounds) */
   --color-tag-green: rgb(181, 212, 192);

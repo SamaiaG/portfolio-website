@@ -3,14 +3,15 @@
    index.html. LinkedIn, WhatsApp and Slack don't run JavaScript, so they would show the
    home page preview for every link. This writes one static HTML file per route with the
    right <title>, description, canonical and social tags already in it:
-     /work                   -> dist/work.html
-     /collection/pentis      -> dist/collection/pentis.html
+     /work                   -> dist/work.html (and dist/work/index.html, see below)
+     /work/pentis            -> dist/work/pentis.html
    (GitHub Pages serves /work from work.html without a redirect.)
-   It also writes dist/sitemap.xml from the same route list. */
+   It also writes dist/sitemap.xml from the same route list, and small
+   redirect pages for the old case study addresses (/collection/<id>). */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { execSync } from 'node:child_process'
-import { seoFor, allRoutes, SITE_URL } from '../src/seo/pages.js'
+import { seoFor, allRoutes, SITE_URL, LEGACY_ROUTES, workPath } from '../src/seo/pages.js'
 
 const root = new URL('..', import.meta.url).pathname
 const dist = join(root, 'dist')
@@ -65,12 +66,38 @@ for (const route of routes) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
 
-  const page = route === '/' ? 'Home' : route.startsWith('/collection/') ? 'ProjectPage' : route.slice(1)[0].toUpperCase() + route.slice(2)
-  const sources = [`src/pages/${page}.jsx`, ...(route.startsWith('/collection/') || route === '/work' ? ['src/data/projects.json'] : [])]
+  const isCase = route.startsWith('/work/')
+  const page = route === '/' ? 'Home' : isCase ? 'ProjectPage' : route.slice(1)[0].toUpperCase() + route.slice(2)
+  const sources = [`src/pages/${page}.jsx`, ...(isCase || route === '/work' ? ['src/data/projects.json'] : [])]
   urls.push(`  <url>\n    <loc>${s.url}</loc>\n    <lastmod>${lastmod(sources)}</lastmod>\n  </url>`)
+}
+
+// /work is a page and also a folder (/work/<case study>). If GitHub Pages treats
+// /work as the folder, it serves its index.html: make that the Work page too.
+writeFileSync(join(dist, 'work', 'index.html'), render(seoFor('/work', projects, imageSizes)))
+
+// Old addresses: /collection/<id> -> /work/<id>. A tiny page that forwards
+// straight away and tells search engines where the page lives now.
+for (const oldId of LEGACY_ROUTES) {
+  const to = SITE_URL + workPath(oldId)
+  const file = join(dist, 'collection', `${oldId}.html`)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved – Samaia Gahramanov</title>
+<link rel="canonical" href="${to}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)} + location.hash)</script>
+</head>
+<body><p>This page has moved to <a href="${to}">${to}</a>.</p></body>
+</html>
+`)
 }
 
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 
-console.log(`prerender-head: ${routes.length} pages + sitemap.xml (${SITE_URL})`)
+console.log(`prerender-head: ${routes.length} pages + sitemap.xml + ${LEGACY_ROUTES.length} redirects (${SITE_URL})`)

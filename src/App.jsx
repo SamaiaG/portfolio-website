@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useParams, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 
 /* New page: start at the top, or at #section when the link has one
@@ -29,6 +29,7 @@ import { ContactProvider } from './context/ContactContext'
 import ContactOverlay from './components/ContactOverlay'
 import SayHelloSticky from './components/SayHelloSticky'
 import Seo from './seo/Seo'
+import { workPath } from './seo/pages'
 import projects from './data/projects.json'
 
 function ProjectRoute() {
@@ -36,6 +37,13 @@ function ProjectRoute() {
   const project = projects.find(p => p.id === slug)
   if (!project || project.status !== 'live') return <PageNotFound />
   return <ProjectPage project={project} />
+}
+
+/* Old case study links (/collection/...), e.g. ones already shared: send to /work/... */
+function LegacyProjectRoute() {
+  const { slug } = useParams()
+  const { hash } = useLocation()
+  return <Navigate to={workPath(slug) + hash} replace />
 }
 
 export default function App() {
@@ -49,7 +57,8 @@ export default function App() {
           <Route path="/work" element={<Work />} />
           <Route path="/explorations" element={<Explorations />} />
           <Route path="/about" element={<About />} />
-          <Route path="/collection/:slug" element={<ProjectRoute />} />
+          <Route path="/work/:slug" element={<ProjectRoute />} />
+          <Route path="/collection/:slug" element={<LegacyProjectRoute />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
