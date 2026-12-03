@@ -15,7 +15,7 @@ function savedTheme() {
     const t = localStorage.getItem(THEME_KEY);
     if (t === 'day' || t === 'night') return t;
   } catch { /* storage blocked: ignore */ }
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+  return 'day'; // first visit: day, whatever the system setting
 }
 
 function applyTheme(theme, animate) {

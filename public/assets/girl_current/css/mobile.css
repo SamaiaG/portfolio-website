@@ -36,6 +36,21 @@
     flex-direction: column;
   }
 
+  /* No side walls on phones: the back wall (and so the floor in front of it,
+     js/scene.js) always runs to the screen edges, also when a short screen
+     makes the drawing narrower than the screen. The desk, a little wider
+     than the view, then always stands on the floor. The dots stay on the
+     drawing's grid; the night overlay covers the full width. */
+  .room-view {
+    left: 0;
+    width: 100%;
+    background-position-x: calc(var(--bl) + (var(--cols) - 225) / 2 * var(--u));
+  }
+  .night-shade {
+    left: -100vw;
+    right: -100vw;
+  }
+
   /* Hide the wall objects that don't fit */
   .gallery,
   .shelf,

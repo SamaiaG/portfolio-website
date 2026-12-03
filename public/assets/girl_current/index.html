@@ -17,13 +17,11 @@
     <title>The room</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <script>
-      // Apply the saved day/night theme before anything renders (same key as the site)
+      // Apply the saved day/night theme before anything renders (same key as the site).
+      // First visit: day, whatever the system setting.
       (function () {
         var t = null;
         try { t = localStorage.getItem('room-theme'); } catch (e) {}
-        if (t !== 'day' && t !== 'night') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
-        }
         if (t === 'night') document.documentElement.classList.add('dark');
       })();
     </script>

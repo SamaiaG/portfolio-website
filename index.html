@@ -15,8 +15,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#F6ECDF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)" />
+    <!-- browser bar colour: follows the site's day/night choice (src/theme.js) -->
+    <meta name="theme-color" content="#F6ECDF" />
 
     <!-- Social previews (LinkedIn, WhatsApp, Slack, Facebook) -->
     <!-- TODO: og-image.jpg (1200 × 630) is not in public/ yet; until it is, previews show no image -->
@@ -53,14 +53,16 @@
     }
     </script>
     <script>
-      // Apply the saved day/night theme before anything renders (see src/theme.js)
+      // Apply the saved day/night theme before anything renders (see src/theme.js).
+      // First visit: day, whatever the system setting.
       (function () {
         var t = null;
         try { t = localStorage.getItem('room-theme'); } catch (e) {}
-        if (t !== 'day' && t !== 'night') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        if (t === 'night') {
+          document.documentElement.classList.add('dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#1C1613');
         }
-        if (t === 'night') document.documentElement.classList.add('dark');
       })();
     </script>
     <script>

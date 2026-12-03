@@ -10,16 +10,12 @@ export const THEME_KEY = 'room-theme'
 const listeners = new Set()
 let fadeTimer
 
-function systemTheme() {
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
-}
-
 export function getTheme() {
   try {
     const saved = localStorage.getItem(THEME_KEY)
     if (saved === 'day' || saved === 'night') return saved
-  } catch { /* storage blocked: fall back to the system setting */ }
-  return systemTheme()
+  } catch { /* storage blocked: day */ }
+  return 'day' // first visit: day, whatever the system setting (the lamp makes it night)
 }
 
 function applyTheme(theme, animate) {
@@ -32,6 +28,8 @@ function applyTheme(theme, animate) {
     fadeTimer = setTimeout(() => html.classList.remove('theme-fading'), 600)
   }
   html.classList.toggle('dark', theme === 'night')
+  // browser bar colour (index.html)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#1C1613' : '#F6ECDF')
   listeners.forEach(fn => fn())
 }
 
