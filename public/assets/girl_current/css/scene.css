@@ -78,7 +78,7 @@ html.theme-fading *::after {
   --city: #9DB7C7;
   --cathedral: #7E97A8;
   --cloud: 0.9;     /* cloud opacity */
-  --glow: 1;        /* warm glow behind the girl */
+  --glow: 0;        /* warm glow behind the girl: night only (lamplight) */
   --shade: 0;       /* dark overlay over the wall */
   --moon: 0;        /* moon + lit windows */
   --lamp-on: 0;     /* lamp light circle + cone */

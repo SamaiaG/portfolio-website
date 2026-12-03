@@ -163,6 +163,23 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
   img.src = src;
 });
 
+// ---------- Phones: the "Tap around the room" hint ----------
+// Shown for the first 3 seconds, then hidden; each tap anywhere shows it
+// again for 3 seconds (css/mobile.css, .is-shown). Desktop: always shown.
+(function roomHint() {
+  const hint = document.querySelector('.room-hint');
+  if (!hint) return;
+  const HINT_SHOW = 3000;
+  let timer;
+  const show = () => {
+    hint.classList.add('is-shown');
+    clearTimeout(timer);
+    timer = setTimeout(() => hint.classList.remove('is-shown'), HINT_SHOW);
+  };
+  show();
+  document.addEventListener('pointerdown', show, { passive: true });
+})();
+
 // ---------- Phones: greeting's height ----------
 // The room fills the first screen above the greeting (css/mobile.css,
 // --text-h). The greeting's height depends on how its lines wrap, so it is

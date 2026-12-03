@@ -24,7 +24,10 @@
     --cols: 90;
     /* most of the free height goes above the drawing: little floor, air on top */
     --split: 0.8;
-    --ceil-min: 0px; /* no frames or shelf on phones; the window sits clear of the nav */
+    /* the window (grid row 15) sits clear of the nav */
+    --ceil-min: calc(var(--nav-h) + 10px - 9 * var(--ru));
+    /* short phones: the drawing is a little smaller, so that fits above it */
+    --cap: 0.82;
     --ceil: 0px;     /* no ceiling on phones */
     /* room height: the first screen minus the greeting */
     --room-h: calc(100cqh - var(--below) - var(--text-h));
@@ -161,7 +164,18 @@
   }
 }
 
-/* Phones: the hint sits top left, just under the site's nav */
+/* Phones: the hint sits top left, just under the site's nav. It shows for
+   the first 3 seconds, then again for 3 seconds after each tap
+   (.is-shown, js/scene.js) */
 @media (max-width: 700px) {
-  .room-hint { top: calc(var(--nav-h) + 14px); bottom: auto; left: 16px; }
+  .room-hint {
+    top: calc(var(--nav-h) + 14px);
+    bottom: auto;
+    left: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .room-hint.is-shown {
+    opacity: 1;
+  }
 }
