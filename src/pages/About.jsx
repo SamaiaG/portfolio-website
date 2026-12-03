@@ -130,7 +130,7 @@ export default function About() {
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
 
-      <main className="about-main">
+      <main id="main" tabIndex={-1} className="about-main">
 
         {/* ── Hero: one frame, text left, photo right ── */}
         <section className="container about-hero-section" data-hides-say-hello>

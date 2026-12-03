@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="home-page" style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <FadeIn><HomeIntro /></FadeIn>
         <FadeIn delay={0.05}><SelectedWork /></FadeIn>

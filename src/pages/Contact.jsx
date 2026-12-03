@@ -85,7 +85,7 @@ export default function Contact() {
     <div className="contact-screen" style={{ backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
 
-      <main className="container contact-page">
+      <main id="main" tabIndex={-1} className="container contact-page">
         {/* Back stands alone above the content, like on the other pages */}
         <BackButton className="contact-back" />
 

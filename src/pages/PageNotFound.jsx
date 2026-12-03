@@ -46,7 +46,7 @@ export default function PageNotFound() {
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
 
-      <main style={{
+      <main id="main" tabIndex={-1} style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

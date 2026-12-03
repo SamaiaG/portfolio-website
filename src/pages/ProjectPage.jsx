@@ -307,7 +307,7 @@ export default function ProjectPage({ project: p }) {
       <ReadingProgress />
       <Navbar />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <header className="container cs-hero">
           <BackLink />
           <div className="cs-hero__row">

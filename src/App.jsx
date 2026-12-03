@@ -1,12 +1,22 @@
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 /* New page: start at the top, or at #section when the link has one
-   (e.g. the room's shelf links to /about#skills) */
+   (e.g. the room's shelf links to /about#skills).
+   After a link to another page (not on the first load), focus moves to the
+   new page's <main>, so keyboard users continue there and screen readers
+   start reading the new page. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
+  const firstLoad = useRef(true)
   useEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return }
+    const isFirst = firstLoad.current
+    firstLoad.current = false
+    if (!hash) {
+      window.scrollTo(0, 0)
+      if (!isFirst) document.getElementById('main')?.focus({ preventScroll: true })
+      return
+    }
     // wait a frame so the page has rendered its sections
     const id = decodeURIComponent(hash.slice(1))
     const frame = requestAnimationFrame(() => {
@@ -26,6 +36,7 @@ import Contact from './pages/Contact'
 import ProjectPage from './pages/ProjectPage'
 import PageNotFound from './pages/PageNotFound'
 import SayHelloSticky from './components/SayHelloSticky'
+import SkipLink from './components/SkipLink'
 import Seo from './seo/Seo'
 import { workPath } from './seo/pages'
 import projects from './data/projects.json'
@@ -47,6 +58,7 @@ function LegacyProjectRoute() {
 export default function App() {
   return (
     <BrowserRouter>
+      <SkipLink to="main">Skip to content</SkipLink>
       <ScrollToTop />
       <Seo />
       <Routes>

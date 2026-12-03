@@ -19,7 +19,7 @@ export default function Work() {
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
 
-      <main className="container work-page">
+      <main id="main" tabIndex={-1} className="container work-page">
 
         {/* Back stays still (like on About and Contact); the rest fades in */}
         <BackButton className="work-back" />
