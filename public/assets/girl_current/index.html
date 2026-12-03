@@ -102,7 +102,7 @@
                     </g>
                 </svg>
             </span>
-            <span class="obj__label">Side By Side</span>
+            <span class="obj__label">SideBySide</span>
         </a>
 
         <a class="obj frame frame--pentis" href="/work/pentis" data-project="pentis" data-frame-img="/assets/Pentis/pentis_onhome.png">
@@ -228,10 +228,11 @@
                     <circle class="pin-shine" cx="48.3" cy="6.3" r="1.6"/>
                 </svg>
                 <span class="obj__label">My CV</span>
+                <span class="sr-only"> (PDF, opens in a new tab)</span>
             </a>
 
-            <!-- not a link: shows a label on hover / keyboard focus -->
-            <span class="obj obj--info board-flag" tabindex="0" role="img" aria-label="Based in Cologne, Germany">
+            <!-- not a link, so not a tab stop: screen readers read it as an image -->
+            <span class="obj obj--info board-flag" role="img" aria-label="Based in Cologne, Germany">
                 <svg class="board-art" viewBox="0 0 50 34" aria-hidden="true" focusable="false">
                     <rect class="flag-black" x="0" y="2" width="50" height="10.67"/>
                     <rect class="flag-red" x="0" y="12.67" width="50" height="10.67"/>
@@ -252,6 +253,7 @@
                     <circle class="pin-shine" cx="38.6" cy="6.6" r="1.3"/>
                 </svg>
                 <span class="obj__label">LinkedIn</span>
+                <span class="sr-only"> (opens in a new tab)</span>
             </a>
         </div>
 
@@ -313,7 +315,8 @@
                     <span class="lamp-light__glow"></span>
                     <span class="lamp-light__cone"></span>
                 </div>
-                <button class="obj lamp" type="button" aria-pressed="false">
+                <!-- the label says what a click does (no aria-pressed: the state would be read twice) -->
+                <button class="obj lamp" type="button">
                     <span class="lamp-head" aria-hidden="true"></span>
                     <span class="lamp-cord" aria-hidden="true"></span>
                     <span class="lamp-leg" aria-hidden="true"></span>
@@ -390,7 +393,7 @@
     </div>
     <div class="hero-intro__ctas">
       <a class="btn btn--primary" href="/work">See my work</a>
-      <a class="btn btn--secondary" href="https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing" target="_blank" rel="noopener">View CV</a>
+      <a class="btn btn--secondary" href="https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing" target="_blank" rel="noopener">View CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
     </div>
   </div>
 </div>

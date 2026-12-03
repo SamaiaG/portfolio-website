@@ -29,7 +29,6 @@ function applyTheme(theme, animate) {
   html.classList.toggle('dark', night);
   scene.dataset.theme = night ? 'night' : 'day';
   if (lamp) {
-    lamp.setAttribute('aria-pressed', String(night));
     lampLabel.textContent = night
       ? 'Switch the lamp off (light mode)'
       : 'Switch the lamp on (dark mode)';
