@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useContact } from '../context/ContactContext'
+import { useContact } from '../context/useContact'
 import Button from './Button'
 
 function useIsDesktop() {

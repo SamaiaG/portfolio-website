@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { useContact } from '../context/ContactContext'
+import { useContact } from '../context/useContact'
 import Navbar from '../components/Navbar'
 import Button from '../components/Button'
 

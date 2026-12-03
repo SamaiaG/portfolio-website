@@ -1,6 +1,5 @@
-import { createContext, useContext, useState } from 'react'
-
-const ContactContext = createContext()
+import { useState } from 'react'
+import { ContactContext } from './contact-context'
 
 export function ContactProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -13,8 +12,4 @@ export function ContactProvider({ children }) {
       {children}
     </ContactContext.Provider>
   )
-}
-
-export function useContact() {
-  return useContext(ContactContext)
 }
