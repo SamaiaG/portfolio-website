@@ -163,6 +163,25 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
   img.src = src;
 });
 
+// ---------- Phones: greeting's height ----------
+// The room fills the first screen above the greeting (css/mobile.css,
+// --text-h). The greeting's height depends on how its lines wrap, so it is
+// measured here and kept up to date.
+(function greetingHeight() {
+  const wrap = document.querySelector('.scene-wrap');
+  const text = document.querySelector('.hero-intro__text');
+  if (!wrap || !text) return;
+  const set = () => {
+    const h = text.offsetHeight;
+    if (h) wrap.style.setProperty('--text-h', `${h}px`);
+    else wrap.style.removeProperty('--text-h'); // hidden (desktop)
+  };
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(text);
+  else window.addEventListener('resize', set);
+  if (document.fonts) document.fonts.ready.then(set);
+})();
+
 // ---------- Room shell: ceiling, floor (and side walls) in perspective ----------
 // The back wall (.room-view) is placed by CSS. It starts under the ceiling
 // line C (0 on shorter screens: no ceiling). This reads its corners and draws

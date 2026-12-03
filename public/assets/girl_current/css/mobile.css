@@ -3,8 +3,9 @@
    drawing (girl, desk, window), so they stay big enough. The wall runs
    under the site's fixed nav. Gallery, shelf and corkboard are hidden;
    their content is reachable through the buttons and the rest of the page.
-   No rug on phones. Below the room: greeting and two buttons; the room
-   takes all the height they leave free. */
+   No rug on phones. On the first screen: the room, then the greeting at
+   the bottom. The two buttons sit just below the first screen: the hero
+   (and so this page) is one screen plus --below tall (src/pages/home.css). */
 
 /* Hidden on desktop */
 .hero-intro {
@@ -14,15 +15,19 @@
 @media (max-width: 700px) {
   .scene-wrap {
     --nav-h: 64px;   /* the site's fixed nav (it floats over the wall) */
-    --intro-h: 336px; /* space kept free for greeting + buttons */
-    /* back wall: the middle 106 columns (girl, desk, window), zoomed in */
-    --cols: 106;
+    /* buttons area below the first screen: must match --hero-below in src/pages/home.css */
+    --below: 152px;
+    /* greeting's height: measured by js/scene.js; this is a first guess */
+    --text-h: 200px;
+    /* back wall: the middle 90 columns (girl, desk, window), zoomed in;
+       the desk runs a little off both edges */
+    --cols: 90;
     /* most of the free height goes above the drawing: little floor, air on top */
     --split: 0.8;
     --ceil-min: 0px; /* no frames or shelf on phones; the window sits clear of the nav */
     --ceil: 0px;     /* no ceiling on phones */
-    /* room height: everything above the greeting and buttons */
-    --room-h: calc(100cqh - var(--intro-h));
+    /* room height: the first screen minus the greeting */
+    --room-h: calc(100cqh - var(--below) - var(--text-h));
 
     display: flex;
     flex-direction: column;
@@ -46,14 +51,26 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
     flex: 1;
     align-self: stretch;
     background: var(--bg);
-    padding: 20px max(24px, calc((100% - 432px) / 2)) 16px;
+    padding: 0 max(24px, calc((100% - 432px) / 2));
     font-family: 'DM Sans', system-ui, sans-serif;
     color: var(--text);
     margin-top: var(--room-h); /* under the room (the room's layers are absolutely placed) */
+  }
+  .hero-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 0 16px;
+  }
+  .hero-intro__ctas {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    height: var(--below);
   }
   .hero-intro h1 {
     margin: 0;
@@ -67,7 +84,7 @@
     color: var(--accent);
   }
   .hero-intro p {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 1.05rem;
     line-height: 1.55;
     color: var(--text-2);
