@@ -467,6 +467,11 @@ html.dark .about-shelf {
   .book--wide { width: 28px; }
   .book__title { font-size: 12px; }
 }
+/* Very narrow (320px screens, or zoomed in): tighter gaps so the 9-book shelf
+   fits without scrolling sideways (WCAG 1.4.10) */
+@container (max-width: 300px) {
+  .bookshelf__books { gap: 2px; padding: 0 4px; }
+}
 /* Small screens: books a little shorter so each shelf still fits */
 @media (max-width: 600px) {
   .bookshelf__books { --scale: 0.85; min-height: 170px; padding: 0 8px; }
