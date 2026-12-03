@@ -57,7 +57,8 @@ window.addEventListener('storage', (e) => {
 // On the first visit, each clickable object shows its hover effect in turn
 // (the .is-hinting class reuses the :hover styles): wall objects first,
 // top to bottom and left to right, then the desk, left to right.
-// Skipped on later visits, under reduced motion, and stopped at once
+// Skipped on phones (the phone layout, css/mobile.css), on later visits,
+// under reduced motion, and stopped at once
 // when the visitor moves, clicks, taps, presses a key or scrolls.
 const INTRO_KEY = 'roomIntroSeen';
 const INTRO_DELAY = 800;  // ms after load
@@ -110,7 +111,8 @@ function introOrder() {
 
 function runIntro() {
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || introSeen()) return;
+  const phone = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+  if (phone || reduceMotion || introSeen()) return;
 
   const timers = [];
   let stopped = false;

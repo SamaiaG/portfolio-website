@@ -67,7 +67,7 @@ const tiles = [
   { label: 'Skills + tools', to: '/about#skills', Icon: Books },
   { label: 'About me', to: '/about', Icon: Window },
   { label: 'Explorations', to: '/explorations', Icon: Sketchbook },
-  { label: 'CV · PDF', href: CV_URL, Icon: Paper },
+  { label: 'CV', href: CV_URL, Icon: Paper },
 ]
 
 /* Mobile only: 2 × 2 tiles that stand in for the wall objects

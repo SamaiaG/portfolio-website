@@ -27,7 +27,7 @@ export default function Work() {
         {/* Header */}
         <FadeIn>
           <header className="work-head">
-            <h1 className="work-title">The gallery <em>wall</em></h1>
+            <h1 className="work-title">Work</h1>
             <p className="work-desc">
               Client work, concept projects and things I build for fun. Each frame opens the full story: the problem, how I got there, and what I'd do differently next time.
             </p>

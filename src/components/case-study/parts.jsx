@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import ImageLightbox from '../ImageLightbox'
+import ExternalArrow from '../ExternalArrow'
 import imageSizes from '../../data/image-sizes.json'
 import './case-study.css'
 
@@ -71,7 +72,7 @@ export function FactsRow({ items, links = [] }) {
             <dd>
               {f.href ? (
                 <a href={f.href} target="_blank" rel="noopener">
-                  {f.value}{'\u00a0'}<span aria-hidden="true">↗</span><NewTab />
+                  {f.value}{'\u00a0'}<ExternalArrow /><NewTab />
                 </a>
               ) : f.value}
             </dd>
@@ -435,7 +436,7 @@ export function LinkButtons({ links, className = '' }) {
     <div className={`cs-buttons ${className}`.trim()}>
       {links.map(l => (
         <a key={l.href} href={l.href} target="_blank" rel="noopener" className={`sg-btn sg-btn--${l.variant ?? 'primary'}`}>
-          {l.label} <span aria-hidden="true">↗</span><NewTab />
+          {l.label}<ExternalArrow /><NewTab />
         </a>
       ))}
     </div>

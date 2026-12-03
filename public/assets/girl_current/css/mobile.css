@@ -3,7 +3,8 @@
    drawing (girl, desk, window), so they stay big enough. The wall runs
    under the site's fixed nav. Gallery, shelf and corkboard are hidden;
    their content is reachable through the buttons and the rest of the page.
-   Below the room: greeting, two buttons and a scroll hint. */
+   No rug on phones. Below the room: greeting and two buttons; the room
+   takes all the height they leave free. */
 
 /* Hidden on desktop */
 .hero-intro {
@@ -13,13 +14,15 @@
 @media (max-width: 700px) {
   .scene-wrap {
     --nav-h: 64px;   /* the site's fixed nav (it floats over the wall) */
-    --intro-h: 350px; /* space kept free for greeting + buttons */
-    /* back wall: the middle 116 columns (girl, desk, window) */
-    --cols: 116;
+    --intro-h: 336px; /* space kept free for greeting + buttons */
+    /* back wall: the middle 106 columns (girl, desk, window), zoomed in */
+    --cols: 106;
+    /* most of the free height goes above the drawing: little floor, air on top */
+    --split: 0.8;
     --ceil-min: 0px; /* no frames or shelf on phones; the window sits clear of the nav */
     --ceil: 0px;     /* no ceiling on phones */
-    /* room height: about square below the nav, less if the screen is short */
-    --room-h: min(calc(100cqw + var(--nav-h)), calc(100cqh - var(--intro-h)));
+    /* room height: everything above the greeting and buttons */
+    --room-h: calc(100cqh - var(--intro-h));
 
     display: flex;
     flex-direction: column;
@@ -29,7 +32,9 @@
   .gallery,
   .shelf,
   .shelf-items,
-  .board {
+  .board,
+  .shell-rug,
+  .shell-rug-edge {
     display: none;
   }
 
@@ -106,14 +111,6 @@
   }
   .btn--secondary:hover {
     background: var(--tint);
-  }
-
-  .scroll-hint {
-    display: block;
-    width: 22px;
-    height: 22px;
-    margin: 4px auto 0;
-    color: var(--text-2);
   }
 }
 

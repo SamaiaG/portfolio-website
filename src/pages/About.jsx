@@ -5,6 +5,7 @@ import BaseSectionTag from '../components/BaseSectionTag'
 import FadeIn from '../components/FadeIn'
 import BackButton from '../components/BackButton'
 import Button from '../components/Button'
+import ExternalArrow from '../components/ExternalArrow'
 import './about.css'
 
 const principles = [
@@ -148,7 +149,7 @@ export default function About() {
                 </p>
                 <div className="about-hero-ctas">
                   <Button variant="primary" href={CV_URL} target="_blank" rel="noopener">
-                    View CV<span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+                    View CV<ExternalArrow /><span className="sr-only"> (opens in a new tab)</span>
                   </Button>
                   <Link to="/contact" className="sg-btn sg-btn--secondary">Say hello</Link>
                 </div>

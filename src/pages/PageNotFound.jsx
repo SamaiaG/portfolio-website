@@ -156,7 +156,7 @@ export default function PageNotFound() {
           maxWidth: '400px',
           margin: '0 0 40px',
         }}>
-          Looks like this page wandered off. It might have been moved, deleted, or perhaps it never existed in the first place.
+          Looks like this page wandered off. It might have been moved, deleted, or perhaps it never existed.
         </p>
 
         {/* CTA buttons */}

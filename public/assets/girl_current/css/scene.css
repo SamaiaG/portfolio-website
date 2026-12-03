@@ -37,7 +37,7 @@ html.theme-fading *::after {
      ceiling (--ceil); shorter screens have none and the wall runs to the top.
    - The FLOOR (with the rug) and, rarely, SIDE WALLS fill the space around it.
      They are drawn by js/scene.js into svg.room-shell from the back wall's corners.
-   - Free height (hero minus the drawn wall) is split evenly between wall above
+   - Free height (hero minus the drawn wall) is split (--split, evenly by default) between wall above
      the drawing and floor, with a minimum above that clears the site's nav.
      Narrower, taller screens get more of both; the drawing never changes.
    - Very wide, short screens: the back wall is capped at --cap of the height,
@@ -102,14 +102,15 @@ html.theme-fading *::after {
   --bw: calc(var(--bh) * var(--wall-ratio));
   --ru: calc(var(--bw) / var(--cols));                    /* one grid unit */
   --bl: calc((100cqw - var(--bw)) / 2);                   /* back wall left */
-  /* Free height --f = wall above the drawing + floor, split evenly. The part
+  /* Free height --f = wall above the drawing + floor, split by --split. The part
      above is at least --ceil-min, so the wall objects and their hover labels
      sit below the site's floating nav; the floor keeps at least 5% of the
      height in front of the desk (which stands 6 rows in front of the wall). */
   --ceil-min: 88px;
+  --split: 0.5;   /* share of the free height that goes above the drawing (the rest is floor) */
   --f: calc(var(--room-h) - var(--bh));
   --desk-depth: calc(6 * var(--ru));
-  --bt: min(max(calc(0.5 * var(--f)), var(--ceil-min)),
+  --bt: min(max(calc(var(--split) * var(--f)), var(--ceil-min)),
             calc(var(--f) - var(--desk-depth) - 0.05 * var(--room-h)));   /* top of the drawn wall (row --wall-top) */
   /* The back wall has a fixed size in grid units: --wall-above rows above the
      drawing, down to the floor line. Whatever space is left above it is

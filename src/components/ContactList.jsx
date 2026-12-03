@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './contact-list.css'
+import ExternalArrow from './ExternalArrow'
 
 /* Line icons, 20 × 20 */
 const Icon = ({ children }) => (
@@ -81,7 +82,7 @@ export default function ContactList({ email, linkedinUrl, cvUrl }) {
             <span className="contact-label">LinkedIn</span>
             <span className="contact-detail">{linkedinShort}</span>
           </span>
-          <span className="contact-arrow" aria-hidden="true">↗</span>
+          <span className="contact-arrow" aria-hidden="true"><ExternalArrow /></span>
         </a>
       </li>
       <li>
@@ -92,7 +93,7 @@ export default function ContactList({ email, linkedinUrl, cvUrl }) {
             <span className="contact-label">CV</span>
             <span className="contact-detail">View or download (PDF)</span>
           </span>
-          <span className="contact-arrow" aria-hidden="true">↗</span>
+          <span className="contact-arrow" aria-hidden="true"><ExternalArrow /></span>
         </a>
       </li>
     </ul>
