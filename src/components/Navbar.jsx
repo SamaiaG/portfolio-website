@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme, toggleTheme } from '../theme'
 import './navbar.css'
@@ -32,12 +32,15 @@ function NavLinks({ pathname, onNavigate }) {
   )
 }
 
-/* Lamp: switches the whole site (and the room) between day and night */
+/* Lamp: switches the whole site (and the room) between day and night.
+   A toggle button: the name stays "Dark mode", aria-pressed says whether it
+   is on (a name that also flipped would announce the state twice). The
+   tooltip says what a click does. */
 function LampToggle() {
   const dark = useTheme() === 'night'
-  const label = dark ? 'Switch the lamp off (light mode)' : 'Switch the lamp on (dark mode)'
+  const tip = dark ? 'Switch the lamp off (light mode)' : 'Switch the lamp on (dark mode)'
   return (
-    <button type="button" className="nav__lamp" onClick={toggleTheme} aria-pressed={dark} aria-label={label} title={label}>
+    <button type="button" className="nav__lamp" onClick={toggleTheme} aria-pressed={dark} aria-label="Dark mode" title={tip}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {/* shade, stem, base */}
         <path d="M8 3h8l3 7H5z" fill={dark ? 'currentColor' : 'none'} />
@@ -53,9 +56,22 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
   const close = () => setMenuOpen(false)
+  const toggleRef = useRef(null)
+
+  // Escape closes the menu and puts focus back on the menu button
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = e => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      toggleRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   return (
-    <div className="nav-wrap">
+    <header className="nav-wrap">
       <nav className="nav" aria-label="Main">
         <div className="nav__bar">
           <Link to="/" className="nav__brand" onClick={close}>
@@ -75,6 +91,7 @@ export default function Navbar() {
 
             {/* Mobile menu toggle */}
             <button
+              ref={toggleRef}
               type="button"
               className="nav__toggle"
               onClick={() => setMenuOpen(o => !o)}
@@ -91,13 +108,12 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile menu */}
-        {menuOpen && (
-          <div id="mobile-menu" className="nav__menu">
-            <NavLinks pathname={pathname} onNavigate={close} />
-          </div>
-        )}
+        {/* Mobile menu: always in the page (so aria-controls points at it),
+            hidden while closed */}
+        <div id="mobile-menu" className="nav__menu" hidden={!menuOpen}>
+          <NavLinks pathname={pathname} onNavigate={close} />
+        </div>
       </nav>
-    </div>
+    </header>
   )
 }
