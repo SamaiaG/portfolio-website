@@ -75,23 +75,24 @@ export default function ContactList({ email, linkedinUrl, cvUrl }) {
 
       {/* LinkedIn and CV: the whole row is the link */}
       <li>
-        <a className="contact-row" href={linkedinUrl} target="_blank" rel="noopener"
-           aria-label="LinkedIn profile (opens in a new tab)">
+        {/* the visible text is the link's name (voice control users say what they see) */}
+        <a className="contact-row" href={linkedinUrl} target="_blank" rel="noopener">
           <span className="contact-ico" aria-hidden="true"><LinkedInIcon /></span>
           <span className="contact-text">
             <span className="contact-label">LinkedIn</span>
             <span className="contact-detail">{linkedinShort}</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </span>
           <span className="contact-arrow" aria-hidden="true"><ExternalArrow /></span>
         </a>
       </li>
       <li>
-        <a className="contact-row" href={cvUrl} target="_blank" rel="noopener"
-           aria-label="CV, PDF (opens in a new tab)">
+        <a className="contact-row" href={cvUrl} target="_blank" rel="noopener">
           <span className="contact-ico" aria-hidden="true"><DocumentIcon /></span>
           <span className="contact-text">
             <span className="contact-label">CV</span>
             <span className="contact-detail">View or download (PDF)</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </span>
           <span className="contact-arrow" aria-hidden="true"><ExternalArrow /></span>
         </a>

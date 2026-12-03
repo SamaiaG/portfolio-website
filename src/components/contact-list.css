@@ -69,9 +69,9 @@ a.contact-row:focus-visible,
 }
 .contact-detail {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* wraps on narrow screens and with larger text spacing instead of being
+     cut off with "…" (WCAG 1.4.10, 1.4.12) */
+  overflow-wrap: anywhere;
   font: 400 15px/1.4 var(--font-body);
   color: var(--color-text-muted);          /* #6B5248 */
   text-decoration: none;
