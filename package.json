@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/image-sizes.mjs",
+    "predev": "node scripts/image-sizes.mjs && node scripts/sync-room-links.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/image-sizes.mjs",
+    "prebuild": "node scripts/image-sizes.mjs && node scripts/sync-room-links.mjs",
     "build": "vite build",
     "postbuild": "node scripts/prerender-head.mjs",
     "lint": "eslint .",

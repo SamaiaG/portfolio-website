@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import './footer.css'
 
-const CV_URL = 'https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing'
+import links from '../data/links.json'
+const CV_URL = links.cv // shared: src/data/links.json
 const LINKEDIN_URL = 'https://www.linkedin.com/in/samaia-gahramanov/'
 
 /* Plain text link. External links open in a new tab; internal ones (to=) stay in the site */

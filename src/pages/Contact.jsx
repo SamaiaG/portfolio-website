@@ -7,11 +7,12 @@ import BackButton from '../components/BackButton'
 import FadeIn from '../components/FadeIn'
 import ContactList from '../components/ContactList'
 import './contact.css'
+import links from '../data/links.json'
 
 const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
 const EMAIL = 'samaiagahramanov@gmail.com'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/samaia-gahramanov/'
-const CV_URL = 'https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing'
+const CV_URL = links.cv // shared: src/data/links.json
 
 /* One form field: the label is tied to the field (htmlFor / id), so screen
    readers name it. Focus shows the site's focus ring (index.css) plus a darker

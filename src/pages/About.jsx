@@ -7,6 +7,7 @@ import BackButton from '../components/BackButton'
 import Button from '../components/Button'
 import ExternalArrow from '../components/ExternalArrow'
 import './about.css'
+import links from '../data/links.json'
 
 const principles = [
   {
@@ -27,7 +28,7 @@ const principles = [
   },
 ]
 
-const CV_URL = 'https://drive.google.com/file/d/15ZE4HZh9XWTJM0cPTBPSFiK9_RGdxbqe/view?usp=sharing'
+const CV_URL = links.cv // shared: src/data/links.json
 
 /* My path. Every field except text is optional:
    years, title, tags, image (+ imageAlt), tone ('pink').
