@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Link preview image: a portrait of the girl in front of the home page room
+         (blurred), 1200 × 630.
+         Open this file and take a 1200 × 630 screenshot of it -->
+    <title>Samaia Gahramanov – UX/UI Designer (preview image)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene-wrap">
+  <!-- the room, softly blurred -->
+  <div class="room-blur">
+  <!-- Floor and rug: fixed shapes for 1200 × 630 (the room's js/scene.js
+       draws them for any screen size) -->
+  <div class="scene-backdrop" aria-hidden="true">
+    <svg class="room-shell" viewBox="0 0 1200 630">
+      <defs>
+        <clipPath id="floor-clip"><polygon class="shell-floor-clip" points="0.00,566.50 1200.00,566.50 1200.00,630.00 0.00,630.00"></polygon></clipPath>
+      </defs>
+      <polygon class="shell-floor" points="0.00,566.50 1200.00,566.50 1200.00,630.00 0.00,630.00"></polygon>
+      <g class="shell-planks" clip-path="url(#floor-clip)">
+        <polygon class="shell-plank" points="74.67,566.50 76.80,566.50 -39.96,630.00 -42.57,630.00"></polygon>
+        <polygon class="shell-plank" points="151.47,566.50 153.60,566.50 53.98,630.00 51.37,630.00"></polygon>
+        <polygon class="shell-plank" points="228.27,566.50 230.40,566.50 147.92,630.00 145.31,630.00"></polygon>
+        <polygon class="shell-plank" points="305.07,566.50 307.20,566.50 241.86,630.00 239.25,630.00"></polygon>
+        <polygon class="shell-plank" points="381.87,566.50 384.00,566.50 335.80,630.00 333.19,630.00"></polygon>
+        <polygon class="shell-plank" points="458.67,566.50 460.80,566.50 429.74,630.00 427.13,630.00"></polygon>
+        <polygon class="shell-plank" points="535.47,566.50 537.60,566.50 523.67,630.00 521.06,630.00"></polygon>
+        <polygon class="shell-plank" points="612.27,566.50 614.40,566.50 617.61,630.00 615.00,630.00"></polygon>
+        <polygon class="shell-plank" points="689.07,566.50 691.20,566.50 711.55,630.00 708.94,630.00"></polygon>
+        <polygon class="shell-plank" points="765.87,566.50 768.00,566.50 805.49,630.00 802.88,630.00"></polygon>
+        <polygon class="shell-plank" points="842.67,566.50 844.80,566.50 899.43,630.00 896.82,630.00"></polygon>
+        <polygon class="shell-plank" points="919.47,566.50 921.60,566.50 993.37,630.00 990.76,630.00"></polygon>
+        <polygon class="shell-plank" points="996.27,566.50 998.40,566.50 1087.31,630.00 1084.70,630.00"></polygon>
+        <polygon class="shell-plank" points="1073.07,566.50 1075.20,566.50 1181.25,630.00 1178.64,630.00"></polygon>
+        <polygon class="shell-plank" points="1149.87,566.50 1152.00,566.50 1275.19,630.00 1272.58,630.00"></polygon>
+      </g>
+      <!-- rug: a rectangle lying on the floor under the desk, running off the front edge -->
+      <g clip-path="url(#floor-clip)">
+        <polygon class="shell-rug" points="333.33,582.50 866.67,582.50 1042.20,780.33 157.80,780.33"></polygon>
+        <path class="shell-rug-edge" d="M341.87,586.77 L858.13,586.77 L1018.45,776.07 L181.55,776.07Z" stroke-width="2.67"></path>
+      </g>
+      <rect class="shell-base" x="0" width="1200" y="566.5" height="6.4"></rect>
+    </svg>
+  </div>
+  <!-- The back wall, with the drawing on it (style.css) -->
+  <div class="room-view">
+  <section class="scene">
+    <!-- Wall and wall objects -->
+    <div class="room">
+        <div class="gallery">
+        <span class="obj frame has-img frame--tierheim">
+            <span class="frame-art"><img class="frame-img" src="../public/assets/TierheimHelenenhof/tierheim-onhome.png" alt=""></span>
+        </span>
+        <span class="obj frame has-img frame--sidebyside">
+            <span class="frame-art"><img class="frame-img" src="../public/assets/SideBySideRedesign/sidebyside-onhome.png" alt=""></span>
+        </span>
+        <span class="obj frame has-img frame--pentis">
+            <span class="frame-art"><img class="frame-img" src="../public/assets/Pentis/pentis_onhome.png" alt=""></span>
+        </span>
+        </div>
+        <div class="shelf" aria-hidden="true"></div>
+        <!-- Shelf items -->
+        <div class="shelf-items">
+            <span class="obj shelf-books">
+                <span class="book bk1" aria-hidden="true"></span>
+                <span class="book bk2" aria-hidden="true"></span>
+                <span class="book bk3" aria-hidden="true"></span>
+                <span class="book bk4" aria-hidden="true"></span>
+            </span>
+            <span class="obj shelf-camera">
+                <svg class="camera" viewBox="0 0 60 46" aria-hidden="true" focusable="false">
+                    <rect class="camera-top" x="8" y="2" width="18" height="10" rx="3"/>
+                    <rect class="camera-body" x="0" y="8" width="60" height="38" rx="6"/>
+                    <rect class="camera-band" x="0" y="20" width="60" height="14"/>
+                    <rect class="camera-flash" x="45" y="12" width="9" height="5" rx="1.5"/>
+                    <circle class="camera-ring" cx="30" cy="27" r="14"/>
+                    <circle class="camera-glass" cx="30" cy="27" r="9.5"/>
+                    <circle class="camera-shine" cx="26.5" cy="23.5" r="2.5"/>
+                </svg>
+            </span>
+            <span class="obj shelf-globe">
+                <svg class="globe" viewBox="0 0 50 64" aria-hidden="true" focusable="false">
+                    <defs>
+                        <clipPath id="globe-clip"><circle cx="25" cy="25" r="18"/></clipPath>
+                    </defs>
+                    <circle class="globe-sea" cx="25" cy="25" r="18"/>
+                    <g class="globe-land" clip-path="url(#globe-clip)">
+                        <path d="M8 14 q7 -7 15 -3 q3 6 -3 9 q-1 7 -8 6 q-6 -4 -4 -12z"/>
+                        <path d="M27 27 q7 -3 11 3 q-1 9 -9 11 q-5 -6 -2 -14z"/>
+                        <path d="M30 9 q5 -1 9 3 q-3 3 -8 1z"/>
+                    </g>
+                    <path class="globe-arc" d="M25 3 A22 22 0 0 1 25 47"/>
+                    <rect class="globe-stand" x="23" y="47" width="4" height="10"/>
+                    <ellipse class="globe-stand" cx="25" cy="59" rx="12" ry="4"/>
+                </svg>
+            </span>
+        </div>
+        <div class="curtain-rod" aria-hidden="true"></div>
+        <div class="window-sill" aria-hidden="true"></div>
+        <span class="obj window">
+            <span class="window-pane" aria-hidden="true">
+                <span class="cloud c1"></span>
+                <span class="cloud c2"></span>
+                <!-- View: Köln skyline with the cathedral (Kölner Dom) -->
+                <svg class="skyline" viewBox="0 0 186 246" preserveAspectRatio="xMidYMax meet" focusable="false">
+                    <!-- two low buildings -->
+                    <g class="city">
+                        <rect x="26" y="216" width="34" height="30"/>
+                        <rect x="126" y="220" width="34" height="26"/>
+                    </g>
+                    <!-- Kölner Dom: two towers with pointed spires -->
+                    <g class="cathedral">
+                        <rect x="86" y="206" width="14" height="40"/>
+                        <rect x="67" y="180" width="22" height="66"/>
+                        <polygon points="67,181 78,124 89,181"/>
+                        <rect x="97" y="180" width="22" height="66"/>
+                        <polygon points="97,181 108,124 119,181"/>
+                    </g>
+                </svg>
+            </span>
+            <span class="curtain cu1" aria-hidden="true"></span>
+            <span class="curtain cu2" aria-hidden="true"></span>
+        </span>
+        <!-- Corkboard: CV, Germany flag, LinkedIn -->
+        <div class="board">
+            <span class="obj board-cv">
+                <svg class="board-art" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
+                    <rect class="paper" x="2" y="4" width="96" height="64" rx="2"/>
+                    <rect class="cv-line" x="16" y="20" width="44" height="5" rx="2.5"/>
+                    <rect class="cv-line" x="16" y="32" width="68" height="5" rx="2.5"/>
+                    <rect class="cv-line" x="16" y="44" width="68" height="5" rx="2.5"/>
+                    <rect class="cv-line" x="16" y="56" width="52" height="5" rx="2.5"/>
+                    <circle class="pin" cx="50" cy="8" r="5.5"/>
+                    <circle class="pin-shine" cx="48.3" cy="6.3" r="1.6"/>
+                </svg>
+            </span>
+            <span class="obj obj--info board-flag">
+                <svg class="board-art" viewBox="0 0 50 34" aria-hidden="true" focusable="false">
+                    <rect class="flag-black" x="0" y="2" width="50" height="10.67"/>
+                    <rect class="flag-red" x="0" y="12.67" width="50" height="10.67"/>
+                    <rect class="flag-gold" x="0" y="23.33" width="50" height="10.67"/>
+                    <circle class="pin pin--sage" cx="6" cy="6" r="3.6"/>
+                    <circle class="pin-shine" cx="5" cy="5" r="1"/>
+                </svg>
+            </span>
+            <span class="obj board-linkedin">
+                <svg class="board-art" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+                    <rect class="paper" x="2" y="4" width="76" height="74" rx="2"/>
+                    <rect class="linkedin-box" x="21" y="24" width="38" height="38" rx="6"/>
+                    <circle class="linkedin-mark" cx="31" cy="33" r="3.3"/>
+                    <path class="linkedin-stroke" d="M31 39 V54 M40.5 54 V39.5 M40.5 45 Q40.5 39.5 46 39.5 Q51 39.5 51 45 V54"/>
+                    <circle class="pin" cx="40" cy="8" r="4.5"/>
+                    <circle class="pin-shine" cx="38.6" cy="6.6" r="1.3"/>
+                </svg>
+            </span>
+        </div>
+    </div>
+    <!-- Desk -->
+    <div class="canvas">
+        <!-- empty: keeps the desk in place (style.css) -->
+        <div class="background" aria-hidden="true"></div>
+        <div class="table">
+            <div class="on-table">
+                <span class="obj lamp">
+                    <span class="lamp-head" aria-hidden="true"></span>
+                    <span class="lamp-cord" aria-hidden="true"></span>
+                    <span class="lamp-leg" aria-hidden="true"></span>
+                    <span class="lamp-base" aria-hidden="true"></span>
+                </span>
+                <span class="obj laptop">
+                    <span class="logo" aria-hidden="true">
+                        <span class="bite"></span>
+                    </span>
+                </span>
+                <span class="obj mug">
+                    <svg class="mug-art" viewBox="0 0 70 61.8" aria-hidden="true" focusable="false">
+                        <!-- handle (outline + fill) -->
+                        <path class="mug-handle-line" d="M51 18 C67 18 64 45 47 45"/>
+                        <path class="mug-handle" d="M51 18 C67 18 64 45 47 45"/>
+                        <!-- cup -->
+                        <!-- tapered: wider on top, narrower at the bottom -->
+                        <path class="mug-body" d="M4 10 H54 L46.5 54 Q45.5 61 38.5 61 H19.5 Q12.5 61 11.5 54 Z"/>
+                        <ellipse class="mug-rim" cx="29" cy="10" rx="25" ry="4.5"/>
+                        <ellipse class="mug-coffee" cx="29" cy="10.6" rx="21.5" ry="3"/>
+                    </svg>
+                </span>
+                <span class="obj sketchbook">
+                    <svg class="sketchbook-art" viewBox="0 0 112 34.6" aria-hidden="true" focusable="false">
+                        <!-- lying flat on the desk, seen from slightly above -->
+                        <ellipse class="sketchbook-shadow" cx="52" cy="33.4" rx="48" ry="1.2"/>
+                        <!-- bottom cover -->
+                        <path class="sketchbook-cover" d="M5 26 H97 V32 Q97 34 95 34 H7 Q5 34 5 32 Z"/>
+                        <!-- page block (front edge) -->
+                        <rect class="sketchbook-pages" x="7" y="23" width="88" height="8"/>
+                        <path class="sketchbook-page-lines" d="M8 26 H94 M8 28.5 H94"/>
+                        <!-- top cover, in perspective -->
+                        <path class="sketchbook-cover" d="M15 6 H105 Q107 6 106 8 L97 23 H5 L14 7 Q14.5 6 15 6 Z"/>
+                        <!-- label on the cover -->
+                        <path class="sketchbook-label" d="M40 10 H72 L68.5 18 H36.5 Z"/>
+                        <!-- spiral along the left edge -->
+                        <g class="sketchbook-spiral">
+                            <path d="M17 7 q-6 0 -5 4"/>
+                            <path d="M14.5 11.5 q-6 0 -5 4"/>
+                            <path d="M12 16 q-6 0 -5 4"/>
+                            <path d="M9.5 20.5 q-6 0 -5 4"/>
+                        </g>
+                        <!-- pencil lying on top -->
+                        <g class="sketchbook-pencil">
+                            <path d="M58 21 L96 9 L98 12 L60 24 Z"/>
+                            <path class="sketchbook-pencil-end" d="M96 9 L100 7.8 L102 10.8 L98 12 Z"/>
+                            <path class="sketchbook-pencil-tip" d="M58 21 L60 24 L52 24.5 Z"/>
+                        </g>
+                    </svg>
+                </span>
+            </div>
+            <!-- desk front: tabletop down to the floor, two drawers -->
+            <div class="desk-front" aria-hidden="true">
+                <span class="drawer"></span>
+                <span class="drawer"></span>
+            </div>
+        </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <!-- the girl in front, sharp -->
+  <div class="portrait">
+    <div class="girl" aria-hidden="true">
+        <div class="head">
+            <div class="face">
+                <div class="eyebrows">
+                    <div class="eyebrow eb1"></div>
+                    <div class="eyebrow eb2"></div>
+                </div>
+                <div class="eyes">
+                    <div class="eye e1">
+                        <div class="iris">
+                            <div class="light l1"></div>
+                        </div>
+                    </div>
+                    <div class="eye e2">
+                        <div class="iris">
+                            <div class="light l2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blushes">
+                    <div class="blush b1"></div>
+                    <div class="nose"></div>
+                    <div class="blush b2"></div>
+                </div>
+                <div class="mouth"></div>
+            </div>
+            <div class="hair">
+                <div class="hair-front">
+                    <div class="front f1"></div>
+                    <div class="front f2"></div>
+                </div>
+                <div class="hair-back"></div>
+            </div>
+        </div>
+        <div class="neck"></div>
+        <div class="body">
+            <!-- sleeve seams: where the arms start -->
+            <span class="arm-seam arm-seam--left"></span>
+            <span class="arm-seam arm-seam--right"></span>
+            <div class="shirt">
+                <div class="shirt-neck s1"></div>
+                <div class="shirt-neck s2"></div>
+            </div>
+        </div>
+    </div>
+  </div>
+  </div>
+</body>
+</html>

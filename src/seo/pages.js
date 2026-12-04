@@ -6,11 +6,11 @@
 
 export const SITE_URL = 'https://samaiagahramanov.de'
 export const SITE_NAME = 'Samaia Gahramanov'
-// TODO: add public/og-image.jpg (1200 × 630). Until it exists, previews show no image.
-export const DEFAULT_IMAGE = { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Samaia Gahramanov, UX/UI Designer in Cologne' }
+// Link preview image: public/og-image.jpg (1200 × 630), made from Preview_Image/
+export const DEFAULT_IMAGE = { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Samaia Gahramanov, UX/UI Designer' }
 
 const HOME = {
-  title: 'Samaia Gahramanov – UX/UI Designer in Cologne',
+  title: 'Samaia Gahramanov – UX/UI Designer',
   description: 'UX/UI designer near Cologne. I take projects from first research to a live product: user research, prototyping, usability testing and Webflow builds.',
   ogDescription: 'From first research to a live product. Case studies, process and results.',
 }

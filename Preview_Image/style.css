@@ -1,0 +1,1118 @@
+/* Link preview image (1200 × 630): a still copy of the home page room
+   (public/assets/girl_current), day only, as a portrait: the girl large in
+   front, a little right of centre, the room softly blurred behind her.
+   Plain HTML and CSS: no labels,
+   no hover, no animation, no script. The floor is drawn as fixed shapes in
+   index.html (the room's js/scene.js draws it for any size).
+   Copied from css/scene.css, objects.css and character.css; if the room's
+   drawing changes, copy the change here too. */
+
+body {
+  margin: 0;
+}
+
+/* Links and buttons in the room are plain spans here: same box as before */
+.obj {
+  display: inline-block;
+}
+
+/* ---------- Stage ----------
+   The room is drawn on a 225 × 100 grid (1440 × 640 at desktop).
+   --u is one grid unit: 1% of the stage height, or 1/225 of its width.
+   Positions use %, sizes use --u (based on cqw), so the whole room
+   scales together as one piece.
+   The visible room (.room-view) has a fixed shape and shows a fixed number
+   of grid rows, so the floor never grows; narrower shapes crop the sides. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F6ECDF; /* --bg (body is outside .scene-wrap) */
+}
+/* ---------- Hero: a room seen from the front ----------
+   One-point perspective, like looking into a box:
+   - .room-view is the BACK WALL: fixed aspect ratio (--cols × --wall-rows grid
+     units), normally the full width of the hero. Everything that hangs on the
+     wall, the girl and the desk are drawn on it (.scene, positions in %).
+   - Ceiling: the back wall is a fixed number of grid rows (--wall-above rows
+     above the drawing), so it scales with everything on it. Space above it is
+     ceiling (--ceil); shorter screens have none and the wall runs to the top.
+   - The FLOOR (with the rug) and, rarely, SIDE WALLS fill the space around it.
+     In the room they are drawn by js/scene.js; here they are fixed shapes for 1200 × 630.
+   - Free height (hero minus the drawn wall) is split (--split, evenly by default) between wall above
+     the drawing and floor, with a minimum above that clears the site's nav.
+     Narrower, taller screens get more of both; the drawing never changes.
+   - Very wide, short screens: the back wall is capped at --cap of the height,
+     gets narrower than the hero, and side walls appear left and right.
+   Grid rows of the drawing: back wall 6–103 (floor line), tabletop 92–97,
+   desk front 97–109 (it stands on the floor, in front of the wall). */
+.scene-wrap {
+  /* Object colours */
+  --wine: #8C4A4A;
+  --rose: #C08F8F;
+  --wood-frame: #9C6B4E;
+  --wood-shelf: #A0704F;
+  --sage: #7F9583;
+  --mustard: #E0B83A;
+  --curtain: #E6C766;
+
+  /* Room surfaces */
+  --wall: #EADCCB;
+  --wall-dot: #E7D4BB;
+  --wood-floor: #A87B5A;
+  --floor-line: #96694A;
+  --baseboard: #FBF4EA;
+  --desk: #C6B09C;
+  --sky-top: #A9D8EE;
+  --sky-bottom: #E6F5FB;
+  --sky: #BFE0F2;
+  --city: #9DB7C7;
+  --cathedral: #7E97A8;
+  --cloud: 0.9;     /* cloud opacity */
+  --rug: #A9B3A1;   /* muted sage */
+  --rug-edge: #C3CBBB;
+
+  /* Ceiling (taller screens) and side walls (very wide screens); js/scene.js draws them */
+  --ceiling: #EFE4D6;     /* a step off the wall colour */
+  --ceiling-line: #E2D3C0; /* lines on the ceiling, in the floor's perspective */
+  --side-wall: #EADCCB;   /* a step darker than the wall */
+
+  /* Back wall: --cols × --wall-rows grid units, starting at grid row --wall-top.
+     cqw / cqh are the wrap's size (the wrap is the size container). */
+  --cols: 225;
+  --wall-top: 6;
+  --wall-rows: 97;
+  --cap: 0.88;              /* back wall at most this share of the room's height */
+  --room-h: 100cqh;         /* top of the hero to the front edge of the floor */
+  --wall-ratio: calc(var(--cols) / var(--wall-rows));
+  --bh: min(calc(100cqw / var(--wall-ratio)), calc(var(--room-h) * var(--cap)));
+  --bw: calc(var(--bh) * var(--wall-ratio));
+  --ru: calc(var(--bw) / var(--cols));                    /* one grid unit */
+  --bl: calc((100cqw - var(--bw)) / 2);                   /* back wall left */
+  /* Free height --f = wall above the drawing + floor, split by --split. The part
+     above is at least --ceil-min, so the wall objects and their hover labels
+     sit below the site's floating nav; the floor keeps at least 5% of the
+     height in front of the desk (which stands 6 rows in front of the wall). */
+  --ceil-min: 88px;
+  --split: 0.5;   /* share of the free height that goes above the drawing (the rest is floor) */
+  --f: calc(var(--room-h) - var(--bh));
+  --desk-depth: calc(6 * var(--ru));
+  --bt: min(max(calc(var(--split) * var(--f)), var(--ceil-min)),
+            calc(var(--f) - var(--desk-depth) - 0.05 * var(--room-h)));   /* top of the drawn wall (row --wall-top) */
+  /* The back wall has a fixed size in grid units: --wall-above rows above the
+     drawing, down to the floor line. Whatever space is left above it is
+     ceiling; on shorter screens there is none and the wall's top is cut off
+     by the top of the hero, as if the view ended there. */
+  --wall-above: 16;
+  --ceil: max(0px, calc(var(--bt) - var(--wall-above) * var(--ru)));    /* ceiling depth */
+
+  position: relative;
+  width: 1200px;   /* link preview size (Open Graph image) */
+  height: 630px;
+  overflow: hidden;
+  container-type: size; /* cqw / cqh below refer to the 1200 × 630 wrap */
+}
+/* Ceiling, side walls and floor (fixed shapes in index.html) */
+.scene-backdrop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--room-h);
+  background-color: var(--side-wall);
+}
+.room-shell {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shell-side { fill: var(--side-wall); }
+.shell-ceiling { fill: var(--ceiling); }
+.shell-beam { fill: var(--ceiling-line); }
+.shell-floor { fill: var(--wood-floor); }
+.shell-plank { fill: var(--floor-line); }
+.shell-rug { fill: var(--rug); }
+.shell-rug-edge { fill: none; stroke: var(--rug-edge); }
+.shell-base { fill: var(--baseboard); } /* skirting board along the back of the floor */
+
+/* The back wall, with the dotted wallpaper aligned to the drawing's grid.
+   It starts under the ceiling (--ceil, often 0: then at the top of the hero);
+   the drawing itself starts --bt below the top, so the nav stays clear of it. */
+.room-view {
+  --u: var(--ru);
+
+  position: absolute;
+  left: var(--bl);
+  top: var(--ceil);
+  width: var(--bw);
+  height: calc(var(--bt) - var(--ceil) + var(--bh));
+  background-color: var(--wall);
+  background-image: radial-gradient(var(--wall-dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
+  background-size: calc(5 * var(--u)) calc(5 * var(--u));
+  background-position: calc((var(--cols) - 225) / 2 * var(--u)) calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--u));
+}
+
+/* ---------- Stage (the drawn room) ----------
+   The room is drawn on a 225 × 100 grid (1440 × 640 at desktop).
+   --u is one grid unit: 1% of the stage height, or 1/225 of its width.
+   Anchored to the back wall: grid row --wall-top at the wall's top edge,
+   centred (phones show only the middle --cols columns). */
+.scene {
+  --u: calc(100cqw / 225);
+
+  position: absolute;
+  left: calc(50% - 112.5 * var(--ru));
+  top: calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--ru));
+  width: calc(225 * var(--ru));
+  aspect-ratio: 1440 / 640;
+  container-type: inline-size; /* makes cqw inside refer to the stage */
+  isolation: isolate; /* keeps the negative z-indexes inside the stage */
+}
+
+.scene > * {
+  position: absolute;
+}
+
+/* ---------- Wall layer (transparent: the backdrop paints the wall) ---------- */
+.room {
+  inset: 0;
+  z-index: -10;
+}
+
+.room > * {
+  position: absolute;
+}
+
+/* ---------- Foreground: desk ---------- */
+.canvas {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* this layer covers the whole stage: let clicks through to the wall objects */
+}
+/* Empty: in the room it is the night glow behind the girl. Kept for its
+   place in the column, so the desk stays where it is */
+.background {
+  width: calc(90 * var(--u));
+  height: calc(65 * var(--u));
+  z-index: -4;
+  position: relative;
+}
+
+/* Drawn parts made with ::before */
+.window-pane::before,
+.window-pane::after {
+  content: '';
+  position: absolute;
+  background: #fffaf2;
+  z-index: 2;
+}
+
+.window-pane::before {
+  width: calc(0.8 * var(--u));
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 0.4 * var(--u));
+}
+
+.cloud::before {
+  content: '';
+  position: absolute;
+  width: calc(3.4 * var(--u));
+  height: calc(3.4 * var(--u));
+  border-radius: 50%;
+  background: white;
+  top: calc(-1.6 * var(--u));
+  left: calc(1.4 * var(--u));
+}
+
+.logo::before {
+  content: '';
+  display: block;
+  width: calc(2.5 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  top: -33%;
+  left: 8%;
+  z-index: 5;
+}
+
+/* ---------- Objects (css/objects.css) ---------- */
+
+/* ---------- Room objects ----------
+   left/top in % of the stage, sizes in --u (see scene.css). */
+
+/* Window */
+.window {
+  left: 60.67%;
+  top: 15%;
+  width: calc(21 * var(--u));
+  height: calc(27 * var(--u));
+  border: calc(1.2 * var(--u)) solid #fffaf2;
+  border-radius: calc(10.5 * var(--u)) calc(10.5 * var(--u)) calc(0.6 * var(--u)) calc(0.6 * var(--u));
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+}
+/* inner pane clips the clouds, so the label can sit outside the window */
+.window-pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(9.3 * var(--u)) calc(9.3 * var(--u)) 0 0;
+}
+/* the view: Köln skyline with the cathedral, in front of the clouds */
+.skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.skyline .city { fill: var(--city); }
+.skyline .cathedral { fill: var(--cathedral); }
+/* window bars */
+.window-pane::after {
+  content: '';
+  position: absolute;
+  background: #fffaf2;
+  z-index: 2;
+}
+
+.window-pane::after {
+  height: calc(0.8 * var(--u));
+  left: 0;
+  right: 0;
+  top: 55%;
+}
+.window-sill {
+  left: 75%;
+  top: 41.6%;
+  width: calc(24 * var(--u));
+  height: calc(1.6 * var(--u));
+  border-radius: calc(0.4 * var(--u));
+  background: #efe1cb;
+  box-shadow: 0 calc(0.6 * var(--u)) calc(0.8 * var(--u)) rgba(120, 90, 60, 0.15);
+}
+
+.cloud {
+  position: absolute;
+  width: calc(7 * var(--u));
+  height: calc(2.4 * var(--u));
+  background: white;
+  border-radius: calc(2 * var(--u));
+  opacity: var(--cloud);
+}
+
+.c1 {
+  top: calc(6 * var(--u));
+}
+.c2 {
+  top: calc(14 * var(--u));
+  transform: scale(0.7);
+}
+
+.curtain-rod {
+  left: 58.89%;
+  top: 12.5%;
+  width: calc(29 * var(--u));
+  height: calc(0.8 * var(--u));
+  border-radius: calc(0.4 * var(--u));
+  background: #8a6a4f;
+}
+/* Curtains hang inside the window link (positions relative to the window).
+   Closed they cover the sides of the window; on hover / focus they open. */
+.curtain {
+  position: absolute;
+  z-index: 3; /* in front of the pane and the bars */
+  top: calc(-3.2 * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(31 * var(--u));
+  background: var(--curtain);
+  border-radius: 0 0 40% 40% / 0 0 6% 6%;
+  /* soft folds */
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0 calc(0.8 * var(--u)),
+    rgba(0, 0, 0, 0.05) calc(0.8 * var(--u)) calc(1.6 * var(--u))
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.cu1 {
+  left: calc(-1.7 * var(--u));
+}
+.cu2 {
+  left: calc(13.3 * var(--u));
+}
+.curtain {
+}
+
+/* ---------- Corkboard (right wall) ----------
+   CV and LinkedIn are links; the Germany flag is decoration.
+   Items are positioned inside the board; the drawings are tilted,
+   the links themselves are not, so the labels stay straight. */
+.board {
+  left: 74.22%;   /* 167u: mirrors the gallery on the left wall */
+  top: 50%;
+  width: calc(30 * var(--u));
+  height: calc(20 * var(--u));
+  border: calc(1.2 * var(--u)) solid var(--wood-frame);
+  border-radius: calc(0.6 * var(--u));
+  background-color: #c9a27a;
+  /* cork texture */
+  background-image:
+    radial-gradient(#b48a62 calc(0.25 * var(--u)), transparent calc(0.35 * var(--u))),
+    radial-gradient(#d8b690 calc(0.2 * var(--u)), transparent calc(0.3 * var(--u)));
+  background-size: calc(2.2 * var(--u)) calc(2.2 * var(--u)), calc(3.1 * var(--u)) calc(3.1 * var(--u));
+  background-position: 0 0, calc(1.1 * var(--u)) calc(0.7 * var(--u));
+  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+}
+.board > * {
+  position: absolute;
+}
+.board-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(0.4 * var(--u)) rgba(60, 40, 20, 0.25));
+}
+
+/* CV sheet */
+.board-cv {
+  left: calc(2.4 * var(--u));
+  top: calc(4.6 * var(--u));
+  width: calc(11.5 * var(--u));
+  height: calc(8 * var(--u));
+}
+.board-cv .board-art { transform: rotate(-4deg); }
+.paper { fill: #fdfcf9; }
+.cv-line { fill: #e4dbcf; }
+
+/* Germany flag, pinned at one corner */
+.board-flag {
+  left: calc(16 * var(--u));
+  top: calc(2.2 * var(--u));
+  width: calc(9 * var(--u));
+  height: calc(6.1 * var(--u));
+}
+.board-flag .board-art { transform: rotate(5deg); }
+.flag-black { fill: #262626; }
+.flag-red { fill: #c8372d; }
+.flag-gold { fill: #e6b93a; }
+
+/* LinkedIn note */
+.board-linkedin {
+  left: calc(18 * var(--u));
+  top: calc(9.4 * var(--u));
+  width: calc(7.5 * var(--u));
+  height: calc(7.5 * var(--u));
+}
+.board-linkedin .board-art { transform: rotate(3deg); }
+.linkedin-box { fill: #0a66c2; }
+.linkedin-mark { fill: #ffffff; }
+.linkedin-stroke { fill: none; stroke: #ffffff; stroke-width: 5.5; }
+
+/* push pins */
+.pin { fill: var(--wine); }
+.pin--sage { fill: var(--sage); }
+.pin-shine { fill: #ffffff; opacity: 0.6; }
+
+/* ---------- Gallery wall ----------
+   Three frames, one per featured project: a tall one on the left
+   (Tierheim) and two equally tall ones stacked on the right
+   (Side By Side above Pentis).
+   Each frame is a link to its case study; it shows the project's picture
+   (data-frame-img), or a small inline SVG until that has loaded. */
+.gallery {
+  --cell: calc(9 * var(--u));
+  left: 12.44%;
+  top: 12%;
+  display: grid;
+  --gap: calc(1.5 * var(--u));
+  grid-template-columns: repeat(3, var(--cell));
+  /* two equal rows (Side By Side above Pentis), same total height as 3 cells */
+  grid-template-rows: repeat(2, calc((3 * var(--cell) + var(--gap)) / 2));
+  gap: var(--gap);
+}
+
+.frame {
+  position: relative;
+  border: calc(1 * var(--u)) solid var(--wood-frame);
+  background: #fdf6ea;
+  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+}
+.frame-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 10%;
+}
+.frame-art svg {
+  display: block; /* scales to fit the frame, centred (preserveAspectRatio: meet) */
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* A project picture (data-frame-img): shown whole inside the frame,
+   centred, with the frame's padding around it (the pictures are
+   illustrations on a transparent background, so nothing is cropped) */
+.frame-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.frame--tierheim.has-img .frame-art { padding: 6%; }
+.frame--sidebyside.has-img .frame-art { padding: 4%; }
+.frame--pentis.has-img .frame-art { padding: 6%; }
+
+/* Tierheim Helenenhof: tall, left */
+.frame--tierheim {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  height: calc(2 * var(--cell) + var(--gap)); /* same height as before */
+}
+.frame--tierheim .paw { fill: var(--sage); }
+
+/* Side By Side: top right */
+.frame--sidebyside {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+.frame--sidebyside .frame-art { padding: 3% 6%; }
+.frame--sidebyside .card-a { fill: #c27a55; }
+.frame--sidebyside .card-b { fill: var(--sage); }
+.frame--sidebyside .card-line { fill: #fdf6ea; opacity: 0.75; }
+
+/* Pentis: bottom right, same height as Side By Side */
+.frame--pentis {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+}
+.frame--pentis .frame-art { padding: 14%; }
+.frame--pentis .piece-p { fill: var(--wine); }
+.frame--pentis .piece-l { fill: var(--mustard); }
+.frame--pentis .piece-t { fill: var(--sage); }
+
+/* Shelf with books, a camera and a globe */
+.shelf {
+  left: 26.67%;
+  top: 46%;
+  width: calc(31 * var(--u));
+  height: calc(1.4 * var(--u));
+  border-radius: calc(0.3 * var(--u));
+  background: var(--wood-shelf);
+  box-shadow: 0 calc(0.8 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+}
+/* Row standing on the shelf: books, camera, globe (each its own link) */
+.shelf-items {
+  left: 27.56%;
+  /* stands on the shelf (top 46%). Placed with bottom instead of a
+     transform, so it doesn't trap its items below the night overlay */
+  bottom: 54%;
+  display: flex;
+  align-items: flex-end;
+}
+.shelf-items > .obj {
+  position: relative;
+}
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(0.3 * var(--u));
+}
+.shelf-camera {
+  margin-left: calc(1.5 * var(--u));
+}
+.shelf-globe {
+  margin-left: calc(1.2 * var(--u));
+}
+.book {
+  width: calc(2.4 * var(--u));
+  border-radius: calc(0.3 * var(--u));
+}
+.bk1 {
+  height: calc(9 * var(--u));
+  background: var(--wine);
+}
+.bk2 {
+  height: calc(10 * var(--u));
+  width: calc(2.8 * var(--u));
+  background: var(--sage);
+}
+.bk3 {
+  height: calc(8 * var(--u));
+  background: var(--mustard);
+}
+.bk4 {
+  height: calc(9 * var(--u));
+  background: #434040;
+  transform: rotate(14deg);
+  transform-origin: bottom right;
+  margin-left: calc(1.6 * var(--u));
+}
+/* Camera (photography) */
+.camera {
+  display: block;
+  width: calc(6.5 * var(--u));
+  height: calc(5 * var(--u));
+}
+.camera-body,
+.camera-top { fill: #434040; }
+.camera-band { fill: var(--wine); }
+.camera-flash { fill: var(--mustard); }
+.camera-ring { fill: #e6e5e4; }
+.camera-glass { fill: #2e2a35; }
+.camera-shine { fill: #fdf6ea; opacity: 0.8; }
+
+/* Globe (languages, moving countries) */
+.globe {
+  display: block;
+  width: calc(6.25 * var(--u));
+  height: calc(8 * var(--u));
+}
+.globe-sea { fill: #a9d8ee; }
+.globe-land { fill: var(--sage); }
+.globe-arc { fill: none; stroke: #8a6a4f; stroke-width: 2.5; stroke-linecap: round; }
+.globe-stand { fill: #8a6a4f; }
+
+/* ---------- Desk and desk objects ---------- */
+.table {
+  width: calc(100 * var(--u));
+  height: calc(5 * var(--u));
+  /* front edge of the tabletop: a little lighter than the drawer front */
+  background-color: color-mix(in srgb, var(--desk) 90%, #FFFFFF);
+  position: relative;
+  top: calc(12 * var(--u));
+}
+
+/* Desk front: from the tabletop down to the floor (rows 97–109), as wide as
+   the desk, a little darker than the top. Covers everything below the top.
+   The back wall ends at row 103, so the desk stands on the floor in front of it. */
+.desk-front {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(12 * var(--u));
+  display: flex;
+  gap: calc(3 * var(--u));
+  padding: calc(1.8 * var(--u)) calc(3 * var(--u)) calc(2.4 * var(--u));
+  background-color: color-mix(in srgb, var(--desk) 86%, #3B2A1E);
+  z-index: 3; /* below the objects on the desk */
+}
+/* kick plate: a darker strip along the bottom of the desk front (6–8px on desktop) */
+.desk-front::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(3px, calc(1.1 * var(--u)), 8px);
+  background: color-mix(in srgb, var(--desk) 62%, #3B2A1E);
+}
+.drawer {
+  position: relative;
+  flex: 1;
+  border: calc(0.35 * var(--u)) solid color-mix(in srgb, var(--desk) 70%, #3B2A1E);
+  border-radius: calc(0.6 * var(--u));
+}
+/* small round knob in the middle of each drawer */
+.drawer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(1.6 * var(--u));
+  height: calc(1.6 * var(--u));
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--desk) 45%, #3B2A1E);
+}
+
+.on-table {
+  width: calc(100 * var(--u));
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  position: relative;
+}
+
+.laptop {
+  width: calc(34 * var(--u));
+  height: calc(21 * var(--u));
+  border-radius: 10%;
+  background-color: #d9d9d9;
+  z-index: 2;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  z-index: 5;
+}
+
+.logo::after {
+  content: '';
+  display: block;
+  width: calc(1.2 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50% 0 50% 0;
+  background: #fcfcfc;
+  position: absolute;
+  top: -103%;
+  left: 18%;
+  z-index: 5;
+  transform: rotate(-45deg);
+}
+.bite {
+  display: block;
+  width: calc(1 * var(--u));
+  height: calc(1.2 * var(--u));
+  border-radius: 50%;
+  background: #d9d9d9;
+  position: relative;
+  z-index: 5;
+  top: -50%;
+  left: 80%;
+}
+
+/* Coffee mug: white, tapered */
+.mug {
+  position: absolute;
+  right: 20%;
+}
+.mug-art {
+  display: block;
+  width: calc(8 * var(--u));
+  height: calc(7.06 * var(--u)); /* viewBox trimmed so the cup stands on the desk */
+}
+.mug-body,
+.mug-rim { fill: #fdfcf9; stroke: #E7DCCF; stroke-width: 1.5; }
+.mug-coffee { fill: #6b4a35; }
+.mug-handle-line { fill: none; stroke: #E7DCCF; stroke-width: 8.5; stroke-linecap: round; }
+.mug-handle { fill: none; stroke: #fdfcf9; stroke-width: 5.5; stroke-linecap: round; }
+
+/* Sketchbook: links to the Explorations page (CSS illustrations) */
+.sketchbook {
+  position: absolute;
+  right: 6%;
+}
+.sketchbook-art {
+  display: block;
+  width: calc(12 * var(--u));
+  height: calc(3.71 * var(--u)); /* viewBox trimmed so the book lies on the desk */
+  overflow: visible;
+}
+.sketchbook-shadow { fill: rgba(60, 40, 20, 0.18); }
+.sketchbook-cover { fill: var(--sage); }
+.sketchbook-pages { fill: #fdfcf9; }
+.sketchbook-page-lines { fill: none; stroke: #e4dbcf; stroke-width: 0.8; }
+.sketchbook-label { fill: #fdfcf9; }
+.sketchbook-spiral path { fill: none; stroke: #6f6f74; stroke-width: 1.6; stroke-linecap: round; }
+.sketchbook-pencil path { fill: var(--mustard); }
+.sketchbook-pencil .sketchbook-pencil-end { fill: var(--wine); }
+.sketchbook-pencil .sketchbook-pencil-tip { fill: #e9d3b5; }
+
+.lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  left: 10%;
+}
+.lamp-base {
+  width: calc(9 * var(--u));
+  height: calc(1 * var(--u));
+  border-radius: 10%;
+  background: #8a8a8f;
+  z-index: 6;
+}
+.lamp-leg {
+  width: calc(1 * var(--u));
+  height: calc(7 * var(--u));
+  background-color: #8a8a8f;
+}
+.lamp-head {
+  width: calc(12 * var(--u));
+  height: calc(8 * var(--u));
+  background-color: var(--sage);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+/* pull cord: the visible switch, hanging from the shade */
+.lamp-cord {
+  position: absolute;
+  top: calc(7.8 * var(--u));
+  left: calc(50% + 3.6 * var(--u));
+  width: calc(0.3 * var(--u));
+  height: calc(3.6 * var(--u));
+  background: #8a8a8f;
+  transform-origin: top center;
+}
+.lamp-cord::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(-0.9 * var(--u));
+  width: calc(1.2 * var(--u));
+  height: calc(1.4 * var(--u));
+  translate: -50% 0;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--mustard);
+}
+
+.lamp {
+  transform-origin: 50% 100%;
+}
+
+/* ---------- Portrait: blurred room behind, girl in front ---------- */
+
+/* The room, slightly out of focus (like a shallow depth of field).
+   Scaled up a little so the blur doesn't leave soft edges at the sides */
+.room-blur {
+  position: absolute;
+  inset: 0;
+  filter: blur(3px);
+  transform: scale(1.02);
+}
+
+/* The girl, large and sharp: her own grid unit (the room's is 1200 / 225 ≈ 5.3px).
+   Right of the middle; her shoulders run off the bottom edge */
+.portrait {
+  --u: 9.5px;
+  position: absolute;
+  left: 75%;
+  bottom: calc(10 * var(--u));
+  translate: -50% 0;
+  filter: drop-shadow(0 12px 24px rgba(46, 36, 32, 0.18));
+}
+.portrait .girl {
+  position: relative;
+}
+/* Body turned 40° to her right (to the left in the picture): her right
+   shoulder goes back and looks narrower, her left one comes closer.
+   The head (face and hair) is not turned: she looks at the camera. */
+.portrait .body,
+.portrait .neck {
+  transform: perspective(1200px) rotateY(-40deg);
+}
+/* Eyes and smile as in the room when the girl is hovered: the irises
+   look up a little (to the camera) and the smile turns to the middle */
+.portrait .iris {
+  translate: 0 calc(-0.55 * var(--u));
+}
+.portrait .mouth {
+  transform: rotate(-90deg);
+}
+
+/* Face turned a little to her right: eyebrows, eyes, cheeks, nose (inside
+   .blushes) and mouth sit slightly left of the middle */
+.portrait .eyebrows,
+.portrait .eyes,
+.portrait .blushes,
+.portrait .mouth {
+  translate: calc(-1.5 * var(--u)) 0;
+}
+
+/* Front hair: the left piece a little narrower, the right one a little
+   wider, with its outer tip closer to the rest of the hair */
+.portrait .f1 {
+  scale: 0.9 1;
+}
+.portrait .f2 {
+  scale: 1.1 0.9;
+  height: calc(29 * var(--u));
+  transform: scaleX(-1) rotate(21deg); /* the room's piece: 30deg */
+}
+
+/* Collar turned with her too: each point turns 30° (the far, left one
+   looks narrower) */
+.portrait .shirt {
+  perspective: 400px;
+}
+.portrait .shirt-neck {
+  rotate: y -30deg;
+  translate: 0 calc(-1.4 * var(--u)); /* back up at the neck */
+}
+
+/* Sleeve seams: two curved lines from the shoulders down, so the arms
+   read apart from the body */
+.portrait .arm-seam {
+  position: absolute;
+  top: calc(4 * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(26 * var(--u));
+  border: 0 solid color-mix(in srgb, var(--wine) 70%, black);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+.portrait .arm-seam--left {
+  left: calc(1.5 * var(--u));
+  border-right-width: calc(0.45 * var(--u));
+}
+.portrait .arm-seam--right {
+  right: calc(1.5 * var(--u));
+  border-left-width: calc(0.45 * var(--u));
+}
+
+/* Back hair slightly to the right */
+.portrait .hair-back {
+  translate: calc(1 * var(--u)) 0;
+}
+
+/* Head tilted 4° (anticlockwise, towards the room), pivoting near the chin */
+.portrait .head {
+  --tilt: -4deg;
+}
+
+/* Hair and face oval turned 10° the same way as the body. Each is turned
+   on its own, so the back hair stays behind the face */
+.portrait .face,
+.portrait .hair-front,
+.portrait .hair-back {
+  transform: perspective(1200px) rotateY(-10deg);
+}
+
+.girl {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  align-items: center;
+}
+
+/* The hair lives inside .head, so face + hair tilt together.
+   The head pivots near the chin, like turning on the neck. */
+.head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 95%;
+  transform: translate(var(--hx, 0), var(--hy, 0)) rotate(var(--tilt, 0deg));
+}
+
+.face {
+  width: calc(28 * var(--u));
+  height: calc(25 * var(--u));
+  background: #fcead5;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 15%;
+  position: relative;
+}
+
+.eyes,
+.eyebrows,
+.blushes {
+  display: flex;
+  width: 60%;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.eye {
+  width: calc(4.2 * var(--u));
+  height: calc(5.5 * var(--u));
+  border-radius: 50% 50% 5% 25%;
+  background-color: white;
+  box-shadow: 0 calc(-0.8 * var(--u)) calc(0.8 * var(--u)) #eed3d9;
+  overflow: hidden;
+}
+
+.iris {
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  background: #434040;
+  border-radius: 50%;
+  position: relative;
+  top: 45%;
+  left: 16%;
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+
+.light {
+  position: relative;
+  width: calc(1 * var(--u));
+  height: calc(1 * var(--u));
+  background: white;
+  border-radius: 50%;
+  top: 10%;
+  left: 10%;
+}
+
+.e2 {
+  transform: scaleX(-1);
+}
+
+.l2 {
+  left: 61%;
+}
+
+.eyebrow {
+  width: calc(7 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 50% / calc(1 * var(--u));
+  border: solid calc(0.6 * var(--u));
+  border-color: #713d0e transparent transparent transparent;
+}
+
+.blush {
+  width: calc(8 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 50%;
+  background: #fbc0c0;
+  box-shadow: 0 0 calc(1.55 * var(--u)) #fbc0c0;
+  filter: blur(calc(0.62 * var(--u)));
+  opacity: 0.66;
+}
+
+.nose {
+  width: calc(2.4 * var(--u));
+  height: calc(2.4 * var(--u));
+  border-radius: 50%;
+  border: solid calc(0.5 * var(--u));
+  border-color: #caa482 #caa482 #caa482 transparent;
+  transform: rotate(-30deg);
+  opacity: 0.8;
+}
+
+.mouth {
+  width: calc(7 * var(--u));
+  height: calc(6.5 * var(--u));
+  border-radius: 50%;
+  border: solid calc(0.5 * var(--u));
+  border-color: transparent transparent transparent #caa482;
+  transform: rotate(-45deg);
+  opacity: 0.8;
+  position: relative;
+  top: -6%;
+}
+
+.hair {
+  position: absolute;
+  top: calc(-6.6 * var(--u));
+}
+
+.hair-front {
+  display: flex;
+  gap: 20%;
+  position: relative;
+  left: 6.5%;
+}
+
+.front {
+  width: calc(13 * var(--u));
+  height: calc(27 * var(--u));
+  background: #713d0e;
+  border-radius: 130% 0 130% 0;
+  transform: rotate(30deg);
+}
+
+.f2 {
+  transform: scaleX(-1) rotate(30deg);
+}
+
+.hair-back {
+  width: calc(40 * var(--u));
+  height: calc(34 * var(--u));
+  border-radius: 50% 50% 0 0;
+  background: #713d0e;
+  position: relative;
+  top: calc(-20 * var(--u));
+  z-index: -1;
+}
+
+.hair-back::after {
+  content: '';
+  display: block;
+  position: relative;
+  width: calc(40 * var(--u));
+  height: calc(7 * var(--u));
+  background: #713d0e;
+  top: 95%;
+  border-radius: 0 0 50% 50%;
+  clip-path: polygon(
+    0% 100%, 0% 0%, 100% 0%, 100% 100%, 94% 100%, 93% 20%, 91% 100%,
+    88% 100%, 86% 40%, 82% 159%, 13% 100%, 11% 50%, 9% 100%
+  );
+}
+
+.neck {
+  width: calc(6 * var(--u));
+  height: calc(8 * var(--u));
+  background: #fcead5;
+  position: relative;
+  top: calc(-1 * var(--u));
+}
+
+.body {
+  width: calc(28 * var(--u));
+  height: calc(34 * var(--u));
+  background: var(--wine);
+  border-radius: 50%;
+  position: absolute;
+  top: 85%;
+}
+
+/* buttons */
+.body::before,
+.body::after {
+  content: '';
+  display: block;
+  width: calc(1 * var(--u));
+  height: calc(1 * var(--u));
+  background: #e6e5e4;
+  border-radius: 50%;
+  position: relative;
+  top: calc(2 * var(--u));
+  left: calc(13.5 * var(--u));
+}
+
+.body::after {
+  top: calc(5 * var(--u));
+}
+
+.shirt-neck {
+  width: calc(3.4 * var(--u));
+  height: calc(3 * var(--u));
+  background: white;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: absolute;
+  transform: rotate(192deg);
+  left: 37%;
+  top: -1%;
+}
+
+.s2 {
+  transform: scaleY(-1) rotate(12deg);
+  left: 51%;
+  top: -1%;
+}
+
+/* Blink (both eyes together). `scale` is separate from the eye's own
+   transform, so the mirrored second eye keeps working. */
+.eye {
+  transform-origin: 50% 55%;
+}
+
+/* Clouds: where they are mid-drift in the room */
+.c1 { translate: calc(3 * var(--u)) 0; }
+.c2 { translate: calc(12 * var(--u)) 0; }
