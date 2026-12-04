@@ -199,3 +199,16 @@
     opacity: 1;
   }
 }
+
+/* Laptop: a link on phones only ("My work", js/scene.js). On desktop it is
+   decoration: no pointer, no lift, no tag */
+@media (min-width: 701px) {
+  .canvas .laptop { /* beats .canvas .obj in css/scene.css */
+    pointer-events: none;
+    cursor: default;
+  }
+}
+/* keep the laptop's own rounded corners with the focus ring */
+.laptop.obj:focus-visible {
+  border-radius: 10%;
+}

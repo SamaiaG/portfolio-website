@@ -76,7 +76,7 @@ function markIntroSeen() {
 // Then the desk, left to right. Objects hidden on this layout are skipped.
 function introOrder() {
   const box = (el) => el.getBoundingClientRect();
-  const visible = [...scene.querySelectorAll('.obj')].filter((el) => box(el).width > 0 && box(el).height > 0);
+  const visible = [...scene.querySelectorAll('.obj:not(.is-off)')].filter((el) => box(el).width > 0 && box(el).height > 0);
   const onDesk = (el) => el.closest('.canvas') !== null;
   const byLeft = (a, b) => box(a).left - box(b).left;
 
@@ -161,6 +161,58 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
   };
   img.src = src;
 });
+
+// ---------- Laptop: "My work" (phones only) ----------
+// On phones a tap shows the "My work" tag and scrolls the home page around
+// the room down to "Selected work" (#work, its heading just under the nav), without reloading it; focus moves
+// there too. The scroll is smooth unless reduced motion is on (the page's
+// scroll-behavior, src/index.css). Without the home page around it, the link
+// opens /#work. On desktop the laptop is decoration only (.is-off: out of
+// the tab order and hidden from screen readers; css/mobile.css: no pointer).
+(function laptopLink() {
+  const laptop = document.querySelector('.laptop');
+  if (!laptop) return;
+  const phone = window.matchMedia('(max-width: 700px)');
+  const TAG_BEAT = 350; // ms: the tag shows before the page starts moving
+  const sync = () => {
+    const off = !phone.matches;
+    laptop.classList.toggle('is-off', off);
+    if (off) {
+      laptop.setAttribute('tabindex', '-1');
+      laptop.setAttribute('aria-hidden', 'true');
+    } else {
+      laptop.removeAttribute('tabindex');
+      laptop.removeAttribute('aria-hidden');
+    }
+  };
+  sync();
+  phone.addEventListener('change', sync);
+
+  let timer;
+  laptop.addEventListener('click', (e) => {
+    let target = null;
+    try { target = window.parent !== window && window.parent.document.getElementById('work'); } catch { /* other origin */ }
+    if (!target) return; // follow the link
+    e.preventDefault();
+    laptop.classList.add('is-hinting');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      laptop.classList.remove('is-hinting');
+      laptop.blur();
+      // "Selected work" lands just under the site's fixed nav. offsetTop
+      // ignores the section's fade-in shift, which is still running.
+      const doc = target.ownerDocument;
+      const heading = target.querySelector('h2') || target;
+      let top = 0;
+      for (let el = heading; el; el = el.offsetParent) top += el.offsetTop;
+      const nav = doc.querySelector('header');
+      const navBottom = nav ? nav.getBoundingClientRect().bottom : 64;
+      doc.defaultView.scrollTo({ top: Math.max(0, top - navBottom - 24) });
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }, TAG_BEAT);
+  });
+})();
 
 // ---------- Phones: the "Tap around the room" hint ----------
 // Shown for the first 3 seconds, then hidden; each tap anywhere shows it

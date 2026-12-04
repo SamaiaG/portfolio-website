@@ -323,12 +323,15 @@
                     <span class="lamp-base" aria-hidden="true"></span>
                     <span class="obj__label">Switch the lamp on (dark mode)</span>
                 </button>
-                <!-- laptop: decoration only, not interactive -->
-                <div class="laptop" aria-hidden="true">
-                    <span class="logo">
+                <!-- laptop: phones only, scrolls the home page to "Selected work"
+                     (js/scene.js). On desktop it is decoration: taken out of the
+                     tab order and the accessibility tree there -->
+                <a class="obj laptop" href="/#work">
+                    <span class="logo" aria-hidden="true">
                         <span class="bite"></span>
                     </span>
-                </div>
+                    <span class="obj__label">My work</span>
+                </a>
                 <a class="obj mug" href="/contact">
                     <svg class="mug-art" viewBox="0 0 70 61.8" aria-hidden="true" focusable="false">
                         <!-- handle (outline + fill) -->
