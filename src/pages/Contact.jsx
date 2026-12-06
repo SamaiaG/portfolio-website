@@ -136,7 +136,7 @@ export default function Contact() {
               )}
 
               <div style={{ marginTop: '8px' }}>
-                <Button variant="primary" type="submit" disabled={status === 'submitting'} style={{ width: '100%' }}>
+                <Button variant="primary" type="submit" disabled={status === 'submitting'} style={{ width: '100%' }} track="contact-form-submit">
                   {status === 'submitting' ? 'Sending…' : 'Send your message'}
                 </Button>
               </div>

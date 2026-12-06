@@ -16,7 +16,7 @@ export default function HomeIntro() {
       </p>
       <div className="home-intro__buttons">
         <Button variant="primary" href="/work">See my work</Button>
-        <Button variant="secondary" href={CV_URL} target="_blank" rel="noopener">
+        <Button variant="secondary" href={CV_URL} target="_blank" rel="noopener" track="cv-home">
           View CV<span className="sr-only"> (PDF, opens in a new tab)</span>
         </Button>
       </div>

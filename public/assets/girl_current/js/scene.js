@@ -374,3 +374,15 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
     window.addEventListener('resize', draw);
   }
 })();
+
+// GoatCounter click events. The site's bind_events() only sees the parent page,
+// not this iframe, so the room's [data-goatcounter-click] links (CV, LinkedIn)
+// send their event through the parent's goatcounter (same names as on the site).
+(() => {
+  const gc = () => { try { return window.parent !== window ? window.parent.goatcounter : null; } catch { return null; } };
+  document.querySelectorAll('[data-goatcounter-click]').forEach((el) => {
+    const send = () => gc()?.count?.({ event: true, path: el.dataset.goatcounterClick, title: el.textContent.replace(/\s+/g, ' ').trim().slice(0, 200) });
+    el.addEventListener('click', send);
+    el.addEventListener('auxclick', send);  // middle click
+  });
+})();

@@ -67,7 +67,7 @@ export default function ContactList({ email, linkedinUrl, cvUrl }) {
           <span className="contact-label">Email</span>
           <a className="contact-detail" href={`mailto:${email}`}>{email}</a>
         </span>
-        <button type="button" className="contact-action" onClick={copyEmail}>
+        <button type="button" className="contact-action" onClick={copyEmail} data-goatcounter-click="email-copy">
           {copied ? 'Copied' : 'Copy'}
         </button>
         <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
@@ -76,7 +76,7 @@ export default function ContactList({ email, linkedinUrl, cvUrl }) {
       {/* LinkedIn and CV: the whole row is the link */}
       <li>
         {/* the visible text is the link's name (voice control users say what they see) */}
-        <a className="contact-row" href={linkedinUrl} target="_blank" rel="noopener">
+        <a className="contact-row" href={linkedinUrl} target="_blank" rel="noopener" data-goatcounter-click="linkedin-contact">
           <span className="contact-ico" aria-hidden="true"><LinkedInIcon /></span>
           <span className="contact-text">
             <span className="contact-label">LinkedIn</span>
@@ -87,7 +87,7 @@ export default function ContactList({ email, linkedinUrl, cvUrl }) {
         </a>
       </li>
       <li>
-        <a className="contact-row" href={cvUrl} target="_blank" rel="noopener">
+        <a className="contact-row" href={cvUrl} target="_blank" rel="noopener" data-goatcounter-click="cv-contact">
           <span className="contact-ico" aria-hidden="true"><DocumentIcon /></span>
           <span className="contact-text">
             <span className="contact-label">CV</span>

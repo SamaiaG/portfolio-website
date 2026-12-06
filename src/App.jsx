@@ -35,6 +35,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import ProjectPage from './pages/ProjectPage'
 import PageNotFound from './pages/PageNotFound'
+import PageViews from './components/PageViews'
 import SkipLink from './components/SkipLink'
 import Seo from './seo/Seo'
 import { workPath } from './seo/pages'
@@ -50,8 +51,9 @@ function ProjectRoute() {
 /* Old case study links (/collection/...), e.g. ones already shared: send to /work/... */
 function LegacyProjectRoute() {
   const { slug } = useParams()
-  const { hash } = useLocation()
-  return <Navigate to={workPath(slug) + hash} replace />
+  const { search, hash } = useLocation()
+  // keep ?ref= / utm_source, so GoatCounter still sees where the visit came from
+  return <Navigate to={workPath(slug) + search + hash} replace />
 }
 
 export default function App() {
@@ -60,6 +62,7 @@ export default function App() {
       <SkipLink to="main">Skip to content</SkipLink>
       <ScrollToTop />
       <Seo />
+      <PageViews />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />

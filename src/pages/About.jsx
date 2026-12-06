@@ -149,7 +149,7 @@ export default function About() {
                   but exploring different roles helped me develop a thoughtful, user-centered way of designing.
                 </p>
                 <div className="about-hero-ctas">
-                  <Button variant="primary" href={CV_URL} target="_blank" rel="noopener">
+                  <Button variant="primary" href={CV_URL} target="_blank" rel="noopener" track="cv-about">
                     View CV<ExternalArrow /><span className="sr-only"> (PDF, opens in a new tab)</span>
                   </Button>
                   <Link to="/contact" className="sg-btn sg-btn--secondary">Say hello</Link>

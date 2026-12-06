@@ -68,7 +68,7 @@ const tiles = [
   { label: 'Skills + tools', to: '/about#skills', Icon: Books },
   { label: 'About me', to: '/about', Icon: Window },
   { label: 'Explorations', to: '/explorations', Icon: Sketchbook },
-  { label: 'CV', href: CV_URL, Icon: Paper, note: 'PDF, opens in a new tab' },
+  { label: 'CV', href: CV_URL, Icon: Paper, note: 'PDF, opens in a new tab', track: 'cv-tile' },
 ]
 
 /* Mobile only: 2 × 2 tiles that stand in for the wall objects
@@ -77,10 +77,10 @@ export default function MobileTiles() {
   return (
     <section className="container mobile-tiles" aria-label="More about me">
       <ul className="mobile-tiles__grid">
-        {tiles.map(({ label, to, href, Icon, note = 'opens in a new tab' }) => (
+        {tiles.map(({ label, to, href, Icon, note = 'opens in a new tab', track }) => (
           <li key={label}>
             {href ? (
-              <a className="tile" href={href} target="_blank" rel="noopener">
+              <a className="tile" href={href} target="_blank" rel="noopener" data-goatcounter-click={track}>
                 <Icon />
                 <span>{label}<span className="sr-only"> ({note})</span></span>
               </a>

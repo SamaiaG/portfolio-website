@@ -22,7 +22,8 @@ function ArrowButton({ hovered = false, onClick, href, target, rel, label }) {
   return <span className={className} aria-hidden="true"><ArrowIcon /></span>
 }
 
-export default function Button({ variant = 'primary', href, target, rel, children, onClick, hovered, type, disabled, arrow, label, style }) {
+/* track: GoatCounter click event name (data-goatcounter-click), e.g. "cv-home" */
+export default function Button({ variant = 'primary', href, target, rel, children, onClick, hovered, type, disabled, arrow, label, style, track }) {
   if (variant === 'arrow') {
     return <ArrowButton hovered={hovered} onClick={onClick} href={href} target={target} rel={rel} label={label} />
   }
@@ -37,14 +38,14 @@ export default function Button({ variant = 'primary', href, target, rel, childre
 
   if (href) {
     return (
-      <a href={href} target={target} rel={rel} className={className} style={style}>
+      <a href={href} target={target} rel={rel} className={className} style={style} data-goatcounter-click={track}>
         {content}
       </a>
     )
   }
 
   return (
-    <button type={type ?? 'button'} disabled={disabled} onClick={onClick} className={className} style={style}>
+    <button type={type ?? 'button'} disabled={disabled} onClick={onClick} className={className} style={style} data-goatcounter-click={track}>
       {content}
     </button>
   )
