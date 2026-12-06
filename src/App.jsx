@@ -35,7 +35,6 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import ProjectPage from './pages/ProjectPage'
 import PageNotFound from './pages/PageNotFound'
-import SayHelloSticky from './components/SayHelloSticky'
 import SkipLink from './components/SkipLink'
 import Seo from './seo/Seo'
 import { workPath } from './seo/pages'
@@ -71,7 +70,6 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
-      <SayHelloSticky />
     </BrowserRouter>
   )
 }

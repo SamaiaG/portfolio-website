@@ -134,7 +134,7 @@ export default function About() {
       <main id="main" tabIndex={-1} className="about-main">
 
         {/* ── Hero: one frame, text left, photo right ── */}
-        <section className="container about-hero-section" data-hides-say-hello>
+        <section className="container about-hero-section">
           <BackButton className="about-back" />
           <FadeIn className="about-hero-fade">
             <div className="about-hero-frame">

@@ -8,8 +8,7 @@ import FadeIn from '../components/FadeIn'
 import './home.css'
 
 // Home: the room (hero), then intro, selected work, footer.
-// Phones: selected work becomes a swipe carousel, 2×2 tiles follow it,
-// and the site-wide sticky "Say hello" button appears after the room.
+// Phones: selected work becomes a swipe carousel, and 2×2 tiles follow it.
 export default function Home() {
   return (
     <div className="home-page" style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
