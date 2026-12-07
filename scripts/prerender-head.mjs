@@ -8,7 +8,7 @@
    (GitHub Pages serves /work from work.html without a redirect.)
    It also writes dist/sitemap.xml from the same route list, and small
    redirect pages for the old case study addresses (/collection/<id>). */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { execSync } from 'node:child_process'
 import { seoFor, allRoutes, SITE_URL, LEGACY_ROUTES, workPath } from '../src/seo/pages.js'
@@ -67,11 +67,12 @@ for (const route of routes) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
 
+  // noindex pages (Datenschutz, Impressum) get their HTML file but no sitemap entry
+  if (s.robots?.includes('noindex')) continue
+
   const isCase = route.startsWith('/work/')
   const page = route === '/' ? 'Home' : isCase ? 'ProjectPage' : route.slice(1)[0].toUpperCase() + route.slice(2)
-  const content = `src/content/${route.slice(1)}.md`   // legal pages: the text lives there
-  const sources = [`src/pages/${page}.jsx`, ...(isCase || route === '/work' ? ['src/data/projects.json'] : []),
-    ...(existsSync(join(root, content)) ? [content] : [])]
+  const sources = [`src/pages/${page}.jsx`, ...(isCase || route === '/work' ? ['src/data/projects.json'] : [])]
   urls.push(`  <url>\n    <loc>${s.url}</loc>\n    <lastmod>${lastmod(sources)}</lastmod>\n  </url>`)
 }
 

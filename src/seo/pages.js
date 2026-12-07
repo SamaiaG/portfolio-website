@@ -33,8 +33,8 @@ const PAGES = {
     title: `Contact – ${SITE_NAME}`,
     description: 'Get in touch about a project, a role or a collaboration.',
   },
-  // Legal pages (German): reachable and in the sitemap, but kept out of search
-  // results so they don't show up instead of the portfolio
+  // Legal pages (German): reachable, but kept out of search results (and out
+  // of the sitemap) so they don't show up instead of the portfolio
   '/datenschutz': {
     title: `Datenschutzerklärung – ${SITE_NAME}`,
     description: 'Datenschutzerklärung für samaiagahramanov.de.',
