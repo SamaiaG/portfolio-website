@@ -35,6 +35,8 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import ProjectPage from './pages/ProjectPage'
 import PageNotFound from './pages/PageNotFound'
+import Datenschutz from './pages/Datenschutz'
+import Impressum from './pages/Impressum'
 import PageViews from './components/PageViews'
 import SkipLink from './components/SkipLink'
 import Seo from './seo/Seo'
@@ -71,6 +73,8 @@ export default function App() {
         <Route path="/work/:slug" element={<ProjectRoute />} />
         <Route path="/collection/:slug" element={<LegacyProjectRoute />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/datenschutz" element={<Datenschutz />} />
+        <Route path="/impressum" element={<Impressum />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </BrowserRouter>

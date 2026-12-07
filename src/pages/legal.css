@@ -1,0 +1,11 @@
+/* Datenschutz and Impressum: page spacing like Work */
+.legal-page {
+  padding-top: 110px;
+  padding-bottom: 100px;
+}
+@media (max-width: 768px) {
+  .legal-page { padding-top: 100px; }
+}
+.legal-back {
+  margin-bottom: 24px;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Button from '../components/Button'
@@ -140,6 +140,9 @@ export default function Contact() {
                   {status === 'submitting' ? 'Sending…' : 'Send your message'}
                 </Button>
               </div>
+              <p className="contact-consent" lang="de">
+                Mit dem Absenden stimmen Sie zu, dass Ihre Angaben zur Beantwortung Ihrer Anfrage verarbeitet werden. Mehr in der <Link to="/datenschutz">Datenschutzerklärung</Link>.
+              </p>
             </form>
           )}
         </div>

@@ -33,6 +33,18 @@ const PAGES = {
     title: `Contact – ${SITE_NAME}`,
     description: 'Get in touch about a project, a role or a collaboration.',
   },
+  // Legal pages (German): reachable and in the sitemap, but kept out of search
+  // results so they don't show up instead of the portfolio
+  '/datenschutz': {
+    title: `Datenschutzerklärung – ${SITE_NAME}`,
+    description: 'Datenschutzerklärung für samaiagahramanov.de.',
+    robots: 'noindex, follow',
+  },
+  '/impressum': {
+    title: `Impressum – ${SITE_NAME}`,
+    description: 'Impressum (Angaben gemäß § 5 DDG) für samaiagahramanov.de.',
+    robots: 'noindex, follow',
+  },
 }
 
 // Case study titles (the description comes from the project's shortDescription)
@@ -45,7 +57,7 @@ const CASE_TITLES = {
 const NOT_FOUND = {
   title: `Page not found – ${SITE_NAME}`,
   description: 'This page does not exist. Go back to the home page or see the work.',
-  noindex: true,
+  robots: 'noindex',
 }
 
 // Keep descriptions under ~155 characters: use the first sentence if the text is longer

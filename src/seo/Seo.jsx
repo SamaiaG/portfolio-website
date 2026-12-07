@@ -39,10 +39,10 @@ export default function Seo() {
     meta('twitter:description', s.ogDescription, 'name')
     meta('twitter:image', s.image.url, 'name')
 
-    // The 404 page should not end up in search results
+    // Pages that should not end up in search results (404, legal pages)
     const robots = document.head.querySelector('meta[name="robots"]')
-    if (s.noindex && !robots) meta('robots', 'noindex', 'name')
-    if (!s.noindex && robots) robots.remove()
+    if (s.robots) meta('robots', s.robots, 'name')
+    else if (robots) robots.remove()
   }, [pathname])
 
   return null

@@ -8,7 +8,7 @@
    (GitHub Pages serves /work from work.html without a redirect.)
    It also writes dist/sitemap.xml from the same route list, and small
    redirect pages for the old case study addresses (/collection/<id>). */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { execSync } from 'node:child_process'
 import { seoFor, allRoutes, SITE_URL, LEGACY_ROUTES, workPath } from '../src/seo/pages.js'
@@ -45,6 +45,7 @@ function render(s) {
     ['name="twitter:image"', 'content', s.image.url],
   ]
   for (const [match, attr, value] of tags) html = setAttr(html, match, attr, value)
+  if (s.robots) html = html.replace('</head>', `    <meta name="robots" content="${esc(s.robots)}" />\n  </head>`)
   return html
 }
 
@@ -68,7 +69,9 @@ for (const route of routes) {
 
   const isCase = route.startsWith('/work/')
   const page = route === '/' ? 'Home' : isCase ? 'ProjectPage' : route.slice(1)[0].toUpperCase() + route.slice(2)
-  const sources = [`src/pages/${page}.jsx`, ...(isCase || route === '/work' ? ['src/data/projects.json'] : [])]
+  const content = `src/content/${route.slice(1)}.md`   // legal pages: the text lives there
+  const sources = [`src/pages/${page}.jsx`, ...(isCase || route === '/work' ? ['src/data/projects.json'] : []),
+    ...(existsSync(join(root, content)) ? [content] : [])]
   urls.push(`  <url>\n    <loc>${s.url}</loc>\n    <lastmod>${lastmod(sources)}</lastmod>\n  </url>`)
 }
 

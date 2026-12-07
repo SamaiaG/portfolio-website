@@ -33,7 +33,7 @@
   min-height: 44px;
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.1rem;   /* ≥ 14px on phones (1rem = 12.8px) */
   color: var(--color-text-muted);
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -54,15 +54,19 @@
   gap: 4px 24px;
   padding: 10px 0;
 }
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
 .footer__bottom p {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: var(--color-text-muted);
 }
 
 @media (min-width: 769px) {
-  .footer-link     { font-size: 1.1rem; }
   .footer__eyebrow { font-size: 1.05rem; }
-  .footer__bottom p { font-size: 1.1rem; }
 }

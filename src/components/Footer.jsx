@@ -6,9 +6,9 @@ const CV_URL = links.cv // shared: src/data/links.json
 const LINKEDIN_URL = 'https://www.linkedin.com/in/samaia-gahramanov/'
 
 /* Plain text link. External links open in a new tab; internal ones (to=) stay in the site */
-function FooterLink({ href, to, label, note = 'opens in a new tab', track }) {
+function FooterLink({ href, to, label, note = 'opens in a new tab', track, lang }) {
   if (to) {
-    return <Link className="footer-link" to={to}>{label}</Link>
+    return <Link className="footer-link" to={to} lang={lang}>{label}</Link>
   }
   return (
     <a className="footer-link" href={href} target="_blank" rel="noopener" data-goatcounter-click={track}>
@@ -24,7 +24,14 @@ export default function Footer() {
 
       {/* Bottom bar: copyright left, links right */}
       <div className="container footer__bottom">
-        <p>© Samaia Gahramanov 2026   |  UX/UI Designer   |   Germany</p>
+        {/* © line with the legal links (German pages: lang="de" for screen readers) */}
+        <div className="footer__meta">
+          <p>© Samaia Gahramanov 2026   |  UX/UI Designer   |   Germany</p>
+          <ul className="footer__links" aria-label="Legal">
+            <li><FooterLink to="/impressum" label="Impressum" lang="de" /></li>
+            <li><FooterLink to="/datenschutz" label="Datenschutz" lang="de" /></li>
+          </ul>
+        </div>
         <ul className="footer__links">
           <li><FooterLink href={LINKEDIN_URL} label="LinkedIn" track="linkedin-footer" /></li>
           <li><FooterLink href={CV_URL} label="CV" note="PDF, opens in a new tab" track="cv-footer" /></li>

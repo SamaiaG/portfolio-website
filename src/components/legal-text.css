@@ -1,0 +1,68 @@
+/* Legal texts (Datenschutz, Impressum): one calm, readable column.
+   Sizes in px: the root font size is 80% (1rem = 12.8px). */
+.legal-text {
+  max-width: 720px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-text-body);
+  /* long URLs and words wrap instead of widening the page on phones */
+  overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+  .legal-text { font-size: 16px; }
+}
+
+.legal-text h1 {
+  margin: 0 0 32px;
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.12;
+  color: var(--color-text);
+}
+.legal-text h2 {
+  margin: 48px 0 16px;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.25;
+  color: var(--color-text);
+  /* table of contents jumps: clear the fixed nav */
+  scroll-margin-top: 110px;
+}
+.legal-text h3 {
+  margin: 28px 0 10px;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--color-text);
+}
+.legal-text h1 + h2 { margin-top: 0; }
+
+.legal-text p,
+.legal-text ul {
+  margin: 0 0 16px;
+}
+.legal-text ul {
+  padding-left: 1.3em;
+  list-style: disc;
+}
+.legal-text li {
+  margin-bottom: 8px;
+}
+.legal-text li::marker {
+  color: var(--color-accent-strong);
+}
+.legal-text strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.legal-text a {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.legal-text a:hover {
+  color: var(--color-accent-strong-hover);
+  text-decoration-thickness: 2px;
+}
