@@ -139,76 +139,8 @@
   translate: calc(4 * var(--u)) 0;
 }
 
-/* ---------- Corkboard (right wall) ----------
-   CV and LinkedIn are links; the Germany flag is decoration.
-   Items are positioned inside the board; the drawings are tilted,
-   the links themselves are not, so the labels stay straight. */
-.board {
-  left: 74.22%;   /* 167u: mirrors the gallery on the left wall */
-  top: 50%;
-  width: calc(30 * var(--u));
-  height: calc(20 * var(--u));
-  border: calc(1.2 * var(--u)) solid var(--wood-frame);
-  border-radius: calc(0.6 * var(--u));
-  background-color: #c9a27a;
-  /* cork texture */
-  background-image:
-    radial-gradient(#b48a62 calc(0.25 * var(--u)), transparent calc(0.35 * var(--u))),
-    radial-gradient(#d8b690 calc(0.2 * var(--u)), transparent calc(0.3 * var(--u)));
-  background-size: calc(2.2 * var(--u)) calc(2.2 * var(--u)), calc(3.1 * var(--u)) calc(3.1 * var(--u));
-  background-position: 0 0, calc(1.1 * var(--u)) calc(0.7 * var(--u));
-  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
-}
-.board > * {
-  position: absolute;
-}
-.board-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(0.4 * var(--u)) rgba(60, 40, 20, 0.25));
-}
-
-/* CV sheet */
-.board-cv {
-  left: calc(2.4 * var(--u));
-  top: calc(4.6 * var(--u));
-  width: calc(11.5 * var(--u));
-  height: calc(8 * var(--u));
-}
-.board-cv .board-art { transform: rotate(-4deg); }
+/* Paper (the CV note in the left desk drawer) */
 .paper { fill: #fdfcf9; }
-.cv-line { fill: #e4dbcf; }
-
-/* Germany flag, pinned at one corner */
-.board-flag {
-  left: calc(16 * var(--u));
-  top: calc(2.2 * var(--u));
-  width: calc(9 * var(--u));
-  height: calc(6.1 * var(--u));
-}
-.board-flag .board-art { transform: rotate(5deg); }
-.flag-black { fill: #262626; }
-.flag-red { fill: #c8372d; }
-.flag-gold { fill: #e6b93a; }
-
-/* LinkedIn note */
-.board-linkedin {
-  left: calc(18 * var(--u));
-  top: calc(9.4 * var(--u));
-  width: calc(7.5 * var(--u));
-  height: calc(7.5 * var(--u));
-}
-.board-linkedin .board-art { transform: rotate(3deg); }
-.linkedin-box { fill: #0a66c2; }
-.linkedin-mark { fill: #ffffff; }
-.linkedin-stroke { fill: none; stroke: #ffffff; stroke-width: 5.5; }
-
-/* push pins */
-.pin { fill: var(--wine); }
-.pin--sage { fill: var(--sage); }
-.pin-shine { fill: #ffffff; opacity: 0.6; }
 
 /* ---------- Gallery wall ----------
    Three frames, one per featured project: a tall one on the left
@@ -218,8 +150,8 @@
    (data-frame-img), or a small inline SVG until that has loaded. */
 .gallery {
   --cell: calc(9 * var(--u));
-  left: 12.44%;
-  top: 12%;
+  left: 22%;
+  top: 20%;
   display: grid;
   --gap: calc(1.5 * var(--u));
   grid-template-columns: repeat(3, var(--cell));
@@ -230,15 +162,18 @@
 
 .frame {
   position: relative;
-  border: calc(1 * var(--u)) solid var(--wood-frame);
-  background: #fdf6ea;
-  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
+  /* the link keeps the frame's size; the picture (.frame-art) draws the
+     frame, so it can swing on its nail while the label stays still */
+  border: calc(1 * var(--u)) solid transparent;
 }
 .frame-art {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--u)); /* over the link's border: the whole frame */
   overflow: hidden;
   padding: 10%;
+  border: calc(1 * var(--u)) solid var(--wood-frame);
+  background: #fdf6ea;
+  box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
 }
 .frame-art svg {
   display: block; /* scales to fit the frame, centred (preserveAspectRatio: meet) */
@@ -291,9 +226,10 @@
 
 
 /* Shelf with books, a camera and a globe */
+/* Under the window, right of the girl (146u from the left, 65u from the top) */
 .shelf {
-  left: 26.67%;
-  top: 46%;
+  left: 65%;
+  top: 65%;
   width: calc(31 * var(--u));
   height: calc(1.4 * var(--u));
   border-radius: calc(0.3 * var(--u));
@@ -302,10 +238,10 @@
 }
 /* Row standing on the shelf: books, camera, globe (each its own link) */
 .shelf-items {
-  left: 27.56%;
-  /* stands on the shelf (top 46%). Placed with bottom instead of a
+  left: 65.89%;   /* 148u: 2u in from the shelf's left end */
+  /* stands on the shelf (top 65%). Placed with bottom instead of a
      transform, so it doesn't trap its items below the night overlay */
-  bottom: 54%;
+  bottom: 35%;
   display: flex;
   align-items: flex-end;
 }
@@ -360,6 +296,12 @@
 .camera-ring { fill: #e6e5e4; }
 .camera-glass { fill: #2e2a35; }
 .camera-shine { fill: #fdf6ea; opacity: 0.8; }
+.camera { overflow: visible; } /* the polaroid and the flash reach outside */
+.polaroid-paper { fill: #fdfcf9; }
+.polaroid-sky { fill: #a9d8ee; }
+.polaroid-sun { fill: var(--mustard); }
+.polaroid-hill { fill: var(--sage); }
+.camera-burst { opacity: 0; }
 
 /* Globe (languages, moving countries) */
 .globe {
@@ -371,6 +313,7 @@
 .globe-land { fill: var(--sage); }
 .globe-arc { fill: none; stroke: #8a6a4f; stroke-width: 2.5; stroke-linecap: round; }
 .globe-stand { fill: #8a6a4f; }
+.globe-shine { fill: #fff; opacity: 0.22; }
 
 /* ---------- Desk and desk objects ---------- */
 .table {
@@ -407,14 +350,200 @@
   height: clamp(3px, calc(1.1 * var(--u)), 8px);
   background: color-mix(in srgb, var(--desk) 62%, #3B2A1E);
 }
+/* ---------- Drawers: left → CV, right → Explorations ----------
+   Each drawer is a link (.obj). One progress value --t (0 closed, 1 open)
+   drives everything (registered below, so it animates: 280ms ease-out
+   opening, 220ms ease-in closing). Open = hover, keyboard focus, the intro
+   (.is-hinting) or a click/tap (.is-open, js/scene.js).
+   One-point perspective, seen from slightly above (the viewer's eye is at
+   about the girl's face): the front slides toward the viewer, down by
+   D·t and 7% bigger, and we look down into the drawer: back wall at the
+   top of the opening, floor widening toward the front, a sliver of each
+   side wall, and an object lying on the floor. The desk top stays above
+   everything: the drawer opens under it.
+   Sizes: the opening (the drawer's box) is 45.5 × 7.8 units (.desk-front:
+   100 wide, 3 padding each side, 3 gap; 12 high, 1.8 + 2.4 padding). */
+@property --t {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --lift {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 .drawer {
+  --t: 0;
+  --ow: calc(45.5 * var(--u));          /* opening width  */
+  --oh: calc(7.8 * var(--u));           /* opening height */
+  --D: calc(1.2 * var(--oh));           /* how far the front slides out: room for the objects */
+  --back: calc(0.22 * var(--oh));       /* back wall height */
+  --e: calc(0.035 * var(--ow) * var(--t)); /* front is 7% wider: 3.5% each side */
+  /* colours: the front matches the desk front; inside, darker toward the back */
+  --front-c: color-mix(in srgb, var(--desk) 86%, #3B2A1E);
+  --floor-c: color-mix(in srgb, var(--front-c) 85%, #1E120A);  /* ~15% darker */
+  --side-c: color-mix(in srgb, var(--front-c) 77%, #1E120A);   /* darker than the floor */
+  --back-c: color-mix(in srgb, var(--front-c) 70%, #1E120A);   /* ~30% darker */
+  --side-w: clamp(4px, calc(1.1 * var(--u)), 8px);             /* side wall at the front */
+  --top-face: clamp(2px, calc(0.55 * var(--u)), 4px);          /* the front's top face */
   position: relative;
   flex: 1;
-  border: calc(0.35 * var(--u)) solid color-mix(in srgb, var(--desk) 70%, #3B2A1E);
+  z-index: 1; /* the pulled-out front stays in front of the kick plate */
   border-radius: calc(0.6 * var(--u));
+  transition: --t 0.22s ease-in;
 }
-/* small round knob in the middle of each drawer */
-.drawer::after {
+.desk-front .drawer:is(:hover, :focus-visible, .is-hinting, .is-open) {
+  --t: 1;
+  translate: none; /* no lift: the drawer itself opens */
+  transition: --t 0.28s ease-out;
+}
+/* touch: only one drawer open at a time (js/scene.js) */
+.desk-front .drawer.is-shut {
+  --t: 0;
+}
+
+/* Inside: clipped to the trapezoid between the opening's top edge and the
+   front's top edge, so nothing shows outside the drawer. Its base colour
+   is the side walls: the floor leaves a narrow slanted strip of it on
+   each side (--side-w at the front, tapering toward the back). The back
+   wall and the floor are drawn over it. */
+.drawer__inside {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--e));
+  width: calc(100% + 2 * var(--e));
+  height: calc((var(--D) + 2px) * var(--t)); /* 2px under the front: no seam; 0 when closed */
+  clip-path: polygon(var(--e) 0, calc(100% - var(--e)) 0, 100% 100%, 0 100%);
+  background: var(--side-c); /* side walls */
+  z-index: 1;
+}
+.drawer__back {
+  position: absolute;
+  top: 0;
+  left: var(--e);
+  right: var(--e);
+  height: var(--back);
+  background:
+    /* the desk top overhangs: a thin shadow right under its edge */
+    linear-gradient(rgba(20, 12, 6, 0.45), rgba(20, 12, 6, 0) calc(0.5 * var(--u))),
+    var(--back-c); /* darkest */
+}
+.drawer__floor {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    calc(var(--e) + 1px) var(--back), calc(100% - var(--e) - 1px) var(--back),
+    calc(100% - var(--side-w) * var(--t)) 100%, calc(var(--side-w) * var(--t)) 100%);
+  background:
+    /* the desk top's shadow, at the back of the floor, fading toward the front */
+    linear-gradient(rgba(20, 12, 6, 0.38) var(--back), rgba(20, 12, 6, 0) calc(var(--back) + 0.6 * (100% - var(--back)))),
+    var(--floor-c);
+}
+/* 3 faint plank lines, converging toward the back */
+.drawer__planks {
+  position: absolute;
+  top: var(--back);
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--back));
+  overflow: visible;
+}
+.drawer__planks path {
+  fill: none;
+  stroke: rgba(30, 18, 10, 0.12);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The object lies flat on the floor, a little toward the back, foreshortened
+   (seen from above at an angle) and casually turned. It rides along with
+   the floor (0.7 · D · t: it sits further back than the front) and fades in
+   between t 0.15 and 0.45. Click: lifted 4px ("picked up"). */
+.drawer__object {
+  --lift: 0px;
+  --shade: 0.28;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--back) + 0.7 * var(--u) - 0.7 * var(--D));
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 0;
+  transform: translate(-50%, calc(0.7 * var(--D) * var(--t) + var(--lift))) scaleY(var(--flat)) rotate(var(--turn));
+  opacity: clamp(0, (var(--t) - 0.15) / 0.3, 1);
+  filter: drop-shadow(0 calc(0.3 * var(--u) - var(--lift) / 2) calc(0.4 * var(--u) - var(--lift) / 2) rgba(40, 25, 15, var(--shade)));
+  transition: --lift 0.25s ease; /* the same timing as the other objects' lift */
+}
+/* The object pops up a little, like the frames and the shelf items: when the
+   pointer is on it, on keyboard focus, in the intro and on a first tap.
+   Click: lifted a bit more, with a stronger shadow ("picked up"). */
+.drawer__object:hover,
+.drawer:is(:focus-visible, .is-hinting) .drawer__object {
+  --lift: calc(-0.9 * var(--u));
+}
+.drawer.is-open .drawer__object {
+  --lift: calc(-0.9 * var(--u) - 3px);
+  --shade: 0.4;
+}
+
+/* The label (CV / Explorations) belongs to the object, not the drawer:
+   hovering the drawer only opens it; the label shows when the pointer is on
+   the object. Keyboard focus, the intro and a tap (.is-hinting) show it too. */
+.desk-front .drawer:hover:not(:focus-visible, .is-hinting) .obj__label {
+  opacity: 0;
+  transform: translate(-50%, 0.25rem);
+}
+.desk-front .drawer:has(.drawer__object:hover) .obj__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* the CV note: the artwork it had on the (removed) corkboard, 1.28× */
+.drawer__object--cv {
+  --flat: 0.5;
+  --turn: -4deg;
+  width: calc(14.7 * var(--u));
+  height: calc(10.24 * var(--u));
+}
+/* the sketchbook: 1.28× the size it had on the desk. Its drawing is
+   already seen from above at an angle, so it is not flattened again */
+.drawer__object--sketchbook {
+  --flat: 1;
+  --turn: 4deg;
+  width: calc(15.36 * var(--u));
+  height: calc(4.75 * var(--u));
+}
+/* Night: nothing in the drawer is brighter than the desk */
+html.dark .drawer__object {
+  filter: brightness(0.6) drop-shadow(0 calc(0.3 * var(--u) - var(--lift) / 2) calc(0.4 * var(--u) - var(--lift) / 2) rgba(10, 6, 3, var(--shade)));
+}
+
+/* Front: slides toward the viewer (down D·t) and grows to 1.07× around its
+   top centre, so it stays centred on the opening. The knob scales with it. */
+.drawer__front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background-color: var(--front-c); /* same as the desk front */
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--D) * var(--t))) scale(calc(1 + 0.07 * var(--t)));
+  box-shadow:
+    /* thickness: the top face of the drawer front, lighter, just above its top edge */
+    0 calc(-1 * var(--top-face) * var(--t)) 0 color-mix(in srgb, var(--desk) 90%, #FFFFFF),
+    0 calc(0.4 * var(--u) * var(--t)) calc(0.8 * var(--u) * var(--t)) rgba(40, 25, 15, calc(0.28 * var(--t)));
+}
+/* the thin outline. Closed it sits on the drawer's edge, inside the desk
+   front's own colour; open, a rim of the front's colour stays around it,
+   so the pulled-out front looks just like a closed drawer */
+.drawer__front::before {
+  content: '';
+  position: absolute;
+  inset: calc(0.5 * var(--u) * var(--t));
+  border: calc(0.35 * var(--u)) solid color-mix(in srgb, var(--desk) 70%, #3B2A1E);
+  border-radius: inherit;
+}
+/* small round knob in the middle of each drawer front */
+.drawer__front::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -425,6 +554,31 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--desk) 45%, #3B2A1E);
 }
+/* soft shadow on the floor / rug under the pulled-out front */
+.drawer__shadow {
+  position: absolute;
+  left: calc(4% - var(--e));
+  right: calc(4% - var(--e));
+  top: calc(var(--D) * var(--t) + var(--oh) * (1 + 0.07 * var(--t)) - 0.6 * var(--u));
+  height: calc(2 * var(--u));
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(30, 18, 10), rgba(30, 18, 10, 0));
+  opacity: calc(0.18 * var(--t));
+  pointer-events: none;
+}
+
+/* Reduced motion: no sliding: hover / focus show the open drawer at once */
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .desk-front .drawer:is(:hover, :focus-visible, .is-hinting, .is-open),
+  .drawer__object {
+    transition: none;
+  }
+}
+
+/* The CV note's lines (paper: .paper) */
+.cv-line { fill: #e4dbcf; }
 
 .on-table {
   width: calc(100 * var(--u));
@@ -507,18 +661,13 @@
 .mug-coffee { fill: #6b4a35; }
 .mug-handle-line { fill: none; stroke: #E7DCCF; stroke-width: 8.5; stroke-linecap: round; }
 .mug-handle { fill: none; stroke: #fdfcf9; stroke-width: 5.5; stroke-linecap: round; }
+.mug-art { overflow: visible; } /* the steam rises above the cup */
+.steam { fill: none; stroke: var(--steam); stroke-width: 2.8; stroke-linecap: round; opacity: 0; }
+.steam-heart { fill: var(--steam); opacity: 0; }
+.mug { --steam: #BFAE9C; } /* warm grey-beige: visible on the cream wall */
+html.dark .mug { --steam: color-mix(in srgb, var(--wall) 55%, #FFFFFF); }
 
-/* Sketchbook: links to the Explorations page (CSS illustrations) */
-.sketchbook {
-  position: absolute;
-  right: 6%;
-}
-.sketchbook-art {
-  display: block;
-  width: calc(12 * var(--u));
-  height: calc(3.71 * var(--u)); /* viewBox trimmed so the book lies on the desk */
-  overflow: visible;
-}
+/* Sketchbook: lies in the right drawer (Explorations) */
 .sketchbook-shadow { fill: rgba(60, 40, 20, 0.18); }
 .sketchbook-cover { fill: var(--sage); }
 .sketchbook-pages { fill: #fdfcf9; }

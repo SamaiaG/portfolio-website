@@ -9,19 +9,27 @@
   /* long URLs and words wrap instead of widening the page on phones */
   overflow-wrap: anywhere;
 }
+/* headings: if a word still doesn't fit, break it at a German syllable
+   (lang="de" on the page) instead of between any two letters */
+.legal-text :is(h1, h2, h3) {
+  overflow-wrap: normal;
+  hyphens: auto;
+}
 @media (max-width: 768px) {
   .legal-text { font-size: 16px; }
 }
 
 .legal-text h1 {
   margin: 0 0 32px;
-  font-size: clamp(36px, 4.6vw, 56px);
+  /* "Datenschutzerklärung" is one long word: shrinks with the screen so it
+     fits on one line on phones (320px included) */
+  font-size: clamp(25px, 8vw, 56px);
   line-height: 1.12;
   color: var(--color-text);
 }
 .legal-text h2 {
   margin: 48px 0 16px;
-  font-size: clamp(24px, 2.6vw, 30px);
+  font-size: clamp(21px, 6.4vw, 30px);   /* stays clearly below the h1 on small phones */
   line-height: 1.25;
   color: var(--color-text);
   /* table of contents jumps: clear the fixed nav */

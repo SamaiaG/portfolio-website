@@ -147,13 +147,33 @@
             </a>
             <a class="obj shelf-camera" href="/about#hobbies">
                 <svg class="camera" viewBox="0 0 60 46" aria-hidden="true" focusable="false">
-                    <rect class="camera-top" x="8" y="2" width="18" height="10" rx="3"/>
-                    <rect class="camera-body" x="0" y="8" width="60" height="38" rx="6"/>
-                    <rect class="camera-band" x="0" y="20" width="60" height="14"/>
-                    <rect class="camera-flash" x="45" y="12" width="9" height="5" rx="1.5"/>
-                    <circle class="camera-ring" cx="30" cy="27" r="14"/>
-                    <circle class="camera-glass" cx="30" cy="27" r="9.5"/>
-                    <circle class="camera-shine" cx="26.5" cy="23.5" r="2.5"/>
+                    <defs>
+                        <radialGradient id="camera-flash-glow">
+                            <stop offset="0" stop-color="#fff"/>
+                            <stop offset="0.5" stop-color="#fff" stop-opacity="0.9"/>
+                            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- hover: a polaroid slides out of the top (hidden behind the body at rest) -->
+                    <g class="camera-polaroid">
+                        <!-- polaroid proportions: square photo, thicker bottom edge -->
+                        <rect class="polaroid-paper" x="29" y="9" width="26" height="32" rx="1"/>
+                        <rect class="polaroid-sky" x="31.5" y="11.5" width="21" height="21"/>
+                        <circle class="polaroid-sun" cx="47" cy="16.5" r="2.6"/>
+                        <path class="polaroid-hill" d="M31.5 32.5 V25 Q38 19.5 44 24 Q48.5 21.5 52.5 24.5 V32.5 Z"/>
+                    </g>
+                    <!-- the body: recoils a little when the shutter clicks -->
+                    <g class="camera-rig">
+                        <rect class="camera-top" x="8" y="2" width="18" height="10" rx="3"/>
+                        <rect class="camera-body" x="0" y="8" width="60" height="38" rx="6"/>
+                        <rect class="camera-band" x="0" y="20" width="60" height="14"/>
+                        <rect class="camera-flash" x="45" y="12" width="9" height="5" rx="1.5"/>
+                        <circle class="camera-ring" cx="30" cy="27" r="14"/>
+                        <circle class="camera-glass" cx="30" cy="27" r="9.5"/>
+                        <circle class="camera-shine" cx="26.5" cy="23.5" r="2.5"/>
+                    </g>
+                    <!-- one small flash burst at the flash -->
+                    <circle class="camera-burst" cx="49.5" cy="14.5" r="14" fill="url(#camera-flash-glow)"/>
                 </svg>
                 <span class="obj__label">Hobbies</span>
             </a>
@@ -163,11 +183,22 @@
                         <clipPath id="globe-clip"><circle cx="25" cy="25" r="18"/></clipPath>
                     </defs>
                     <circle class="globe-sea" cx="25" cy="25" r="18"/>
+                    <!-- the land turns around the axis: it slides sideways inside the
+                         sphere (js/scene.js). Drawn three times, 36 apart (the sphere's
+                         width), so it never runs out -->
                     <g class="globe-land" clip-path="url(#globe-clip)">
-                        <path d="M8 14 q7 -7 15 -3 q3 6 -3 9 q-1 7 -8 6 q-6 -4 -4 -12z"/>
-                        <path d="M27 27 q7 -3 11 3 q-1 9 -9 11 q-5 -6 -2 -14z"/>
-                        <path d="M30 9 q5 -1 9 3 q-3 3 -8 1z"/>
+                        <g class="globe-spin">
+                            <g id="globe-land-art">
+                                <path d="M8 14 q7 -7 15 -3 q3 6 -3 9 q-1 7 -8 6 q-6 -4 -4 -12z"/>
+                                <path d="M27 27 q7 -3 11 3 q-1 9 -9 11 q-5 -6 -2 -14z"/>
+                                <path d="M30 9 q5 -1 9 3 q-3 3 -8 1z"/>
+                            </g>
+                            <use href="#globe-land-art" x="36"/>
+                            <use href="#globe-land-art" x="72"/>
+                        </g>
                     </g>
+                    <!-- a soft highlight that stays put while the land turns under it -->
+                    <ellipse class="globe-shine" cx="18" cy="16" rx="6" ry="3.6" transform="rotate(-35 18 16)"/>
                     <path class="globe-arc" d="M25 3 A22 22 0 0 1 25 47"/>
                     <rect class="globe-stand" x="23" y="47" width="4" height="10"/>
                     <ellipse class="globe-stand" cx="25" cy="59" rx="12" ry="4"/>
@@ -213,48 +244,6 @@
             <span class="curtain cu2" aria-hidden="true"></span>
             <span class="obj__label">About me</span>
         </a>
-
-        <!-- Corkboard: CV, Germany flag, LinkedIn -->
-        <div class="board">
-            <a class="obj board-cv" data-link="cv" data-goatcounter-click="cv-room" href="https://drive.google.com/file/d/1-CNHa27oK2WLHeEHnSY5ZgsGI2-gceE9/view?usp=sharing" target="_blank" rel="noopener">
-                <svg class="board-art" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
-                    <rect class="paper" x="2" y="4" width="96" height="64" rx="2"/>
-                    <rect class="cv-line" x="16" y="20" width="44" height="5" rx="2.5"/>
-                    <rect class="cv-line" x="16" y="32" width="68" height="5" rx="2.5"/>
-                    <rect class="cv-line" x="16" y="44" width="68" height="5" rx="2.5"/>
-                    <rect class="cv-line" x="16" y="56" width="52" height="5" rx="2.5"/>
-                    <circle class="pin" cx="50" cy="8" r="5.5"/>
-                    <circle class="pin-shine" cx="48.3" cy="6.3" r="1.6"/>
-                </svg>
-                <span class="obj__label">My CV</span>
-                <span class="sr-only"> (PDF, opens in a new tab)</span>
-            </a>
-
-            <!-- not a link, so not a tab stop: screen readers read it as an image -->
-            <span class="obj obj--info board-flag" role="img" aria-label="Based in Cologne, Germany">
-                <svg class="board-art" viewBox="0 0 50 34" aria-hidden="true" focusable="false">
-                    <rect class="flag-black" x="0" y="2" width="50" height="10.67"/>
-                    <rect class="flag-red" x="0" y="12.67" width="50" height="10.67"/>
-                    <rect class="flag-gold" x="0" y="23.33" width="50" height="10.67"/>
-                    <circle class="pin pin--sage" cx="6" cy="6" r="3.6"/>
-                    <circle class="pin-shine" cx="5" cy="5" r="1"/>
-                </svg>
-                <span class="obj__label" aria-hidden="true">Based in Cologne, Germany</span>
-            </span>
-
-            <a class="obj board-linkedin" data-goatcounter-click="linkedin-room" href="https://www.linkedin.com/in/samaia-gahramanov/" target="_blank" rel="noopener">
-                <svg class="board-art" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-                    <rect class="paper" x="2" y="4" width="76" height="74" rx="2"/>
-                    <rect class="linkedin-box" x="21" y="24" width="38" height="38" rx="6"/>
-                    <circle class="linkedin-mark" cx="31" cy="33" r="3.3"/>
-                    <path class="linkedin-stroke" d="M31 39 V54 M40.5 54 V39.5 M40.5 45 Q40.5 39.5 46 39.5 Q51 39.5 51 45 V54"/>
-                    <circle class="pin" cx="40" cy="8" r="4.5"/>
-                    <circle class="pin-shine" cx="38.6" cy="6.6" r="1.3"/>
-                </svg>
-                <span class="obj__label">LinkedIn</span>
-                <span class="sr-only"> (opens in a new tab)</span>
-            </a>
-        </div>
 
         <!-- night: dark overlay over the wall objects (below the girl and the desk) -->
         <div class="night-shade" aria-hidden="true"></div>
@@ -341,43 +330,92 @@
                         <path class="mug-body" d="M4 10 H54 L46.5 54 Q45.5 61 38.5 61 H19.5 Q12.5 61 11.5 54 Z"/>
                         <ellipse class="mug-rim" cx="29" cy="10" rx="25" ry="4.5"/>
                         <ellipse class="mug-coffee" cx="29" cy="10.6" rx="21.5" ry="3"/>
+                        <!-- hover: three wisps of steam rise from the coffee; the last
+                             one ends in a tiny heart ("let's have a coffee") -->
+                        <g class="mug-steam">
+                            <path class="steam steam--1" d="M20 6 c-3 -4 3 -6 0 -10 c-3 -4 3 -6 0 -10"/>
+                            <path class="steam steam--2" d="M29 5 c-3 -4 3 -6 0 -10 c-3 -4 3 -6 0 -10"/>
+                            <path class="steam steam--3" d="M38 6 c-3 -4 3 -6 0 -10 c-3 -4 3 -6 0 -10"/>
+                            <path class="steam-heart" d="M38 -14 c-1.5 -2.2 -4.6 -1.4 -4.2 1 c0.3 1.8 2.6 3.2 4.2 4.6 c1.6 -1.4 3.9 -2.8 4.2 -4.6 c0.4 -2.4 -2.7 -3.2 -4.2 -1z"/>
+                        </g>
                     </svg>
                     <span class="obj__label">Say hello</span>
                 </a>
-                <a class="obj sketchbook" href="/explorations">
-                    <svg class="sketchbook-art" viewBox="0 0 112 34.6" aria-hidden="true" focusable="false">
-                        <!-- lying flat on the desk, seen from slightly above -->
-                        <ellipse class="sketchbook-shadow" cx="52" cy="33.4" rx="48" ry="1.2"/>
-                        <!-- bottom cover -->
-                        <path class="sketchbook-cover" d="M5 26 H97 V32 Q97 34 95 34 H7 Q5 34 5 32 Z"/>
-                        <!-- page block (front edge) -->
-                        <rect class="sketchbook-pages" x="7" y="23" width="88" height="8"/>
-                        <path class="sketchbook-page-lines" d="M8 26 H94 M8 28.5 H94"/>
-                        <!-- top cover, in perspective -->
-                        <path class="sketchbook-cover" d="M15 6 H105 Q107 6 106 8 L97 23 H5 L14 7 Q14.5 6 15 6 Z"/>
-                        <!-- label on the cover -->
-                        <path class="sketchbook-label" d="M40 10 H72 L68.5 18 H36.5 Z"/>
-                        <!-- spiral along the left edge -->
-                        <g class="sketchbook-spiral">
-                            <path d="M17 7 q-6 0 -5 4"/>
-                            <path d="M14.5 11.5 q-6 0 -5 4"/>
-                            <path d="M12 16 q-6 0 -5 4"/>
-                            <path d="M9.5 20.5 q-6 0 -5 4"/>
-                        </g>
-                        <!-- pencil lying on top -->
-                        <g class="sketchbook-pencil">
-                            <path d="M58 21 L96 9 L98 12 L60 24 Z"/>
-                            <path class="sketchbook-pencil-end" d="M96 9 L100 7.8 L102 10.8 L98 12 Z"/>
-                            <path class="sketchbook-pencil-tip" d="M58 21 L60 24 L52 24.5 Z"/>
-                        </g>
-                    </svg>
-                    <span class="obj__label">Coding explorations</span>
-                </a>
             </div>
-            <!-- desk front: tabletop down to the floor, two drawers -->
-            <div class="desk-front" aria-hidden="true">
-                <span class="drawer"></span>
-                <span class="drawer"></span>
+            <!-- desk front: tabletop down to the floor, two drawers (links).
+                 Each drawer: its inside (walls, floor, an object lying on the
+                 floor) and the front with its knob. Hover / focus / the intro /
+                 a tap slide the drawer toward the viewer, so we look down into
+                 it, and show the label; a click lifts the object, then the link
+                 opens (css/objects.css, js/scene.js). Tab order: after the desk objects.
+                 aria-label: the full name, starting with the visible label. -->
+            <div class="desk-front">
+                <a class="obj drawer drawer--cv" data-link="cv" aria-label="CV, PDF (opens in a new tab)" data-goatcounter-click="cv-drawer" href="https://drive.google.com/file/d/1-CNHa27oK2WLHeEHnSY5ZgsGI2-gceE9/view?usp=sharing" target="_blank" rel="noopener">
+                    <!-- the drawer's inside (clipped to the opening and the pulled-out front):
+                         side walls, back wall, floor, and the object lying on the floor -->
+                    <span class="drawer__inside" aria-hidden="true">
+                        <span class="drawer__back"></span>
+                        <span class="drawer__floor">
+                            <svg class="drawer__planks" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                                <path d="M30 0 L28.6 100 M50 0 L50 100 M70 0 L71.4 100"/>
+                            </svg>
+                        </span>
+                        <!-- the CV note (the artwork the corkboard had, without the pin) -->
+                        <svg class="drawer__object drawer__object--cv" viewBox="0 0 100 70" focusable="false">
+                            <rect class="paper" x="2" y="4" width="96" height="64" rx="2"/>
+                            <rect class="cv-line" x="16" y="20" width="44" height="5" rx="2.5"/>
+                            <rect class="cv-line" x="16" y="32" width="68" height="5" rx="2.5"/>
+                            <rect class="cv-line" x="16" y="44" width="68" height="5" rx="2.5"/>
+                            <rect class="cv-line" x="16" y="56" width="52" height="5" rx="2.5"/>
+                        </svg>
+                    </span>
+                    <!-- shadow of the pulled-out front on the floor -->
+                    <span class="drawer__shadow" aria-hidden="true"></span>
+                    <span class="drawer__front" aria-hidden="true"></span>
+                    <span class="obj__label">CV</span>
+                </a>
+                <a class="obj drawer drawer--explorations" aria-label="Explorations: HTML and CSS experiments" data-goatcounter-click="explorations" href="/explorations">
+                    <!-- the drawer's inside (clipped to the opening and the pulled-out front):
+                         side walls, back wall, floor, and the object lying on the floor -->
+                    <span class="drawer__inside" aria-hidden="true">
+                        <span class="drawer__back"></span>
+                        <span class="drawer__floor">
+                            <svg class="drawer__planks" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                                <path d="M30 0 L28.6 100 M50 0 L50 100 M70 0 L71.4 100"/>
+                            </svg>
+                        </span>
+                        <svg class="drawer__object drawer__object--sketchbook" viewBox="0 0 112 34.6" focusable="false">
+                            <!-- the room's sketchbook: drawn lying flat, seen from slightly above -->
+                            <ellipse class="sketchbook-shadow" cx="52" cy="33.4" rx="48" ry="1.2"/>
+                            <!-- bottom cover -->
+                            <path class="sketchbook-cover" d="M5 26 H97 V32 Q97 34 95 34 H7 Q5 34 5 32 Z"/>
+                            <!-- page block (front edge) -->
+                            <rect class="sketchbook-pages" x="7" y="23" width="88" height="8"/>
+                            <path class="sketchbook-page-lines" d="M8 26 H94 M8 28.5 H94"/>
+                            <!-- top cover, in perspective -->
+                            <path class="sketchbook-cover" d="M15 6 H105 Q107 6 106 8 L97 23 H5 L14 7 Q14.5 6 15 6 Z"/>
+                            <!-- label on the cover -->
+                            <path class="sketchbook-label" d="M40 10 H72 L68.5 18 H36.5 Z"/>
+                            <!-- spiral along the left edge -->
+                            <g class="sketchbook-spiral">
+                                <path d="M17 7 q-6 0 -5 4"/>
+                                <path d="M14.5 11.5 q-6 0 -5 4"/>
+                                <path d="M12 16 q-6 0 -5 4"/>
+                                <path d="M9.5 20.5 q-6 0 -5 4"/>
+                            </g>
+                            <!-- pencil lying on top -->
+                            <g class="sketchbook-pencil">
+                                <path d="M58 21 L96 9 L98 12 L60 24 Z"/>
+                                <path class="sketchbook-pencil-end" d="M96 9 L100 7.8 L102 10.8 L98 12 Z"/>
+                                <path class="sketchbook-pencil-tip" d="M58 21 L60 24 L52 24.5 Z"/>
+                            </g>
+                        </svg>
+                    </span>
+                    <!-- shadow of the pulled-out front on the floor -->
+                    <span class="drawer__shadow" aria-hidden="true"></span>
+                    <span class="drawer__front" aria-hidden="true"></span>
+                    <span class="obj__label">Explorations</span>
+                </a>
             </div>
         </div>
     </div>
@@ -388,7 +426,7 @@
   <!-- Mobile only: greeting at the bottom of the screen, buttons just below it (css/mobile.css) -->
   <div class="hero-intro">
     <div class="hero-intro__text">
-      <p class="hero-intro__eyebrow">UX/UI designer | Germany</p>
+      <p class="hero-intro__eyebrow">UX/UI designer | Cologne, Germany</p>
       <!-- visual copy of the page's heading (the site's h1 is read instead) -->
       <h1 aria-hidden="true">Hi, I'm <em>Samaia</em>.</h1>
       <p>A UX/UI Designer shaping clarity into complex, structured and trust-sensitive interfaces.</p>

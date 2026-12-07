@@ -352,11 +352,9 @@ html.dark .about-shelf {
   background: var(--book-bg);
   color: var(--book-fg);
   box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease;
 }
 .book--wide { width: 46px; }
 .book--light { border: 1.5px solid #D9C7B5; }
-.book:hover { transform: translateY(-6px); }
 .book__title {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -364,10 +362,6 @@ html.dark .about-shelf {
   font-weight: 500;
   font-size: 13px;
   white-space: nowrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  .book { transition: none; }
-  .book:hover { transform: none; }
 }
 
 /* Languages: 2 × 2 pills, language left, level right */

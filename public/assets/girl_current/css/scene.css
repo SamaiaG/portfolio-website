@@ -27,6 +27,20 @@ html.theme-fading *::after {
               fill 0.5s ease, opacity 0.5s ease !important;
 }
 
+/* The wallpaper dots are a gradient, which can't transition; their colour
+   (--dot, a registered colour) can. It fades with the wall's background
+   colour: same duration and easing, so the dots never flash. Not inherited:
+   only .room-view transitions it (a child easing the inherited value again
+   would lag behind). */
+@property --dot {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+html.theme-fading .room-view {
+  transition: background-color 0.5s ease, --dot 0.5s ease !important;
+}
+
 /* ---------- Hero: a room seen from the front ----------
    One-point perspective, like looking into a box:
    - .room-view is the BACK WALL: fixed aspect ratio (--cols × --wall-rows grid
@@ -41,7 +55,9 @@ html.theme-fading *::after {
      the drawing and floor, with a minimum above that clears the site's nav.
      Narrower, taller screens get more of both; the drawing never changes.
    - Very wide, short screens: the back wall is capped at --cap of the height,
-     gets narrower than the hero, and side walls appear left and right.
+     and at --bh-fit: small enough that the wall above it still clears the
+     nav AND the floor has room for an open drawer. It then gets narrower
+     than the hero, and side walls appear left and right.
    Grid rows of the drawing: back wall 6–103 (floor line), tabletop 92–97,
    desk front 97–109 (it stands on the floor, in front of the wall). */
 .scene-wrap {
@@ -98,20 +114,28 @@ html.theme-fading *::after {
   --cap: 0.88;              /* back wall at most this share of the room's height */
   --room-h: 100cqh;         /* top of the hero to the front edge of the floor */
   --wall-ratio: calc(var(--cols) / var(--wall-rows));
-  --bh: min(calc(100cqw / var(--wall-ratio)), calc(var(--room-h) * var(--cap)));
+  --bh: min(calc(100cqw / var(--wall-ratio)), calc(var(--room-h) * var(--cap)), var(--bh-fit));
+  /* the largest back wall that leaves --ceil-min above it and the minimum
+     floor (below) in front of the desk: room-h ≥ ceil-min + bh + 6 rows +
+     max(5% of room-h, 9.5 rows). Phones: see css/mobile.css */
+  --bh-fit: min(
+    calc((var(--room-h) - var(--ceil-min)) / (1 + 15.5 / var(--wall-rows))),
+    calc((0.95 * var(--room-h) - var(--ceil-min)) / (1 + 6 / var(--wall-rows))));
   --bw: calc(var(--bh) * var(--wall-ratio));
   --ru: calc(var(--bw) / var(--cols));                    /* one grid unit */
   --bl: calc((100cqw - var(--bw)) / 2);                   /* back wall left */
   /* Free height --f = wall above the drawing + floor, split by --split. The part
      above is at least --ceil-min, so the wall objects and their hover labels
      sit below the site's floating nav; the floor keeps at least 5% of the
-     height in front of the desk (which stands 6 rows in front of the wall). */
+     height in front of the desk (which stands 6 rows in front of the wall),
+     and at least 9.5 rows: room for an open drawer and its shadow
+     (css/objects.css) on short phones. */
   --ceil-min: 88px;
   --split: 0.5;   /* share of the free height that goes above the drawing (the rest is floor) */
   --f: calc(var(--room-h) - var(--bh));
   --desk-depth: calc(6 * var(--ru));
   --bt: min(max(calc(var(--split) * var(--f)), var(--ceil-min)),
-            calc(var(--f) - var(--desk-depth) - 0.05 * var(--room-h)));   /* top of the drawn wall (row --wall-top) */
+            calc(var(--f) - var(--desk-depth) - max(0.05 * var(--room-h), 9.5 * var(--ru))));   /* top of the drawn wall (row --wall-top) */
   /* The back wall has a fixed size in grid units: --wall-above rows above the
      drawing, down to the floor line. Whatever space is left above it is
      ceiling; on shorter screens there is none and the wall's top is cut off
@@ -160,8 +184,9 @@ html.theme-fading *::after {
   top: var(--ceil);
   width: var(--bw);
   height: calc(var(--bt) - var(--ceil) + var(--bh));
+  --dot: var(--wall-dot);
   background-color: var(--wall);
-  background-image: radial-gradient(var(--wall-dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
+  background-image: radial-gradient(var(--dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
   background-size: calc(5 * var(--u)) calc(5 * var(--u));
   background-position: calc((var(--cols) - 225) / 2 * var(--u)) calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--u));
 }

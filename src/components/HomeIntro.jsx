@@ -6,7 +6,7 @@ const CV_URL = links.cv // shared: src/data/links.json
 export default function HomeIntro() {
   return (
     <section className="container home-intro" aria-labelledby="home-intro-title">
-      <p className="home-intro__eyebrow">UX/UI designer | Germany</p>
+      <p className="home-intro__eyebrow">UX/UI designer | Cologne, Germany</p>
       <h1 id="home-intro-title" className="home-intro__title">
         Hi, I'm <em> Samaia</em>.
       </h1>

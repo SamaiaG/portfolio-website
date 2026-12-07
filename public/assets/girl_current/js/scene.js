@@ -55,7 +55,8 @@ window.addEventListener('storage', (e) => {
 // ---------- First-visit intro ----------
 // On the first visit, each clickable object shows its hover effect in turn
 // (the .is-hinting class reuses the :hover styles): wall objects first,
-// top to bottom and left to right, then the desk, left to right.
+// top to bottom and left to right, then the desk, left to right, and last
+// the two drawers (left, then right).
 // Skipped on phones (the phone layout, css/mobile.css), on later visits,
 // under reduced motion, and stopped at once
 // when the visitor moves, clicks, taps, presses a key or scrolls.
@@ -71,9 +72,10 @@ function markIntroSeen() {
   try { localStorage.setItem(INTRO_KEY, '1'); } catch { /* storage blocked: ignore */ }
 }
 
-// Wall first, group by group (gallery, window, shelf, board: each group's
+// Wall first, group by group (gallery, window, shelf: each group's
 // place on the wall, top to bottom), inside a group row by row, left to right.
-// Then the desk, left to right. Objects hidden on this layout are skipped.
+// Then the desk, left to right, then the drawers. Objects hidden on this
+// layout are skipped.
 function introOrder() {
   const box = (el) => el.getBoundingClientRect();
   const visible = [...scene.querySelectorAll('.obj:not(.is-off)')].filter((el) => box(el).width > 0 && box(el).height > 0);
@@ -105,7 +107,10 @@ function introOrder() {
     .sort(([a], [b]) => box(a).top - box(b).top || box(a).left - box(b).left)
     .flatMap(([, els]) => inRows(els));
 
-  return [...wall, ...visible.filter(onDesk).sort(byLeft)];
+  const isDrawer = (el) => el.classList.contains('drawer');
+  const desk = visible.filter((el) => onDesk(el) && !isDrawer(el)).sort(byLeft);
+  const drawers = visible.filter(isDrawer).sort(byLeft);
+  return [...wall, ...desk, ...drawers];
 }
 
 function runIntro() {
@@ -163,7 +168,8 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
 });
 
 // ---------- Laptop: "My work" (phones only) ----------
-// On phones a tap shows the "My work" tag and scrolls the home page around
+// On phones the first tap shows the "My work" tag (tapToReveal); the second
+// shows it briefly and scrolls the home page around
 // the room down to "Selected work" (#work, its heading just under the nav), without reloading it; focus moves
 // there too. The scroll is smooth unless reduced motion is on (the page's
 // scroll-behavior, src/index.css). Without the home page around it, the link
@@ -212,6 +218,192 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
       target.focus({ preventScroll: true });
     }, TAG_BEAT);
   });
+})();
+
+// ---------- Drawers: CV (left) and Explorations (right) ----------
+// A click (or Enter, or a second tap: see tapToReveal) keeps the drawer open (.is-open: the object
+// inside is lifted) and shows its label (.is-hinting, as on the laptop).
+// Only one drawer is open at a time: the other one is shut (.is-shut, also
+// against a hover that "sticks" after a tap on touch screens) until the
+// pointer or focus comes to it. Explorations then opens after
+// OPEN_BEAT, in the whole window like every room link (<base target="_top">).
+// The CV opens in a new tab straight away: a new tab opened from a timer can
+// be blocked as a pop-up, and the tab hides the room anyway; the drawer
+// closes again a moment later. Ctrl/Cmd/Shift/middle clicks, and reduced
+// motion: the link is followed at once, as usual. The drawer closes when the
+// pointer or focus leaves it, and when the visitor comes back with Back.
+(function drawers() {
+  const OPEN_BEAT = 250;   // ms: the drawer opens before the page changes
+  const CLOSE_AFTER = 900; // ms: CV drawer closes after the new tab has opened
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const all = document.querySelectorAll('.drawer');
+  const close = (d) => d.classList.remove('is-open', 'is-hinting');
+  const shutOthers = (d) => all.forEach((o) => { if (o !== d) { close(o); o.classList.add('is-shut'); } });
+  const unshut = (d) => d.classList.remove('is-shut');
+
+  all.forEach((d) => {
+    let timer;
+    d.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      clearTimeout(timer);
+      unshut(d);
+      shutOthers(d);
+      d.classList.add('is-open', 'is-hinting');
+      if (d.target === '_blank') {
+        timer = setTimeout(() => close(d), CLOSE_AFTER);
+        return; // the link opens the new tab now
+      }
+      if (reduce.matches) return; // no animation to wait for
+      e.preventDefault();
+      timer = setTimeout(() => window.open(d.href, '_top'), OPEN_BEAT);
+    });
+    // mouse only: a finger "leaves" as soon as it lifts (touch: see tapToReveal)
+    d.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && (!d.classList.contains('is-open') || d.target === '_blank')) close(d); });
+    d.addEventListener('blur', () => close(d));
+    d.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') unshut(d); });
+    d.addEventListener('focus', () => unshut(d));
+  });
+  // back from Explorations (page restored from the back/forward cache)
+  window.addEventListener('pageshow', () => all.forEach((d) => { close(d); unshut(d); }));
+})();
+
+// ---------- Object micro-interactions ----------
+// Hover (mouse), keyboard focus and the first tap give each object its own
+// small reaction (css/motion.css): frames swing on their nail, a book tilts
+// out, the camera takes a photo, the globe turns, the mug steams.
+//  .is-active   while hovered / focused / tapped
+//  .is-playing  a one-shot animation; it plays to the end, and coming back
+//               while it runs doesn't restart it
+// Not in the intro (it only sets .is-hinting). Reduced motion: nothing moves.
+// The first tap arrives as a 'room:reveal' event (tapToReveal, below).
+(function objectReactions() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const PLAY_MS = { frame: 1100, camera: 360 };
+  const GLOBE_STEP = 21.6;  // 60% of the sphere's width (36 viewBox units)
+  const GLOBE_LOOP = 36;    // the land repeats every 36 units
+  const STEAM_MS = 1760;    // one puff: 1.4s, the last wisp starts 0.36s later
+
+  const kindOf = (el) =>
+    el.classList.contains('frame') ? 'frame'
+      : el.classList.contains('shelf-books') ? 'books'
+        : el.classList.contains('shelf-camera') ? 'camera'
+          : el.classList.contains('shelf-globe') ? 'globe'
+            : el.classList.contains('mug') ? 'mug' : null;
+
+  // one-shot: frames, camera
+  function playOnce(el, ms) {
+    if (el.classList.contains('is-playing')) return;
+    el.classList.add('is-playing');
+    setTimeout(() => el.classList.remove('is-playing'), ms);
+  }
+
+  // globe: the land moves on by GLOBE_STEP each time and stays there. When
+  // it has gone one full loop, it jumps back by GLOBE_LOOP without a
+  // transition (it looks the same), so it never runs out.
+  let globeX = 0;
+  let globeTurning = false;
+  function turnGlobe(el) {
+    const spin = el.querySelector('.globe-spin');
+    if (!spin || globeTurning) return;
+    globeTurning = true;
+    globeX -= GLOBE_STEP;
+    spin.style.transform = `translateX(${globeX}px)`;
+    setTimeout(() => {
+      globeTurning = false;
+      if (globeX <= -GLOBE_LOOP) {
+        globeX += GLOBE_LOOP;
+        spin.style.transition = 'none';
+        spin.style.transform = `translateX(${globeX}px)`;
+        spin.getBoundingClientRect(); // apply before the transition comes back
+        spin.style.transition = '';
+      }
+    }, 1250);
+  }
+
+  // mug: one puff of steam; another one follows while the mug is still active
+  function steam(el) {
+    if (el.classList.contains('is-steaming')) return;
+    el.classList.add('is-steaming');
+    setTimeout(() => {
+      el.classList.remove('is-steaming');
+      if (el.classList.contains('is-active') && !reduce.matches) {
+        el.getBoundingClientRect(); // restart the animations
+        steam(el);
+      }
+    }, STEAM_MS);
+  }
+
+  function activate(el) {
+    const kind = kindOf(el);
+    if (!kind || reduce.matches) return;
+    el.classList.add('is-active');
+    if (kind === 'frame' || kind === 'camera') playOnce(el, PLAY_MS[kind]);
+    else if (kind === 'globe') turnGlobe(el);
+    else if (kind === 'mug') steam(el);
+  }
+  function deactivate(el) {
+    el.classList.remove('is-active');
+  }
+
+  document.querySelectorAll('.frame, .shelf-books, .shelf-camera, .shelf-globe, .mug').forEach((el) => {
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch') activate(el);
+    });
+    el.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch' && !el.matches(':focus-visible')) deactivate(el);
+    });
+    el.addEventListener('focus', () => {
+      if (el.matches(':focus-visible')) activate(el);
+    });
+    el.addEventListener('blur', () => {
+      if (!el.matches(':hover')) deactivate(el);
+    });
+    el.addEventListener('room:reveal', () => activate(el));
+    el.addEventListener('room:conceal', () => deactivate(el));
+  });
+})();
+
+// ---------- Touch: first tap shows the tag, second tap opens ----------
+// On touch screens, a visitor may want to see what an object is without
+// opening it. The first tap on an object shows its tag (.is-hinting: the
+// hover look; a drawer opens and shows its label); a second tap on the same
+// object opens it, as a click does. A tap anywhere else hides the tag again.
+// Runs first (capture), so the object's own click handlers (laptop, drawers,
+// GoatCounter) only see the second tap. Mouse and keyboard: unchanged.
+(function tapToReveal() {
+  const TOUCH_WINDOW = 1000; // ms: a click this soon after a touch is a tap
+  let lastTouch = 0;
+  let armed = null;
+  const disarm = () => {
+    if (armed) {
+      armed.classList.remove('is-hinting');
+      armed.dispatchEvent(new Event('room:conceal'));
+    }
+    armed = null;
+  };
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') lastTouch = Date.now();
+    if (armed && e.target.closest('.obj') !== armed) disarm();
+  }, true);
+  document.addEventListener('click', (e) => {
+    if (Date.now() - lastTouch > TOUCH_WINDOW) return; // mouse / keyboard
+    const obj = e.target.closest('.obj');
+    if (!obj || obj.classList.contains('obj--info') || obj.classList.contains('is-off')) return;
+    if (obj === armed && obj.classList.contains('is-hinting')) return; // second tap: open
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    disarm();
+    armed = obj;
+    obj.classList.add('is-hinting');
+    obj.dispatchEvent(new Event('room:reveal')); // its own reaction (objectReactions)
+    // drawers: only one open at a time
+    if (obj.classList.contains('drawer')) {
+      document.querySelectorAll('.drawer').forEach((d) => {
+        d.classList.toggle('is-shut', d !== obj);
+        if (d !== obj) d.classList.remove('is-open', 'is-hinting');
+      });
+    }
+  }, true);
 })();
 
 // ---------- Phones: the "Tap around the room" hint ----------
@@ -280,10 +472,11 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
     const css = getComputedStyle(wall);
     const num = (name, fallback) => parseFloat(css.getPropertyValue(name)) || fallback;
     const cols = 225, rows = num('--wall-rows', 97), cap = num('--cap', 0.88), ceilMin = 88;
-    const bh = Math.min(W / (cols / rows), H * cap);
+    const fit = Math.min((H - ceilMin) / (1 + 15.5 / rows), (0.95 * H - ceilMin) / (1 + 6 / rows));
+    const bh = Math.min(W / (cols / rows), H * cap, fit);
     const ru = bh / rows;
     const f = H - bh;
-    const bt = Math.min(Math.max(0.5 * f, ceilMin), f - 6 * ru - 0.05 * H);
+    const bt = Math.min(Math.max(0.5 * f, ceilMin), f - 6 * ru - Math.max(0.05 * H, 9.5 * ru));
     return (H - (bt + bh)) / ru;
   }
 

@@ -28,8 +28,23 @@ function setAttr(html, tagMatch, attr, value) {
   return html.replace(re, `$1${esc(value)}$2`)
 }
 
-function render(s) {
+// Font preloads: only what a page shows above the fold. On the home page
+// that is the nav's links (DM Sans), and only where the nav shows them
+// (768px and up, src/components/navbar.css); the room on top is its own
+// document (an iframe) and can't use this page's preloads, and Playfair
+// (headings) only comes further down. Every other page starts with a
+// Playfair heading and DM Sans text.
+const PLAYFAIR_PRELOAD = /\n\s*<link rel="preload" href="\/fonts\/playfair-display-[^"]+" as="font"[^>]*>/
+const DM_SANS_PRELOAD = '<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font"'
+function render(s, route) {
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(s.title)}</title>`)
+  if (route === '/') {
+    if (!PLAYFAIR_PRELOAD.test(html) || !html.includes(DM_SANS_PRELOAD)) {
+      throw new Error('prerender-head: index.html lost a font preload')
+    }
+    html = html.replace(PLAYFAIR_PRELOAD, '')
+      .replace(DM_SANS_PRELOAD, `${DM_SANS_PRELOAD} media="(min-width: 768px)"`)
+  }
   const tags = [
     ['name="description"', 'content', s.description],
     ['rel="canonical"', 'href', s.url],
@@ -62,7 +77,7 @@ const routes = allRoutes(projects)
 const urls = []
 for (const route of routes) {
   const s = seoFor(route, projects, imageSizes)
-  const html = render(s)
+  const html = render(s, route)
   const file = route === '/' ? join(dist, 'index.html') : join(dist, `${route.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
@@ -78,7 +93,7 @@ for (const route of routes) {
 
 // /work is a page and also a folder (/work/<case study>). If GitHub Pages treats
 // /work as the folder, it serves its index.html: make that the Work page too.
-writeFileSync(join(dist, 'work', 'index.html'), render(seoFor('/work', projects, imageSizes)))
+writeFileSync(join(dist, 'work', 'index.html'), render(seoFor('/work', projects, imageSizes), '/work'))
 
 // Old addresses: /collection/<id> -> /work/<id>. A tiny page that forwards
 // straight away and tells search engines where the page lives now.

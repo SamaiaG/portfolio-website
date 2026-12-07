@@ -18,25 +18,26 @@ function FooterLink({ href, to, label, note = 'opens in a new tab', track, lang 
   )
 }
 
+/* Desktop: one row of links (contact on the left, legal on the right),
+   the © line centred below. Phones: everything in one left-aligned column,
+   © last. */
 export default function Footer() {
   return (
     <footer id="contact" className="footer">
-
-      {/* Bottom bar: copyright left, links right */}
-      <div className="container footer__bottom">
-        {/* © line with the legal links (German pages: lang="de" for screen readers) */}
-        <div className="footer__meta">
-          <p>© Samaia Gahramanov 2026   |  UX/UI Designer   |   Germany</p>
+      <div className="container footer__inner">
+        <div className="footer__row">
+          <ul className="footer__links">
+            <li><FooterLink href={LINKEDIN_URL} label="LinkedIn" track="linkedin-footer" /></li>
+            <li><FooterLink href={CV_URL} label="CV" note="PDF, opens in a new tab" track="cv-footer" /></li>
+            <li><FooterLink to="/contact" label="Contact" /></li>
+          </ul>
+          {/* Impressum is the German legal term (lang="de" for screen readers) */}
           <ul className="footer__links" aria-label="Legal">
             <li><FooterLink to="/impressum" label="Impressum" lang="de" /></li>
-            <li><FooterLink to="/datenschutz" label="Datenschutz" lang="de" /></li>
+            <li><FooterLink to="/datenschutz" label="Privacy Policy" /></li>
           </ul>
         </div>
-        <ul className="footer__links">
-          <li><FooterLink href={LINKEDIN_URL} label="LinkedIn" track="linkedin-footer" /></li>
-          <li><FooterLink href={CV_URL} label="CV" note="PDF, opens in a new tab" track="cv-footer" /></li>
-          <li><FooterLink to="/contact" label="Contact" /></li>
-        </ul>
+        <p className="footer__copy">© Samaia Gahramanov 2026   |  UX/UI Designer   |   Germany</p>
       </div>
     </footer>
   )

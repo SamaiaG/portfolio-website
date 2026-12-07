@@ -1,7 +1,7 @@
 /* ---------- Mobile hero (below 700px) ----------
    The same room as on desktop, but the back wall is only the middle of the
    drawing (girl, desk, window), so they stay big enough. The wall runs
-   under the site's fixed nav. Gallery, shelf and corkboard are hidden;
+   under the site's fixed nav. Gallery and shelf are hidden;
    their content is reachable through the buttons and the rest of the page.
    No rug on phones. On the first screen: the room, then the greeting at
    the bottom. The two buttons sit just below the first screen: the hero
@@ -26,6 +26,9 @@
     --split: 0.8;
     /* the window (grid row 15) sits clear of the nav */
     --ceil-min: calc(var(--nav-h) + 10px - 9 * var(--ru));
+    /* no --bh-fit cap: --ceil-min depends on the grid unit here (that would
+       be a loop); short phones show more columns instead (below) */
+    --bh-fit: 100000px;
     /* short phones: the drawing is a little smaller, so that fits above it */
     --cap: 0.82;
     --ceil: 0px;     /* no ceiling on phones */
@@ -55,7 +58,6 @@
   .gallery,
   .shelf,
   .shelf-items,
-  .board,
   .shell-rug,
   .shell-rug-edge {
     display: none;
@@ -153,18 +155,21 @@
 @media (min-width: 600px) and (max-width: 700px) {
   .scene-wrap { --cols: 160; }
 }
+/* Short phones (iPhone SE and the like): a little more of the room, so the
+   drawing is ~15% smaller. Then the window stays below the site's nav and
+   an open drawer still fits on the floor (css/scene.css, css/objects.css).
+   This page is the hero's iframe: one screen plus --below (152px) tall,
+   so 872px here is a screen up to 720px high */
+@media (max-width: 599px) and (max-height: 872px) {
+  .scene-wrap { --cols: 105; }
+}
 
 /* Phone layout: labels near the screen edge stay on screen.
-   Lamp (left edge): label starts at the lamp. Sketchbook (right edge):
-   label ends at it. Window (top, under the site's nav): label below it. */
+   Lamp (left edge): label starts at the lamp. Window (top, under the
+   site's nav): label below it. */
 @media (max-width: 700px) {
   .lamp .obj__label {
     left: 0;
-    transform: translate(0, 0.25rem);
-  }
-  .sketchbook .obj__label {
-    left: auto;
-    right: 0;
     transform: translate(0, 0.25rem);
   }
   .window .obj__label {
@@ -174,14 +179,19 @@
     right: 0;
     transform: translate(0, -0.25rem);
   }
-  /* Mug and sketchbook sit close together on the desk: their tap areas are
-     at least 24px wide (WCAG 2.5.8) instead of 44, so they don't overlap */
-  :is(.mug, .sketchbook)::before {
+  /* Mug: tap area at least 24px wide (WCAG 2.5.8) instead of 44, so it
+     doesn't overlap its neighbours on the desk */
+  .mug::before {
     width: max(100%, 24px);
   }
-  :is(.lamp, .sketchbook, .window):is(:hover, :focus-visible, .is-hinting) .obj__label {
+  :is(.lamp, .window):is(:hover, :focus-visible, .is-hinting) .obj__label {
     transform: none;
   }
+  /* Window, rod and sill 1u further left than on desktop (css/objects.css),
+     so the right curtain stays inside the phone's view (it ends at 157.5u) */
+  .window { left: 60.22%; }
+  .curtain-rod { left: 58.44%; }
+  .window-sill { left: 59.56%; }
 }
 
 /* Phones: the hint sits top left, just under the site's nav. It shows for

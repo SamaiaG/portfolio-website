@@ -10,7 +10,10 @@
     <meta name="description" content="UX/UI designer near Cologne. I take projects from first research to a live product: user research, prototyping, usability testing and Webflow builds." />
     <link rel="canonical" href="https://samaiagahramanov.de/" />
 
-    <!-- Fonts: self-hosted (public/fonts), no requests to Google -->
+    <!-- Fonts: self-hosted (public/fonts), no requests to Google. Preloaded: the two
+         used above the fold (same URLs as in fonts.css). The home page drops the
+         Playfair preload and keeps DM Sans for wide screens only
+         (scripts/prerender-head.mjs): its first screen is the room -->
     <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
