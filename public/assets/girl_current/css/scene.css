@@ -56,8 +56,9 @@ html.theme-fading .room-view {
      Narrower, taller screens get more of both; the drawing never changes.
    - Very wide, short screens: the back wall is capped at --cap of the height,
      and at --bh-fit: small enough that the wall above it still clears the
-     nav AND the floor has room for an open drawer. It then gets narrower
-     than the hero, and side walls appear left and right.
+     nav AND the floor has room for an open drawer. The drawing then gets
+     narrower than the hero; the back wall still runs to the screen edges
+     (no side walls), so the room never looks boxed in.
    Grid rows of the drawing: back wall 6–103 (floor line), tabletop 92–97,
    desk front 97–109 (it stands on the floor, in front of the wall). */
 .scene-wrap {
@@ -180,15 +181,17 @@ html.theme-fading .room-view {
   --u: var(--ru);
 
   position: absolute;
-  left: var(--bl);
+  /* always the full width of the hero: no side walls. The dots stay on the
+     drawing's grid (background-position below) */
+  left: 0;
   top: var(--ceil);
-  width: var(--bw);
+  width: 100%;
   height: calc(var(--bt) - var(--ceil) + var(--bh));
   --dot: var(--wall-dot);
   background-color: var(--wall);
   background-image: radial-gradient(var(--dot) calc(0.35 * var(--u)), transparent calc(0.45 * var(--u)));
   background-size: calc(5 * var(--u)) calc(5 * var(--u));
-  background-position: calc((var(--cols) - 225) / 2 * var(--u)) calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--u));
+  background-position: calc(var(--bl) + (var(--cols) - 225) / 2 * var(--u)) calc(var(--bt) - var(--ceil) - var(--wall-top) * var(--u));
 }
 
 /* ---------- Stage (the drawn room) ----------
@@ -287,14 +290,15 @@ html.dark .scene-wrap {
 }
 
 /* Dark overlay over the back wall and the wall objects: exactly the back
-   wall's area (in % of the stage), so the side walls and floor (own
+   wall's area, so the floor (own
    night colours) and the girl + desk (drawn above) stay as they are. */
 .night-shade {
   position: absolute;
   top: -100vh; /* up to the top of the hero (the wall has no ceiling) */
   bottom: calc((100 - var(--wall-top) - var(--wall-rows)) * 1%);
-  left: calc((225 - var(--cols)) / 450 * 100%);
-  right: calc((225 - var(--cols)) / 450 * 100%);
+  /* the full width of the back wall (it runs to the screen edges) */
+  left: -100vw;
+  right: -100vw;
   background: #140F1A;
   opacity: var(--shade);
   pointer-events: none;

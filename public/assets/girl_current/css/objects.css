@@ -165,7 +165,12 @@
      there it stops at --intro-max units, so the frames keep 5u of wall
      between them and the girl's hair */
   --intro-max: 42;
-  left: min(calc(max(16px, (100vw - 1200px) / 2) - 50vw + 112.5 * var(--ru)), calc(var(--intro-max) * var(--u)));
+  /* ...but never closer than --intro-min units to the wall's left edge, so
+     the greeting and frames sit in from the edge, balancing the empty wall
+     right of the window (51u). Narrow tablets: less, because the px minimum
+     font sizes make the text wider there (it keeps 5u from the hair) */
+  --intro-min: 26;
+  left: min(max(calc(max(16px, (100vw - 1200px) / 2) - 50vw + 112.5 * var(--ru)), calc(var(--intro-min) * var(--u))), calc(var(--intro-max) * var(--u)));
   /* row 12 (6 rows under the top of the drawn wall), but at least 140px
      from the top of the hero (62px under the floating nav) on short screens. This layer starts
      at --bt - 6 rows in the hero (css/scene.css, .scene) */
@@ -175,6 +180,12 @@
   align-items: flex-start;
   gap: calc(8 * var(--u));
   /* no z-index here: the frames stay under the night shade, as before */
+}
+@media (max-width: 1023px) {
+  .wall-intro { --intro-min: 22; }
+}
+@media (max-width: 899px) {
+  .wall-intro { --intro-min: 18; }
 }
 .wall-intro__text {
   position: relative;
