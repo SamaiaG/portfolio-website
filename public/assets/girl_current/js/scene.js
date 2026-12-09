@@ -270,7 +270,7 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
 // ---------- Object micro-interactions ----------
 // Hover (mouse), keyboard focus and the first tap give each object its own
 // small reaction (css/motion.css): frames swing on their nail, a book tilts
-// out, the camera takes a photo, the globe turns, the mug steams.
+// out, the globe turns, the mug steams.
 //  .is-active   while hovered / focused / tapped
 //  .is-playing  a one-shot animation; it plays to the end, and coming back
 //               while it runs doesn't restart it
@@ -278,7 +278,7 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
 // The first tap arrives as a 'room:reveal' event (tapToReveal, below).
 (function objectReactions() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const PLAY_MS = { frame: 1100, camera: 360 };
+  const FRAME_MS = 1100;
   const GLOBE_STEP = 21.6;  // 60% of the sphere's width (36 viewBox units)
   const GLOBE_LOOP = 36;    // the land repeats every 36 units
   const STEAM_MS = 1760;    // one puff: 1.4s, the last wisp starts 0.36s later
@@ -286,11 +286,10 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
   const kindOf = (el) =>
     el.classList.contains('frame') ? 'frame'
       : el.classList.contains('shelf-books') ? 'books'
-        : el.classList.contains('shelf-camera') ? 'camera'
-          : el.classList.contains('shelf-globe') ? 'globe'
-            : el.classList.contains('mug') ? 'mug' : null;
+        : el.classList.contains('shelf-globe') ? 'globe'
+          : el.classList.contains('mug') ? 'mug' : null;
 
-  // one-shot: frames, camera
+  // one-shot: frames
   function playOnce(el, ms) {
     if (el.classList.contains('is-playing')) return;
     el.classList.add('is-playing');
@@ -337,7 +336,7 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
     const kind = kindOf(el);
     if (!kind || reduce.matches) return;
     el.classList.add('is-active');
-    if (kind === 'frame' || kind === 'camera') playOnce(el, PLAY_MS[kind]);
+    if (kind === 'frame') playOnce(el, FRAME_MS);
     else if (kind === 'globe') turnGlobe(el);
     else if (kind === 'mug') steam(el);
   }
@@ -345,7 +344,7 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
     el.classList.remove('is-active');
   }
 
-  document.querySelectorAll('.frame, .shelf-books, .shelf-camera, .shelf-globe, .mug').forEach((el) => {
+  document.querySelectorAll('.frame, .shelf-books, .shelf-globe, .mug').forEach((el) => {
     el.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'touch') activate(el);
     });
@@ -541,9 +540,9 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
       }
     }
 
-    // rug: a rectangle on the floor. Back edge 3 rows in front of the wall and
-    // as wide as the desk, so it's hidden under the desk and doesn't reach the
-    // wall line. Sides follow rays from the vanishing point. Its length is the
+    // rug: a rectangle on the floor. Back edge 3 rows in front of the wall, so
+    // it doesn't reach the wall line; 115% as wide as the desk (it shows a
+    // little on both sides). Sides follow rays from the vanishing point. Its length is the
     // floor depth an 800px-wide hero of this height would have: wider screens
     // have less floor, so the front end is past the bottom edge; from 800px
     // down it comes into view. A lighter line runs just inside the edge.
@@ -551,8 +550,8 @@ document.querySelectorAll('.frame[data-frame-img]').forEach((frame) => {
     const rugFront = B + floorRowsAt(800, H) * u;
     const across = (x, y, toY) => [vx + (x - vx) * ((toY - vy) / (y - vy)), toY];
     const rug = (half, back, front) => [[vx - half, back], [vx + half, back], across(vx + half, back, front), across(vx - half, back, front)];
-    $('.shell-rug').setAttribute('points', pts(rug(50 * u, ry, rugFront)));
-    const e = rug(48.4 * u, ry + 0.8 * u, rugFront - 0.8 * u);
+    $('.shell-rug').setAttribute('points', pts(rug(57.5 * u, ry, rugFront))); // 115% of the desk's width
+    const e = rug(55.9 * u, ry + 0.8 * u, rugFront - 0.8 * u);
     const edge = $('.shell-rug-edge');
     edge.setAttribute('d', `M${pts(e).replace(/ /g, ' L')}Z`);
     edge.setAttribute('stroke-width', (0.5 * u).toFixed(2));

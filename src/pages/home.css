@@ -26,11 +26,6 @@
   line-height: 1.12;
   color: var(--color-text);
 }
-.home-intro__title em {
-  font-style: italic;
-  color: var(--color-accent-strong);
-}
-/* web: the line breaks after "complex," (the <br> is ignored when the text is hidden on phones) */
 .home-intro__text {
   max-width: none;
   margin: 0;
@@ -78,32 +73,32 @@
   display: none;
 }
 
+/* The room already shows the greeting and the two buttons: on the back wall
+   on desktop and tablet (.wall-intro), under the room on phones
+   (.hero-intro), both in girl_current/index.html. So they aren't repeated
+   here, at any width. */
+.home-intro__eyebrow,
+.home-intro__buttons,
+.home-intro__text {
+  display: none;
+}
+/* keep the page's h1 for screen readers, hide it visually */
+.home-intro__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* nothing visible is left in this block, so it takes no space */
+.home-intro {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  gap: 0;
+}
+
 @media (max-width: 700px) {
-  /* On phones the room already shows the same greeting and the two buttons
-     (girl_current/index.html, .hero-intro), so they aren't repeated here */
-  .home-intro__eyebrow,
-  .home-intro__buttons {
-    display: none;
-  }
-  /* keep the page's h1 for screen readers, hide it visually */
-  .home-intro__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  /* nothing visible is left in this block on phones, so it takes no space */
-  .home-intro {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    gap: 0;
-  }
-  /* the description is already in the room's greeting too */
-  .home-intro__text {
-    display: none;
-  }
   /* Case studies: horizontal swipe carousel, next card peeking in */
   #work {
     padding-top: 40px !important;

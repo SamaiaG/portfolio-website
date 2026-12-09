@@ -8,11 +8,10 @@ export default function HomeIntro() {
     <section className="container home-intro" aria-labelledby="home-intro-title">
       <p className="home-intro__eyebrow">UX/UI designer | Cologne, Germany</p>
       <h1 id="home-intro-title" className="home-intro__title">
-        Hi, I'm <em> Samaia</em>.
+        Samaia <em>Gahramanov</em>
       </h1>
       <p className="home-intro__text">
-        A UX/UI Designer shaping clarity into complex,<br className="home-intro__br" />
-        {' '}structured and trust-sensitive interfaces.
+        I take products from first research to a live launch.
       </p>
       <div className="home-intro__buttons">
         <Button variant="primary" href="/work">See my work</Button>

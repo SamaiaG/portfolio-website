@@ -102,48 +102,16 @@
 .shelf-items .shelf-books.is-active {
   translate: none;
 }
-/* The camera, the globe and the mug stay on their surfaces (shelf, desk):
+/* The globe and the mug stay on their surfaces (shelf, desk):
    no lift on hover, focus, tap or in the intro; they react in place */
-.shelf-items .shelf-camera,
 .shelf-items .shelf-globe,
 .canvas .mug {
   translate: none;
 }
 
-/* Camera: takes one photo. A small flash at the flash, the body recoils
-   (shutter click); then a polaroid slides out of the top while hovered. */
-.camera-rig,
-.camera-burst {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.shelf-camera.is-playing .camera-rig {
-  animation: shutter 0.18s ease-out;
-}
-.shelf-camera.is-playing .camera-burst {
-  animation: flash 0.35s ease-out;
-}
-@keyframes shutter {
-  0%, 100% { scale: 1; }
-  35% { scale: 0.96; }
-}
-@keyframes flash {
-  0%   { scale: 0;   opacity: 0; }
-  25%  { scale: 1;   opacity: 0.9; }
-  100% { scale: 1.6; opacity: 0; }
-}
-.camera-polaroid {
-  transition: translate 0.25s ease-in;
-}
-.shelf-camera.is-active .camera-polaroid {
-  translate: 0 -23px; /* viewBox units: ≈ 16px on a 1440px screen */
-  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) 0.2s; /* after the flash */
-}
-
-/* The mug's and the camera's labels sit a little higher than the others,
-   so the steam and the polaroid show between the object and its label */
-.mug .obj__label,
-.shelf-camera .obj__label {
+/* The mug's label sits a little higher than the others, so the steam
+   shows between the mug and its label */
+.mug .obj__label {
   bottom: calc(100% + 0.6rem + 2.6 * var(--u));
 }
 
@@ -194,10 +162,8 @@
     animation: none !important;
     transition: none !important;
   }
-  /* no steam, flash or polaroid (js/scene.js doesn't start them either) */
-  .mug-steam,
-  .camera-burst,
-  .camera-polaroid {
+  /* no steam (js/scene.js doesn't start it either) */
+  .mug-steam {
     display: none;
   }
 }

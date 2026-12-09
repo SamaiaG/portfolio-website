@@ -54,7 +54,9 @@
     right: -100vw;
   }
 
-  /* Hide the wall objects that don't fit */
+  /* Hide the wall objects that don't fit (and the wall greeting: phones
+     show .hero-intro under the room instead) */
+  .wall-intro,
   .gallery,
   .shelf,
   .shelf-items,
@@ -190,6 +192,24 @@
   /* Window, rod and sill 1u further left than on desktop (css/objects.css),
      so the right curtain stays inside the phone's view (it ends at 157.5u) */
   .window { left: 60.22%; }
+  /* CV: pinned on the left part of the wall, its top level with the
+     window's (row 15), bigger than on desktop so it is easy to tap; the
+     label below it (the nav covers the space above) */
+  .wall-cv {
+    left: 32%; /* 72u: 4.5u in from the view's left edge (67.5u) */
+    top: 15%;
+    width: calc(11 * var(--u));
+    height: calc(15.5 * var(--u));
+  }
+  .wall-cv .obj__label {
+    top: calc(100% + 0.6rem);
+    bottom: auto;
+    transform: translate(-50%, -0.25rem);
+  }
+  /* the left drawer holds two books (Skills) instead of the camera: the
+     shelf with the books is hidden on phones */
+  .drawer--hobbies { display: none; }
+  .drawer--skills { display: block; }
   .curtain-rod { left: 58.44%; }
   .window-sill { left: 59.56%; }
 }

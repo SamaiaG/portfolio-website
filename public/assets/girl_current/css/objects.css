@@ -1,9 +1,17 @@
 /* ---------- Room objects ----------
    left/top in % of the stage, sizes in --u (see scene.css). */
 
-/* Window */
+/* The right-hand group: window (with its rod and sill), the shelf centred
+   under it and the CV pinned left of it, all placed from the window's left
+   edge (--win-x, in grid units), so they move together. Phones place the
+   window themselves (css/mobile.css). */
+.room {
+  --win-x: 149; /* 66.2%: far enough right that the CV keeps 5u from the hair */
+}
+
+/* Window: 21u wide, rows 15–42 */
 .window {
-  left: 60.67%;
+  left: calc(var(--win-x) * var(--u));
   top: 15%;
   width: calc(21 * var(--u));
   height: calc(27 * var(--u));
@@ -48,7 +56,7 @@
   top: 55%;
 }
 .window-sill {
-  left: 60%;
+  left: calc((var(--win-x) - 1.5) * var(--u)); /* 24u, centred on the window */
   top: 41.6%;
   width: calc(24 * var(--u));
   height: calc(1.6 * var(--u));
@@ -87,7 +95,7 @@
 }
 
 .curtain-rod {
-  left: 58.89%;
+  left: calc((var(--win-x) - 4) * var(--u)); /* 29u, centred on the window */
   top: 12.5%;
   width: calc(29 * var(--u));
   height: calc(0.8 * var(--u));
@@ -142,36 +150,103 @@
 /* Paper (the CV note in the left desk drawer) */
 .paper { fill: #fdfcf9; }
 
+/* ---------- Greeting on the back wall (desktop and tablet) ----------
+   Text straight on the wall, top left; the gallery hangs below (it flows
+   inside this column, so the two never overlap). Sizes follow the room
+   (--u) with px minimums, so the text stays readable on smaller screens.
+   At 1440×900 (--u ≈ 6.3px): eyebrow 13px, heading 52px, line 18px. Kept
+   clear of the nav, the lamp (from x 72) and the girl's hair (from x 92).
+   Phones: .hero-intro instead (css/mobile.css). */
+.wall-intro {
+  /* lines up with the left edge of the site's nav pill (src/components/
+     navbar.css: max 1200px wide, centred, at least 16px from the edge).
+     The stage starts at 50% - 112.5 grid units (css/scene.css, .scene).
+     On very wide screens the nav stays 1200px but the room keeps growing:
+     there it stops at --intro-max units, so the frames keep 5u of wall
+     between them and the girl's hair */
+  --intro-max: 42;
+  left: min(calc(max(16px, (100vw - 1200px) / 2) - 50vw + 112.5 * var(--ru)), calc(var(--intro-max) * var(--u)));
+  /* row 12 (6 rows under the top of the drawn wall), but at least 140px
+     from the top of the hero (62px under the floating nav) on short screens. This layer starts
+     at --bt - 6 rows in the hero (css/scene.css, .scene) */
+  top: max(calc(12 * var(--u)), calc(140px - var(--bt) + 6 * var(--ru)));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+  /* no z-index here: the frames stay under the night shade, as before */
+}
+.wall-intro__text {
+  position: relative;
+  z-index: 45; /* above the night shade (40), so it reads at night; below labels (50) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: calc(72 * var(--u)); /* ends well before the girl's hair (x 92) */
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--text);
+}
+:where(.wall-intro__text p) { /* zero specificity: the margins below win */
+  margin: 0;
+}
+.wall-intro__eyebrow {
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: max(10px, calc(1.8 * var(--u)));
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.wall-intro__title {
+  margin-top: calc(1.6 * var(--u));
+  white-space: nowrap; /* the full name stays on one line */
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: max(30px, calc(7 * var(--u)));
+  line-height: 1.1;
+}
+/* the surname: italic, in wine (--accent: wine by day, a light rose at
+   night, so it stays readable on the dark wall) */
+.wall-intro__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.wall-intro__line {
+  margin-top: calc(2 * var(--u));
+  font-size: max(15px, calc(2.5 * var(--u)));
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
 /* ---------- Gallery wall ----------
-   Three frames, one per featured project: a tall one on the left
-   (Tierheim) and two equally tall ones stacked on the right
-   (Side By Side above Pentis).
+   Three frames, one per featured project, on a 2-row grid: two squares
+   side by side on top (Tierheim, Side By Side), and a landscape Pentis
+   below them, each nudged and tilted so they look hung by hand.
    Each frame is a link to its case study; it shows the project's picture
    (data-frame-img), or a small inline SVG until that has loaded. */
 .gallery {
-  --cell: calc(9 * var(--u));
-  left: 22%;
-  top: 20%;
+  --cell: calc(13 * var(--u)); /* one square frame */
+  /* placed by .wall-intro: it hangs below the greeting */
   display: grid;
   --gap: calc(1.5 * var(--u));
-  grid-template-columns: repeat(3, var(--cell));
-  /* two equal rows (Side By Side above Pentis), same total height as 3 cells */
-  grid-template-rows: repeat(2, calc((3 * var(--cell) + var(--gap)) / 2));
-  gap: var(--gap);
+  grid-template-columns: repeat(2, var(--cell));
+  grid-template-rows: var(--cell) calc(var(--cell) * 0.62);
+  gap: calc(var(--gap) + 0.8 * var(--u)) var(--gap);
 }
 
 .frame {
   position: relative;
   /* the link keeps the frame's size; the picture (.frame-art) draws the
      frame, so it can swing on its nail while the label stays still */
-  border: calc(1 * var(--u)) solid transparent;
+  border: calc(0.7 * var(--u)) solid transparent;
 }
 .frame-art {
   position: absolute;
-  inset: calc(-1 * var(--u)); /* over the link's border: the whole frame */
+  inset: calc(-0.7 * var(--u)); /* over the link's border: the whole frame */
   overflow: hidden;
   padding: 10%;
-  border: calc(1 * var(--u)) solid var(--wood-frame);
+  border: calc(0.7 * var(--u)) solid var(--wood-frame);
   background: #fdf6ea;
   box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
 }
@@ -193,55 +268,67 @@
 }
 .frame--tierheim.has-img .frame-art { padding: 6%; }
 .frame--sidebyside.has-img .frame-art { padding: 4%; }
-.frame--pentis.has-img .frame-art { padding: 6%; }
+.frame--pentis.has-img .frame-art { padding: calc(0.4 * var(--u)) calc(1.5 * var(--u)); }
 
-/* Tierheim Helenenhof: tall, left */
+/* Hung a little unevenly: each frame is nudged (top / left, so the intro's
+   and hover's translate still work) and tilted on its picture (transform, so
+   the swing's rotate adds to it). The labels stay level. */
+/* Tierheim Helenenhof: square, top left, tilted left */
 .frame--tierheim {
   grid-column: 1;
-  grid-row: 1 / span 2;
-  align-self: start;
-  height: calc(2 * var(--cell) + var(--gap)); /* same height as before */
+  grid-row: 1;
+  top: calc(-0.4 * var(--u));
 }
+.frame--tierheim .frame-art { transform: rotate(-2.5deg); }
 .frame--tierheim .paw { fill: var(--sage); }
 
-/* Side By Side: top right */
+/* Side By Side: square, top right, hung lower and tilted right */
 .frame--sidebyside {
-  grid-column: 2 / span 2;
+  grid-column: 2;
   grid-row: 1;
+  top: calc(1.8 * var(--u));
+  left: calc(0.8 * var(--u));
 }
+.frame--sidebyside .frame-art { transform: rotate(2deg); }
 .frame--sidebyside .frame-art { padding: 3% 6%; }
 .frame--sidebyside .card-a { fill: #c27a55; }
 .frame--sidebyside .card-b { fill: var(--sage); }
 .frame--sidebyside .card-line { fill: #fdf6ea; opacity: 0.75; }
 
-/* Pentis: bottom right, same height as Side By Side */
+/* Pentis: a landscape frame on the second row, narrower than both squares
+   (0.8 of the row) and 0.62 as tall as a square, shifted right. Its padding
+   is in grid units: a % (of the width) would leave no height for the picture */
 .frame--pentis {
-  grid-column: 2 / span 2;
+  grid-column: 1 / span 2;
   grid-row: 2;
+  width: 80%;
+  left: calc(2.2 * var(--u));
 }
-.frame--pentis .frame-art { padding: 14%; }
+.frame--pentis .frame-art { transform: rotate(-1deg); }
+.frame--pentis .frame-art { padding: calc(0.6 * var(--u)) calc(2 * var(--u)); }
 .frame--pentis .piece-p { fill: var(--wine); }
 .frame--pentis .piece-l { fill: var(--mustard); }
 .frame--pentis .piece-t { fill: var(--sage); }
 
 
-/* Shelf with books, a camera and a globe */
-/* Under the window, right of the girl (146u from the left, 65u from the top) */
+/* Shelf with books and a globe */
+/* Centred under the window, its top at row 60 (the sill ends at row 43.2) */
 .shelf {
-  left: 65%;
-  top: 65%;
-  width: calc(31 * var(--u));
+  left: calc((var(--win-x) - 1.5) * var(--u)); /* 24u, centred under the 21u window */
+  top: 60%;
+  width: calc(24 * var(--u));
   height: calc(1.4 * var(--u));
   border-radius: calc(0.3 * var(--u));
   background: var(--wood-shelf);
   box-shadow: 0 calc(0.8 * var(--u)) calc(1 * var(--u)) rgba(120, 90, 60, 0.2);
 }
-/* Row standing on the shelf: books, camera, globe (each its own link) */
+/* Row standing on the shelf: books, globe (each its own link) */
 .shelf-items {
-  left: 65.89%;   /* 148u: 2u in from the shelf's left end */
-  /* stands on the shelf (top 65%). Placed with bottom instead of a
+  /* the row (books, globe: 20u) centred on the shelf */
+  left: calc((var(--win-x) + 0.5) * var(--u));
+  /* stands on the shelf (top 60%). Placed with bottom instead of a
      transform, so it doesn't trap its items below the night overlay */
-  bottom: 35%;
+  bottom: 40%;
   display: flex;
   align-items: flex-end;
 }
@@ -252,9 +339,6 @@
   display: flex;
   align-items: flex-end;
   gap: calc(0.3 * var(--u));
-}
-.shelf-camera {
-  margin-left: calc(1.5 * var(--u));
 }
 .shelf-globe {
   margin-left: calc(1.2 * var(--u));
@@ -283,25 +367,20 @@
   transform-origin: bottom right;
   margin-left: calc(1.6 * var(--u));
 }
-/* Camera (photography) */
-.camera {
-  display: block;
-  width: calc(6.5 * var(--u));
-  height: calc(5 * var(--u));
-}
+/* Camera (photography): lies in the left drawer */
 .camera-body,
-.camera-top { fill: #434040; }
-.camera-band { fill: var(--wine); }
+.camera-top { fill: url(#cam-body); }
+.camera-button { fill: #8a8a8f; }
+.camera-band { fill: url(#cam-band); }
+.camera-edge { fill: none; stroke: #ffffff; stroke-opacity: 0.22; stroke-width: 1.2; stroke-linecap: round; }
 .camera-flash { fill: var(--mustard); }
-.camera-ring { fill: #e6e5e4; }
-.camera-glass { fill: #2e2a35; }
-.camera-shine { fill: #fdf6ea; opacity: 0.8; }
-.camera { overflow: visible; } /* the polaroid and the flash reach outside */
-.polaroid-paper { fill: #fdfcf9; }
-.polaroid-sky { fill: #a9d8ee; }
-.polaroid-sun { fill: var(--mustard); }
-.polaroid-hill { fill: var(--sage); }
-.camera-burst { opacity: 0; }
+.camera-flash-shine { fill: #fff8dc; opacity: 0.8; }
+.camera-ring-shadow { fill: rgba(0, 0, 0, 0.3); }
+.camera-ring { fill: url(#cam-ring); }
+.camera-barrel { fill: #3b3739; }
+.camera-glass { fill: url(#cam-glass); }
+.camera-shine { fill: #fdf6ea; opacity: 0.85; }
+.camera-shine--small { opacity: 0.5; }
 
 /* Globe (languages, moving countries) */
 .globe {
@@ -497,12 +576,27 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-/* the CV note: the artwork it had on the (removed) corkboard, 1.28× */
-.drawer__object--cv {
-  --flat: 0.5;
-  --turn: -4deg;
-  width: calc(14.7 * var(--u));
-  height: calc(10.24 * var(--u));
+/* Skills drawer (two books): phones only, in place of the Hobbies drawer
+   (css/mobile.css); on desktop the books are on the shelf */
+.drawer--skills { display: none; }
+.drawer__object--books {
+  --flat: 0.75;
+  --turn: 5deg;
+  width: calc(11 * var(--u));
+  height: calc(7.4 * var(--u));
+}
+.dbook-pages { fill: #f3ece0; }
+.dbook-cover--wine { fill: var(--wine); }
+.dbook-cover--sage { fill: var(--sage); }
+.dbook-spine { fill: rgba(0, 0, 0, 0.18); }
+.dbook-title { fill: #fdf6ea; opacity: 0.75; }
+
+/* the camera (it stood on the shelf before), lying a little turned */
+.drawer__object--camera {
+  --flat: 0.75;
+  --turn: -6deg;
+  width: calc(9.6 * var(--u));
+  height: calc(7.36 * var(--u));
 }
 /* the sketchbook: 1.28× the size it had on the desk. Its drawing is
    already seen from above at an angle, so it is not flattened again */
@@ -577,8 +671,35 @@ html.dark .drawer__object {
   }
 }
 
-/* The CV note's lines (paper: .paper) */
-.cv-line { fill: #e4dbcf; }
+/* CV: an A4 page (1 : 1.41) pinned on the wall left of the window, its top
+   at row 20 (5 rows under the window frame's top), 7.3u wide, 7.9u left
+   of the window, so it is clear of the curtain rod (4u past the window). The page is tilted; the label stays
+   level. */
+.wall-cv {
+  left: calc((var(--win-x) - 15.2) * var(--u));
+  top: 20%;
+  width: calc(7.3 * var(--u));
+  height: calc(10.29 * var(--u));
+}
+.wall-cv__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(3.5deg);
+  /* the same soft shadow as the frames */
+  filter: drop-shadow(0 calc(0.6 * var(--u)) calc(0.5 * var(--u)) rgba(120, 90, 60, 0.2));
+}
+.cv-paper { fill: #fbf7ef; }
+.cv-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 30px; /* viewBox units */
+  fill: #2f2622; /* ink: the same in day and night (the paper stays light) */
+}
+.cv-line { fill: #d8d2ca; }
+.pin { fill: var(--wine); }
+.pin-shine { fill: #ffffff; opacity: 0.6; }
 
 .on-table {
   width: calc(100 * var(--u));
@@ -650,11 +771,14 @@ html.dark .drawer__object {
 .mug {
   position: absolute;
   right: 20%;
+  /* drawn 1.15× (a little nearer than the lamp); it stands on the back
+     edge of the tabletop, like the lamp and the laptop */
+  bottom: 0;
 }
 .mug-art {
   display: block;
-  width: calc(8 * var(--u));
-  height: calc(7.06 * var(--u)); /* viewBox trimmed so the cup stands on the desk */
+  width: calc(9.2 * var(--u));
+  height: calc(8.12 * var(--u)); /* viewBox trimmed so the cup stands on the desk */
 }
 .mug-body,
 .mug-rim { fill: #fdfcf9; stroke: #E7DCCF; stroke-width: 1.5; }
@@ -685,31 +809,32 @@ html.dark .mug { --steam: color-mix(in srgb, var(--wall) 55%, #FFFFFF); }
   position: absolute;
   left: 10%;
 }
+/* The lamp stands further back on the desk than the mug: drawn 0.88× */
 .lamp-base {
-  width: calc(9 * var(--u));
-  height: calc(1 * var(--u));
+  width: calc(7.92 * var(--u));
+  height: calc(0.88 * var(--u));
   border-radius: 10%;
   background: #8a8a8f;
   z-index: 6;
 }
 .lamp-leg {
-  width: calc(1 * var(--u));
-  height: calc(7 * var(--u));
+  width: calc(0.88 * var(--u));
+  height: calc(6.16 * var(--u));
   background-color: #8a8a8f;
 }
 .lamp-head {
-  width: calc(12 * var(--u));
-  height: calc(8 * var(--u));
+  width: calc(10.56 * var(--u));
+  height: calc(7.04 * var(--u));
   background-color: var(--sage);
   clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
 }
 /* pull cord: the visible switch, hanging from the shade */
 .lamp-cord {
   position: absolute;
-  top: calc(7.8 * var(--u));
-  left: calc(50% + 3.6 * var(--u));
-  width: calc(0.3 * var(--u));
-  height: calc(3.6 * var(--u));
+  top: calc(6.86 * var(--u));
+  left: calc(50% + 3.17 * var(--u));
+  width: calc(0.26 * var(--u));
+  height: calc(3.17 * var(--u));
   background: #8a8a8f;
   transform-origin: top center;
 }
@@ -717,9 +842,9 @@ html.dark .mug { --steam: color-mix(in srgb, var(--wall) 55%, #FFFFFF); }
   content: '';
   position: absolute;
   left: 50%;
-  bottom: calc(-0.9 * var(--u));
-  width: calc(1.2 * var(--u));
-  height: calc(1.4 * var(--u));
+  bottom: calc(-0.79 * var(--u));
+  width: calc(1.06 * var(--u));
+  height: calc(1.23 * var(--u));
   translate: -50% 0;
   border-radius: 50% 50% 45% 45%;
   background: var(--mustard);
@@ -768,7 +893,7 @@ html.dark .mug { --steam: color-mix(in srgb, var(--wall) 55%, #FFFFFF); }
 .lamp-light {
   position: absolute;
   bottom: 0;
-  left: calc(10% + 6 * var(--u)); /* lamp: left 10%, 12u wide */
+  left: calc(10% + 5.28 * var(--u)); /* lamp: left 10%, 10.56u wide */
   width: 0;
   height: 0;
   z-index: -1;
@@ -786,10 +911,10 @@ html.dark .mug { --steam: color-mix(in srgb, var(--wall) 55%, #FFFFFF); }
 }
 .lamp-light__cone {
   position: absolute;
-  left: calc(-12 * var(--u));
-  top: calc(-8.2 * var(--u));
-  width: calc(24 * var(--u));
-  height: calc(8.4 * var(--u));
+  left: calc(-10.56 * var(--u));
+  top: calc(-7.2 * var(--u));
+  width: calc(21.12 * var(--u));
+  height: calc(7.4 * var(--u));
   clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
   background: linear-gradient(rgba(252, 231, 166, 0.6), rgba(252, 231, 166, 0.15));
 }
