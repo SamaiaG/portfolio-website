@@ -17,7 +17,7 @@ export default {
       { label: 'Zeitraum', value: '6 Monate, von April 2026 bis zum Release 0.9' },
       { label: 'Tools', value: 'Figma, Python, Claude Code' },
     ],
-    image: { src: A + 'pentis-hero.png', alt: 'Hauptmenü von Pentis 0.9 auf einem Laptop, umgeben von Pentomino-Steinen' },
+    image: { src: A + 'pentis-hero.webp', alt: 'Hauptmenü von Pentis 0.9 auf einem Laptop, umgeben von Pentomino-Steinen' },
   },
   sections: [
     {
@@ -84,8 +84,8 @@ export default {
             text: 'Stammspieler brauchen jetzt einen Schritt mehr, um den Schwierigkeitsgrad zu ändern, weil er in den Optionen liegt. Dafür sehen Neulinge auf dem ersten Screen vier klare Möglichkeiten.',
           },
           images: [
-            { src: A + 'start-before.png', alt: 'Hauptmenü in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'start-after.png', alt: 'Hauptmenü in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'start-before.webp', alt: 'Hauptmenü in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'start-after.webp', alt: 'Hauptmenü in 0.9', label: '0.9', fit: 'contain' },
           ],
           sitemap: { src: A + 'pentis-sitemap.webp', alt: 'Sitemap von Pentis 0.9: vier Aktionen im Hauptmenü, dazu Tasten für Hilfe und Zurück auf jedem Screen' },
         },
@@ -96,7 +96,7 @@ export default {
             'Stammspieler können jede Taste neu belegen, auch drei Tasten zum Drehen.',
           ],
           images: [
-            { src: A + 'ns3.png', alt: 'Hilfe-Screen mit echten Punktwerten und der Tastenbelegung des Spielers', label: 'Hilfe-Screen', fit: 'contain' },
+            { src: A + 'ns3.webp', alt: 'Hilfe-Screen mit echten Punktwerten und der Tastenbelegung des Spielers', label: 'Hilfe-Screen', fit: 'contain' },
           ],
         },
         {
@@ -105,7 +105,7 @@ export default {
             'Die Spieler kannten Pentis an seinem Titel aus Blockbuchstaben, der lila Hervorhebung und der Arcade-Schrift. Das habe ich nicht neu gestaltet, sondern vereinheitlicht: eine Schriftskala, ein Hervorhebungsstil, eine Fußzeile, ein Weg zurück.',
           ],
           images: [
-            { src: A + 'design-kit.png', alt: 'Design-Kit von Pentis: Schrift, Hervorhebungsstil und Farben', label: 'Design-Kit', fit: 'contain' },
+            { src: A + 'design-kit.webp', alt: 'Design-Kit von Pentis: Schrift, Hervorhebungsstil und Farben', label: 'Design-Kit', fit: 'contain' },
           ],
         },
       ],
@@ -140,23 +140,23 @@ export default {
       groups: [
         {
           tiles: [
-            { src: A + 'options-before.png', alt: 'Optionen in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'options-after.png', alt: 'Optionen in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'options-before.webp', alt: 'Optionen in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'options-after.webp', alt: 'Optionen in 0.9', label: '0.9', fit: 'contain' },
           ],
           text: '**Optionen:** alles, was man einstellen kann, an einem Ort.',
         },
         {
           tiles: [
-            { src: A + 'game-before.png', alt: 'Spielscreen in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'game-after.png', alt: 'Spielscreen in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'game-before.webp', alt: 'Spielscreen in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'game-after.webp', alt: 'Spielscreen in 0.9', label: '0.9', fit: 'contain' },
           ],
           text: '**Spielscreen:** eine Schrift, klare Beschriftungen.',
         },
         {
           heading: 'Neue Screens, die die Fragen von Neulingen beantworten',
           tiles: [
-            { src: A + 'ns1.png', alt: 'Steuerungs-Screen: jede Taste lässt sich neu belegen', label: 'Steuerung', fit: 'contain' },
-            { src: A + 'ns5.png', alt: 'Dialog: Name bereits vergeben', label: 'Name vergeben', fit: 'contain' },
+            { src: A + 'ns1.webp', alt: 'Steuerungs-Screen: jede Taste lässt sich neu belegen', label: 'Steuerung', fit: 'contain' },
+            { src: A + 'ns5.webp', alt: 'Dialog: Name bereits vergeben', label: 'Name vergeben', fit: 'contain' },
           ],
           text: '**Steuerung:** jede Taste lässt sich neu belegen. **Name vergeben:** Punktestände landen beim richtigen Spieler. **Menüstruktur:** Hilfe, Sprachen und About sind neu.',
         },

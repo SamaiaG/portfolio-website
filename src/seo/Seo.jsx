@@ -21,15 +21,19 @@ function setTag(selector, attr, value, create) {
 const meta = (key, value, by = 'property') =>
   setTag(`meta[${by}="${key}"]`, 'content', String(value), { tag: 'meta', attrs: { [by]: key } })
 
-/* Replaces every tag matching `selector` with one per item */
+/* Replaces every tag matching `selector` with one per item (left as they
+   are when they're the same already, e.g. in the prerendered HTML) */
 function replaceTags(selector, items, make) {
-  document.head.querySelectorAll(selector).forEach(el => el.remove())
-  items.forEach(item => document.head.appendChild(make(item)))
+  const old = [...document.head.querySelectorAll(selector)]
+  const tags = items.map(make)
+  if (old.length === tags.length && old.every((el, i) => el.isEqualNode(tags[i]))) return
+  old.forEach(el => el.remove())
+  tags.forEach(el => document.head.appendChild(el))
 }
 
 /* Keeps <html lang>, <title>, description, canonical, the hreflang links and
    the social tags in step with the route.
-   The same values are written into static HTML at build time (scripts/prerender-head.mjs). */
+   The same values are written into static HTML at build time (scripts/prerender.mjs). */
 export default function Seo() {
   const { pathname } = useLocation()
   const lang = useLang()

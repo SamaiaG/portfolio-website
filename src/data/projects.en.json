@@ -10,7 +10,7 @@
       "2026"
     ],
     "homeSummary": "A new website for an animal shelter in Hürth that makes adoption easy to understand on any device. Built in Webflow and live.",
-    "cardImage": "/assets/TierheimHelenenhof/th-hero.png",
+    "cardImage": "/assets/TierheimHelenenhof/th-hero.webp",
     "cardImageAlt": "The new Tierheim Helenenhof website on a laptop and two phones",
     "shortDescription": "A redesign of an animal shelter's website that makes it easier to find a pet, understand adoption, and get involved, on any device.",
     "heroImage": "/assets/TierheimHelenenhof/cardImageth.webp",
@@ -27,7 +27,7 @@
       "2026"
     ],
     "homeSummary": "A pentomino puzzle game made easier to learn for new players. Version 0.9 is the first public release for macOS and Windows.",
-    "cardImage": "/assets/Pentis/pentis-hero.png",
+    "cardImage": "/assets/Pentis/pentis-hero.webp",
     "cardImageAlt": "The Pentis start menu on a laptop, with pentomino blocks around it",
     "shortDescription": "A falling-block puzzle game played with five-block pentominoes. I made it easy to learn for new players, without changing it for the regulars.",
     "heroImage": null,
@@ -44,10 +44,10 @@
       "2026"
     ],
     "homeSummary": "An app that helps immigrants settle into a new country. A 54-screen prototype, tested with 5 people who have lived abroad.",
-    "cardImage": "/assets/SideBySideRedesign/sbs-hero.png",
+    "cardImage": "/assets/SideBySideRedesign/sbs-hero.webp",
     "cardImageAlt": "Three screens of the Side By Side app on phones",
     "shortDescription": "A mobile app that helps immigrants settle into a new country through emotional wellness tools, community and practical resources. This is round two: I first designed it early in my UX learning and rebuilt it with research behind every decision.",
-    "heroImage": "/assets/SideBySideRedesign/sbs-hero.png",
+    "heroImage": "/assets/SideBySideRedesign/sbs-hero.webp",
     "resultVideos": [
       {
         "src": "/assets/SideBySideRedesign/flow1.mp4",
@@ -84,7 +84,7 @@
       "E-commerce website"
     ],
     "homeSummary": "A mobile-first online shop for people with braces or aligners in Germany, including those treated abroad with no local orthodontist.",
-    "cardImage": "/assets/BraceKit/bracekit-cover.png",
+    "cardImage": "/assets/BraceKit/bracekit-cover.webp",
     "cardImageAlt": "BraceKit logo with the line: One trusted place for orthodontic care supplies, with guidance, not guesswork",
     "shortDescription": "Mobile-first online shop for braces and aligner wearers in Germany — including people treated abroad who have no local orthodontist to ask."
   }

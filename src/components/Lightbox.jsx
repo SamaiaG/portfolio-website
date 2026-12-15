@@ -14,6 +14,7 @@ import { createPortal } from 'react-dom'
 import { trapFocus } from './trapFocus'
 import { useT } from '../i18n'
 import { LightboxContext } from './lightboxContext'
+import { srcSetOf } from './images'
 import './lightbox.css'
 
 const reducedMotion = () =>
@@ -108,7 +109,7 @@ function Viewer({ state, onClose, onClosed, onStep }) {
         <div className="lb__stage">
           <figure className={`lb__figure${item.wide ? ' lb__figure--wide' : ''}`}>
             {/* described by the caption below */}
-            <img className="lb__img" src={item.src} alt="" />
+            <img className="lb__img" srcSet={srcSetOf(item.src)} sizes="100vw" src={item.src} alt="" />
             <figcaption id="lb-caption" className="lb__caption">
               {many && <span className="lb__count">{index + 1} / {items.length}</span>}
               <span>{item.alt}</span>

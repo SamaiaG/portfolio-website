@@ -1,5 +1,5 @@
 /* Languages and their URLs. Plain functions, no React and no JSON imports,
-   so the build script (scripts/prerender-head.mjs) can use them too.
+   so the build script (scripts/prerender.mjs) can use them too.
 
    English lives at the current URLs (/, /work, /work/pentis, …), German
    under /de (/de, /de/work, /de/work/pentis, …). English is the default:

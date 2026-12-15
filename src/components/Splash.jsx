@@ -6,6 +6,11 @@
 // it. While it shows, <html> has .sg-splash: it holds the hero's rise
 // animation until 900ms and hides the header tile the splash tile lands on
 // (src/components/splash.css).
+// The page's HTML is prerendered, so the splash has to be there before any
+// JavaScript runs: a script in index.html's <head> makes the same check and
+// adds .sg-splash at once (window.__sgIntroAt: when). The splash markup is
+// in the prerendered HTML too, shown only while <html> has .sg-splash; the
+// timings count from that first moment.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import './splash.css'
@@ -33,13 +38,23 @@ function markSeen() {
 
 export default function Splash() {
   const t = useT()
-  const [show, setShow] = useState(shouldShow)
+  // null: not decided yet (at build time and on the first render in the
+  // browser, so both match): the markup is there, hidden by CSS
+  const [show, setShow] = useState(null)
   const rootRef = useRef(null)
   const bgRef = useRef(null)
   const tileRef = useRef(null)
   const textRef = useRef(null)
 
-  // before the first paint: hold the hero animation and lock scrolling
+  // before the first paint: show or remove it
+  useLayoutEffect(() => {
+    const decided = shouldShow()
+    if (!decided) document.documentElement.classList.remove('sg-splash')
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- decided in the browser only, after hydration
+    setShow(decided)
+  }, [])
+
+  // hold the hero animation and lock scrolling
   useLayoutEffect(() => {
     if (!show) return
     const html = document.documentElement
@@ -101,7 +116,11 @@ export default function Splash() {
       timers.push(setTimeout(finish, SKIP_MS))
     }
 
-    timers.push(setTimeout(move, MOVE_AT), setTimeout(finish, END_AT))
+    // already showing since index.html's script (the page was loading)?
+    // Then it moves on sooner, but always with the whole fly-out.
+    const shownFor = window.__sgIntroAt != null ? performance.now() - window.__sgIntroAt : 0
+    const moveAt = Math.max(0, MOVE_AT - shownFor)
+    timers.push(setTimeout(move, moveAt), setTimeout(finish, moveAt + END_AT - MOVE_AT))
     window.addEventListener('pointerdown', skip)
     window.addEventListener('keydown', skip)
     return () => {
@@ -111,7 +130,7 @@ export default function Splash() {
     }
   }, [show])
 
-  if (!show) return null
+  if (show === false) return null
   return (
     <div className="splash" ref={rootRef} aria-hidden="true">
       <div className="splash__bg" ref={bgRef} />

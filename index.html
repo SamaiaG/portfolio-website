@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Title, description and social tags are per page: src/seo/pages.js.
-         These are the home page values; the build writes each route's own (scripts/prerender-head.mjs). -->
+         These are the home page values; the build writes each route's own (scripts/prerender.mjs). -->
     <title>Samaia Gahramanov – UX/UI Designer</title>
     <meta name="description" content="UX/UI designer near Cologne. I take projects from first research to a live product: user research, prototyping, usability testing and Webflow builds." />
     <link rel="canonical" href="https://samaiagahramanov.de/" />
@@ -59,6 +59,29 @@
     <!-- Night mode is off in the new design (no lamp in the navbar), so the
          saved day/night choice is no longer applied. src/theme.js keeps the
          code if night mode comes back. -->
+    <!-- Before the first paint (the page's HTML is prerendered, so it shows
+         before the app's JavaScript runs):
+         - the home page's intro, on the first visit of a browser session:
+           the splash on phones (.sg-splash, src/components/Splash.jsx), the
+           entrance on larger screens (.sg-entrance, HeroEntrance.jsx). The
+           same check as in those components.
+         - an unknown address sent here by 404.html (?/…): this HTML is the
+           home page's, so it stays hidden until src/main.jsx has rendered
+           the right page (.spa-redirect). -->
+    <style>html.spa-redirect #root { visibility: hidden; }</style>
+    <script>
+      (function (l, html) {
+        if (l.search[1] === '/') { html.classList.add('spa-redirect'); return }
+        try {
+          var path = l.pathname.replace(/\/+$/, '') || '/'
+          if (path !== '/' && path !== '/de') return
+          if (sessionStorage.getItem('sg-intro-seen') != null) return
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+          html.classList.add(matchMedia('(max-width: 767.98px)').matches ? 'sg-splash' : 'sg-entrance')
+          window.__sgIntroAt = performance.now()
+        } catch (e) { /* no storage: no intro */ }
+      }(window.location, document.documentElement));
+    </script>
     <script>
       (function(l) {
         if (l.search[1] === '/') {

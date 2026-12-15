@@ -8,6 +8,7 @@ import Navbar from '../components/Navbar'
 import CompactFooter from '../components/CompactFooter'
 import MetaParts from '../components/MetaParts'
 import imageSizes from '../data/image-sizes.json'
+import { responsive } from '../components/images'
 import './explorations.css'
 
 const LIVE = 'https://samaiag.github.io/css-fun'
@@ -62,9 +63,15 @@ function RoomPreview() {
       box.style.setProperty('--room-scale', s)
     }
     fit()
+    // shown once it has its scale (the prerendered page has none yet); a
+    // frame later, so it doesn't animate from scale 1 (explorations.css)
+    const show = requestAnimationFrame(() => box.classList.add('is-ready'))
     const ro = new ResizeObserver(fit)
     ro.observe(box)
-    return () => ro.disconnect()
+    return () => {
+      cancelAnimationFrame(show)
+      ro.disconnect()
+    }
   }, [])
 
   const hideWallText = () => {
@@ -175,7 +182,15 @@ export default function Explorations() {
             </h2>
             <div className="xp-tool">
               <a className="xp-tool__tile" href={PICK} target="_blank" rel="noopener" data-goatcounter-click="pickperfect-image">
-                <img src="/assets/pickperfect.webp" alt={t('explorations.pickAlt')} width={pw} height={ph} loading="lazy" />
+                <img
+                  {...responsive('/assets/pickperfect.webp', '(min-width: 1440px) 626px, (min-width: 1024px) 45vw, 78vw', true)}
+                  src="/assets/pickperfect.webp"
+                  alt={t('explorations.pickAlt')}
+                  width={pw}
+                  height={ph}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <NewTab />
               </a>
               <div className="xp-tool__body">

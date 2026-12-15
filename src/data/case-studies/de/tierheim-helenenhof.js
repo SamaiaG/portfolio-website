@@ -16,7 +16,7 @@ export default {
       { label: 'Zeitraum', value: '6 Monate, live seit August 2026' },
       { label: 'Team', value: 'Nur ich, mit dem Team des Tierheims als Feedbackgeber' },
     ],
-    image: { src: A + 'th-hero.png', alt: 'Die neue Website des Tierheims Helenenhof auf einem Laptop und einem Smartphone' },
+    image: { src: A + 'th-hero.webp', alt: 'Die neue Website des Tierheims Helenenhof auf einem Laptop und einem Smartphone' },
   },
   sections: [
     {
@@ -101,8 +101,8 @@ export default {
             'Mein erster Entwurf nutzte ein warmes Orange, und das Tierheim hat ihn freigegeben. Nach den Tests wünschte es sich sein eigenes Grün, damit man es wiedererkennt. Dabei ging etwas von der Harmonie meiner ersten Farbpalette verloren, die Wärme blieb aber: der weiche Hintergrund, die runden Formen und die ganze Atmosphäre. Mit dem Grün kamen zwei weitere Änderungen: eine kürzere Navigationsleiste, aus deren Hauptmenü Karriere verschwand, und ein schwebender Kontakt-Button, damit man von jeder Seite aus anrufen oder schreiben kann.',
           ],
           images: [
-            { src: A + 'tierheimV1.png', alt: 'Erste Richtung in Orange', label: 'Erste Version, Orange', fit: 'contain' },
-            { src: A + 'tierheimV2.png', alt: 'Finale Richtung im Grün des Tierheims', label: 'Umgesetzt, Grün', fit: 'contain' },
+            { src: A + 'tierheimV1.webp', alt: 'Erste Richtung in Orange', label: 'Erste Version, Orange', fit: 'contain' },
+            { src: A + 'tierheimV2.webp', alt: 'Finale Richtung im Grün des Tierheims', label: 'Umgesetzt, Grün', fit: 'contain' },
           ],
           imagesBelow: true,
         },
@@ -149,9 +149,9 @@ export default {
           title: 'Startseite',
           summary: 'Der Aufruf zur Adoption und die Tiere sind jetzt auf dem ersten Screen.',
           tiles: [
-            { src: A + 'Home-old.png', alt: 'Alte Startseite: zwei Navigationsleisten, drei Spalten mit Neuigkeiten und Hinweisen', label: 'Vorher' },
-            { src: A + 'Home-new.png', alt: 'Neue Startseite: eine Navigation, eine Begrüßung, zwei Aktionen und die Tiere', label: 'Nachher' },
-            { src: A + 'Home-new-mobile.png', alt: 'Neue Startseite auf dem Smartphone', label: 'Smartphone' },
+            { src: A + 'Home-old.webp', alt: 'Alte Startseite: zwei Navigationsleisten, drei Spalten mit Neuigkeiten und Hinweisen', label: 'Vorher' },
+            { src: A + 'Home-new.webp', alt: 'Neue Startseite: eine Navigation, eine Begrüßung, zwei Aktionen und die Tiere', label: 'Nachher' },
+            { src: A + 'Home-new-mobile.webp', alt: 'Neue Startseite auf dem Smartphone', label: 'Smartphone' },
           ],
           changes: [
             'Aus zwei Navigationsleisten mit 14 Punkten wurden eine kurze Leiste und eine Suche.',
@@ -163,9 +163,9 @@ export default {
           title: 'Tiere, die ein Zuhause suchen',
           summary: 'Statt Geschichten durchzulesen, sieht man jetzt Gesichter auf einen Blick.',
           tiles: [
-            { src: A + 'Petstoadopt-old.png', alt: 'Alte Tierseite: eine lange Textliste, ein Tier nach dem anderen', label: 'Vorher' },
-            { src: A + 'Petstoadopt-new.png', alt: 'Neue Tierseite: ein Fotoraster mit Filtern', label: 'Nachher' },
-            { src: A + 'Petstoadopt-new-mobile.png', alt: 'Neue Tierseite auf dem Smartphone', label: 'Smartphone' },
+            { src: A + 'Petstoadopt-old.webp', alt: 'Alte Tierseite: eine lange Textliste, ein Tier nach dem anderen', label: 'Vorher' },
+            { src: A + 'Petstoadopt-new.webp', alt: 'Neue Tierseite: ein Fotoraster mit Filtern', label: 'Nachher' },
+            { src: A + 'Petstoadopt-new-mobile.webp', alt: 'Neue Tierseite auf dem Smartphone', label: 'Smartphone' },
           ],
           changes: [
             'Aus einer langen Textliste wurde ein Raster aus Fotos.',
@@ -177,9 +177,9 @@ export default {
           title: 'Tierprofil',
           summary: 'Alles, was man für die Entscheidung braucht, und dann ein Schritt zur Anfrage.',
           tiles: [
-            { src: A + 'petprofile-old.png', alt: 'Altes Tierprofil: eine lange Geschichte mit großen Fotos dazwischen', label: 'Vorher' },
-            { src: A + 'Petprofile-new.png', alt: 'Neues Tierprofil: Foto, Galerie, wichtige Fakten als Icons und das Adoptionsformular', label: 'Nachher' },
-            { src: A + 'Petprofile-new-mobile.png', alt: 'Neues Tierprofil auf dem Smartphone', label: 'Smartphone' },
+            { src: A + 'petprofile-old.webp', alt: 'Altes Tierprofil: eine lange Geschichte mit großen Fotos dazwischen', label: 'Vorher' },
+            { src: A + 'Petprofile-new.webp', alt: 'Neues Tierprofil: Foto, Galerie, wichtige Fakten als Icons und das Adoptionsformular', label: 'Nachher' },
+            { src: A + 'Petprofile-new-mobile.webp', alt: 'Neues Tierprofil auf dem Smartphone', label: 'Smartphone' },
           ],
           changes: [
             'Ein Hauptfoto mit einer kleinen Galerie.',
@@ -195,7 +195,7 @@ export default {
       title: 'Der Prozess auf einen Blick',
       images: [
         { src: A + 'sketch1.webp', alt: 'Papierskizze der Startseite', label: 'Papierskizze' },
-        { src: A + 'tierheim-lofi1.png', alt: 'Lo-Fi-Wireframes', label: 'Lo-Fi-Wireframes' },
+        { src: A + 'tierheim-lofi1.webp', alt: 'Lo-Fi-Wireframes', label: 'Lo-Fi-Wireframes' },
         { src: A + 'moodboardt.webp', alt: 'Moodboard', label: 'Moodboard' },
         { src: A + 'designsystemt.webp', alt: 'UI-Kit', label: 'UI-Kit' },
       ],

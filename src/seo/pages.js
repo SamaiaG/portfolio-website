@@ -1,13 +1,13 @@
 /* Page titles, descriptions and social preview tags for every route.
    Used in two places so they always match:
    - src/seo/Seo.jsx updates the tags while you click around the site
-   - scripts/prerender-head.mjs writes them into a static HTML file per route
+   - scripts/prerender.mjs writes them into a static HTML file per route
      at build time, because LinkedIn, WhatsApp and Slack don't run JavaScript */
 
 /* Page titles, descriptions and social preview tags for every route, in
    both languages. Used in two places so they always match:
    - src/seo/Seo.jsx updates the tags while you click around the site
-   - scripts/prerender-head.mjs writes them into a static HTML file per route
+   - scripts/prerender.mjs writes them into a static HTML file per route
      at build time, because LinkedIn, WhatsApp and Slack don't run JavaScript
    The texts are seo.* in src/i18n/<lang>.json.
    Every page in both languages links to its other version (hreflang en, de,
@@ -60,7 +60,7 @@ export function allRoutes(projects) {
 
 /* Case studies used to live at /collection/<id>; one id changed too.
    Old links are sent to the new address (src/App.jsx, and static redirect
-   pages written at build time by scripts/prerender-head.mjs). */
+   pages written at build time by scripts/prerender.mjs). */
 export const LEGACY_IDS = {
   'side-by-side-redesign': 'side-by-side',
 }
@@ -96,11 +96,14 @@ export function seoFor(pathname, content, imageSizes = {}) {
     if (p) {
       const caseTitle = lookup(dict, `seo.caseTitles.${p.id}`) ?? lookup(en, `seo.caseTitles.${p.id}`) ?? p.title
       page = { title: t('seo.caseTitle', { title: caseTitle }), description: shorten(p.shortDescription) }
-      // The case study's hero is the preview image when it is big enough
+      // The case study's hero is the preview image: its JPEG copy in
+      // /assets/og/ (scripts/optimize-images.mjs), as not every link preview
+      // reads WebP
       const hero = p.heroImage || p.cardImage
-      const size = imageSizes[hero]
-      if (hero && size && size[0] >= 1200) {
-        image = { url: SITE_URL + encodeURI(hero), width: size[0], height: size[1], alt: t('seo.caseImageAlt', { title: p.title }) }
+      const og = hero && `/assets/og/${hero.split('/').pop().replace(/\.\w+$/, '.jpg')}`
+      const size = og && imageSizes[og]
+      if (size && size[0] >= 1200) {
+        image = { url: SITE_URL + encodeURI(og), width: size[0], height: size[1], alt: t('seo.caseImageAlt', { title: p.title }) }
       }
     }
   }

@@ -1,6 +1,6 @@
 /* Shared building blocks for every case study page.
    The page template (src/pages/ProjectPage.jsx) picks one pattern per section. */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { useT } from '../../i18n'
 import LangLink from '../../i18n/LangLink'
@@ -9,18 +9,20 @@ import { trapFocus } from '../trapFocus'
 import ExternalArrow from '../ExternalArrow'
 import MetaParts from '../MetaParts'
 import WorkCard from '../WorkCard'
-import imageSizes from '../../data/image-sizes.json'
+import { sizeOf, responsive } from '../images'
 import './case-study.css'
 
 /* ── helpers ─────────────────────────────────────────────── */
-const sizeOf = src => imageSizes[src] ?? null
 const list = v => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean)
 
-/* <img> with width/height from public/assets (no layout shift) */
-export function Img({ src, alt, eager = false, ...rest }) {
+/* <img> with width/height from public/assets (no layout shift) and, for
+   images with smaller copies, srcset. sizes: how wide it is shown
+   (src/components/images.js). Lazy unless eager (the first screen). */
+export function Img({ src, alt, eager = false, sizes = '100vw', ...rest }) {
   const s = sizeOf(src)
   return (
     <img
+      {...responsive(src, sizes, !eager)}
       src={src}
       alt={alt}
       width={s?.[0]}
@@ -42,7 +44,7 @@ const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
    in a tile on the right, linking to the same place.
    cta: { label, href } or null. facts: [{ label, value, href? }] */
 export function CsHero({ meta, title, intro, cta, facts, image, imageAlt }) {
-  const tileImage = image && <Img src={image} alt={imageAlt} eager fetchPriority="high" />
+  const tileImage = image && <Img src={image} alt={imageAlt} eager fetchPriority="high" sizes="(min-width: 1440px) 540px, (min-width: 768px) 40vw, calc(100vw - 100px)" />
   return (
     <header className="cs-hero">
       <div className="container cs-hero__grid">
@@ -506,8 +508,18 @@ export function VideoCard({ src }) {
    it leaves. A play/pause button shows on hover (always while paused); clicking
    the screen opens a larger copy that continues from the same moment.
    With reduced motion nothing plays by itself: the first frame and a play button. */
-const reducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+/* prefers-reduced-motion, as React state: false at build time and during
+   hydration (so the prerendered HTML matches), then the browser's value */
+const REDUCE = '(prefers-reduced-motion: reduce)'
+const useReducedMotion = () => useSyncExternalStore(
+  onChange => {
+    const mq = window.matchMedia?.(REDUCE)
+    mq?.addEventListener('change', onChange)
+    return () => mq?.removeEventListener('change', onChange)
+  },
+  () => Boolean(window.matchMedia?.(REDUCE).matches),
+  () => false,
+)
 
 const PlayIcon = () => (
   <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l12 6-12 6V4z" fill="currentColor" /></svg>
@@ -524,7 +536,7 @@ const PauseIcon = () => (
 function PhonePlayer({ src, alt, poster, inView = false, startAt, onEnlarge }) {
   const t = useT()
   const ref = useRef(null)
-  const [still] = useState(reducedMotion)
+  const still = useReducedMotion()
   const [playing, setPlaying] = useState(false)
   const userPaused = useRef(false)  // a video the visitor paused stays paused
 

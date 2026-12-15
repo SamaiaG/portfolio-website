@@ -1,8 +1,12 @@
 /* Mobile splash (src/components/Splash.jsx). Transform and opacity only. */
 .splash {
+  display: none;  /* until <html> has .sg-splash (index.html, Splash.jsx) */
   position: fixed;
   inset: 0;
   z-index: 200;  /* above the header (50) and the skip link (100) */
+}
+html.sg-splash .splash {
+  display: block;
 }
 /* the background is its own layer so it can fade by opacity */
 .splash__bg {

@@ -18,7 +18,7 @@ export default {
       { label: 'Type', value: 'Self-initiated concept, not shipped' },
       { label: 'Output', value: 'Clickable prototype, 54 screens' },
     ],
-    image: { src: A + 'sbs-hero.png', alt: 'Side By Side screens on three phones' },
+    image: { src: A + 'sbs-hero.webp', alt: 'Side By Side screens on three phones' },
   },
   sections: [
     {
@@ -85,7 +85,7 @@ export default {
             '**Limits I set:** Sido always says it’s an AI, never gives medical or legal advice, and hands over to a person if you feel worse.',
           ],
           images: [
-            { src: A + 'meet-sido.png', alt: 'Meet Sido: intro screen and mood check-in leading to a next step', label: 'Meet Sido', fit: 'contain' },
+            { src: A + 'meet-sido.webp', alt: 'Meet Sido: intro screen and mood check-in leading to a next step', label: 'Meet Sido', fit: 'contain' },
           ],
         },
         {
@@ -103,7 +103,7 @@ export default {
             'The first version was dark navy and heavy. I kept the illustrations and the warm orange, moved to a warm white background, and gave colours jobs: terracotta for the main action, purple only for Sido, sage only for calm content.',
           ],
           images: [
-            { src: A + 'sbs-designsystem.png', alt: 'Side By Side design system: type, colours and components', label: 'Design system', fit: 'contain' },
+            { src: A + 'sbs-designsystem.webp', alt: 'Side By Side design system: type, colours and components', label: 'Design system', fit: 'contain' },
           ],
         },
       ],
@@ -134,32 +134,32 @@ export default {
       groups: [
         {
           tiles: [
-            { src: A + 'sbs1b.png', alt: 'Old welcome screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs1a.png', alt: 'New welcome screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs1b.webp', alt: 'Old welcome screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs1a.webp', alt: 'New welcome screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'First launch',
           text: 'Four tabs above the welcome became one line and one way in.',
         },
         {
           tiles: [
-            { src: A + 'sbs2b.png', alt: 'Old Explore screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs2a.png', alt: 'New Home screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs2b.webp', alt: 'Old Explore screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs2a.webp', alt: 'New Home screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Home',
           text: 'A long feed became one greeting, one question, one tip.',
         },
         {
           tiles: [
-            { src: A + 'sbs3b.png', alt: 'Old breathing screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs3a.png', alt: 'New breathing screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs3b.webp', alt: 'Old breathing screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs3a.webp', alt: 'New breathing screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Relief',
           text: 'The exercise now fills the screen. The choice happens before.',
         },
         {
           tiles: [
-            { src: A + 'sbs4b.png', alt: 'Old Connect screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs4a.png', alt: 'New Connect screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs4b.webp', alt: 'Old Connect screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs4a.webp', alt: 'New Connect screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Connect',
           text: 'One long screen became two clear paths: Community and Support.',
@@ -174,9 +174,9 @@ export default {
       id: 'process',
       title: 'Process, at a glance',
       images: [
-        { src: A + 'lofi1.png', alt: 'Lo-fi wireframes', label: 'Lo-fi wireframes' },
-        { src: A + 'sbs-lofi1.png', alt: 'Connect and Events flows', label: 'Connect and Events flows' },
-        { src: A + 'sbs-designsystem.png', alt: 'Design system', label: 'Design system' },
+        { src: A + 'lofi1.webp', alt: 'Lo-fi wireframes', label: 'Lo-fi wireframes' },
+        { src: A + 'sbs-lofi1.webp', alt: 'Connect and Events flows', label: 'Connect and Events flows' },
+        { src: A + 'sbs-designsystem.webp', alt: 'Design system', label: 'Design system' },
       ],
     },
     {

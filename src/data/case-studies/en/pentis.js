@@ -18,7 +18,7 @@ export default {
       { label: 'Timeline', value: '6 months, April 2026 to the 0.9 release' },
       { label: 'Tools', value: 'Figma, Python, Claude Code' },
     ],
-    image: { src: A + 'pentis-hero.png', alt: 'Pentis 0.9 main menu on a laptop with pentomino pieces around it' },
+    image: { src: A + 'pentis-hero.webp', alt: 'Pentis 0.9 main menu on a laptop with pentomino pieces around it' },
   },
   sections: [
     {
@@ -85,8 +85,8 @@ export default {
             text: 'Regulars now need one more step to change difficulty, because it lives in Options. In return, a newcomer sees four clear choices on the first screen.',
           },
           images: [
-            { src: A + 'start-before.png', alt: 'Main menu in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'start-after.png', alt: 'Main menu in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'start-before.webp', alt: 'Main menu in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'start-after.webp', alt: 'Main menu in 0.9', label: '0.9', fit: 'contain' },
           ],
           sitemap: { src: A + 'pentis-sitemap.webp', alt: 'Sitemap of Pentis 0.9: four actions on the main menu, with help and back keys on every screen' },
         },
@@ -97,7 +97,7 @@ export default {
             'Regulars can rebind every key, including three rotation keys.',
           ],
           images: [
-            { src: A + 'ns3.png', alt: 'Help screen with real point values and the player’s key bindings', label: 'Help screen', fit: 'contain' },
+            { src: A + 'ns3.webp', alt: 'Help screen with real point values and the player’s key bindings', label: 'Help screen', fit: 'contain' },
           ],
         },
         {
@@ -106,7 +106,7 @@ export default {
             'Players knew Pentis by its block-letter title, purple highlight and arcade font. I didn’t redesign that. I made it consistent: one type scale, one highlight style, one footer, one way back.',
           ],
           images: [
-            { src: A + 'design-kit.png', alt: 'Pentis design kit: type, highlight style and colours', label: 'Design kit', fit: 'contain' },
+            { src: A + 'design-kit.webp', alt: 'Pentis design kit: type, highlight style and colours', label: 'Design kit', fit: 'contain' },
           ],
         },
       ],
@@ -141,23 +141,23 @@ export default {
       groups: [
         {
           tiles: [
-            { src: A + 'options-before.png', alt: 'Options in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'options-after.png', alt: 'Options in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'options-before.webp', alt: 'Options in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'options-after.webp', alt: 'Options in 0.9', label: '0.9', fit: 'contain' },
           ],
           text: '**Options:** everything a player configures, in one place.',
         },
         {
           tiles: [
-            { src: A + 'game-before.png', alt: 'Game screen in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'game-after.png', alt: 'Game screen in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'game-before.webp', alt: 'Game screen in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'game-after.webp', alt: 'Game screen in 0.9', label: '0.9', fit: 'contain' },
           ],
           text: '**Game screen:** one typeface, clear labels.',
         },
         {
           heading: 'New screens that answer newcomers’ questions',
           tiles: [
-            { src: A + 'ns1.png', alt: 'Controls screen: every key can be rebound', label: 'Controls', fit: 'contain' },
-            { src: A + 'ns5.png', alt: 'Name already taken dialog', label: 'Name taken', fit: 'contain' },
+            { src: A + 'ns1.webp', alt: 'Controls screen: every key can be rebound', label: 'Controls', fit: 'contain' },
+            { src: A + 'ns5.webp', alt: 'Name already taken dialog', label: 'Name taken', fit: 'contain' },
           ],
           text: '**Controls:** every key can be rebound. **Name taken:** scores land under the right player. **Menu structure:** Help, Languages and About are new.',
         },

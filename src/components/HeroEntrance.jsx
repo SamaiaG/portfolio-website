@@ -9,6 +9,9 @@
 // While it plays, <html> has .sg-entrance; the illustration's cursor-follow
 // (public/assets/hero-girl/js/eyes.js) ignores the cursor until it's gone.
 // Shares the session key with the mobile splash (Splash.jsx).
+// The page's HTML is prerendered and shows before any JavaScript runs: a
+// script in index.html's <head> makes the same check and adds .sg-entrance
+// at once, so the entrance starts with the first paint.
 import { useLayoutEffect, useState } from 'react'
 import './hero-entrance.css'
 

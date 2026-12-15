@@ -18,7 +18,7 @@ export default {
       { label: 'Art', value: 'Eigenes Konzept, nicht veröffentlicht' },
       { label: 'Ergebnis', value: 'Klickbarer Prototyp, 54 Screens' },
     ],
-    image: { src: A + 'sbs-hero.png', alt: 'Screens von Side By Side auf drei Smartphones' },
+    image: { src: A + 'sbs-hero.webp', alt: 'Screens von Side By Side auf drei Smartphones' },
   },
   sections: [
     {
@@ -85,7 +85,7 @@ export default {
             '**Grenzen, die ich gesetzt habe:** Sido sagt immer, dass hier eine KI spricht, gibt nie medizinischen oder rechtlichen Rat und übergibt an einen Menschen, wenn es jemandem schlechter geht.',
           ],
           images: [
-            { src: A + 'meet-sido.png', alt: 'Meet Sido: Einführungsscreen und Stimmungs-Check-in, der zu einem nächsten Schritt führt', label: 'Meet Sido', fit: 'contain' },
+            { src: A + 'meet-sido.webp', alt: 'Meet Sido: Einführungsscreen und Stimmungs-Check-in, der zu einem nächsten Schritt führt', label: 'Meet Sido', fit: 'contain' },
           ],
         },
         {
@@ -103,7 +103,7 @@ export default {
             'Die erste Version war dunkelblau und schwer. Ich habe die Illustrationen und das warme Orange behalten, bin zu einem warmen weißen Hintergrund gewechselt und habe den Farben Aufgaben gegeben: Terrakotta für die Hauptaktion, Lila nur für Sido, Salbeigrün nur für beruhigende Inhalte.',
           ],
           images: [
-            { src: A + 'sbs-designsystem.png', alt: 'Designsystem von Side By Side: Schrift, Farben und Komponenten', label: 'Designsystem', fit: 'contain' },
+            { src: A + 'sbs-designsystem.webp', alt: 'Designsystem von Side By Side: Schrift, Farben und Komponenten', label: 'Designsystem', fit: 'contain' },
           ],
         },
       ],
@@ -134,32 +134,32 @@ export default {
       groups: [
         {
           tiles: [
-            { src: A + 'sbs1b.png', alt: 'Alter Willkommensscreen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs1a.png', alt: 'Neuer Willkommensscreen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs1b.webp', alt: 'Alter Willkommensscreen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs1a.webp', alt: 'Neuer Willkommensscreen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Erster Start',
           text: 'Aus vier Tabs über der Begrüßung wurden eine Zeile und ein klarer Einstieg.',
         },
         {
           tiles: [
-            { src: A + 'sbs2b.png', alt: 'Alter Explore-Screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs2a.png', alt: 'Neuer Home-Screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs2b.webp', alt: 'Alter Explore-Screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs2a.webp', alt: 'Neuer Home-Screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Home',
           text: 'Aus einem langen Feed wurden eine Begrüßung, eine Frage, ein Tipp.',
         },
         {
           tiles: [
-            { src: A + 'sbs3b.png', alt: 'Alter Atemübungs-Screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs3a.png', alt: 'Neuer Atemübungs-Screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs3b.webp', alt: 'Alter Atemübungs-Screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs3a.webp', alt: 'Neuer Atemübungs-Screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Relief',
           text: 'Die Übung füllt jetzt den ganzen Screen. Die Auswahl passiert vorher.',
         },
         {
           tiles: [
-            { src: A + 'sbs4b.png', alt: 'Alter Connect-Screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs4a.png', alt: 'Neuer Connect-Screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs4b.webp', alt: 'Alter Connect-Screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs4a.webp', alt: 'Neuer Connect-Screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Connect',
           text: 'Aus einem langen Screen wurden zwei klare Wege: Community und Support.',
@@ -174,9 +174,9 @@ export default {
       id: 'process',
       title: 'Der Prozess auf einen Blick',
       images: [
-        { src: A + 'lofi1.png', alt: 'Lo-Fi-Wireframes', label: 'Lo-Fi-Wireframes' },
-        { src: A + 'sbs-lofi1.png', alt: 'Abläufe für Connect und Events', label: 'Abläufe für Connect und Events' },
-        { src: A + 'sbs-designsystem.png', alt: 'Designsystem', label: 'Designsystem' },
+        { src: A + 'lofi1.webp', alt: 'Lo-Fi-Wireframes', label: 'Lo-Fi-Wireframes' },
+        { src: A + 'sbs-lofi1.webp', alt: 'Abläufe für Connect und Events', label: 'Abläufe für Connect und Events' },
+        { src: A + 'sbs-designsystem.webp', alt: 'Designsystem', label: 'Designsystem' },
       ],
     },
     {

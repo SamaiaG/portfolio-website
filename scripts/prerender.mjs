@@ -1,8 +1,10 @@
-/* Runs after `vite build` (postbuild).
-   The site is a single-page app on GitHub Pages, so every route used to get the same
-   index.html. LinkedIn, WhatsApp and Slack don't run JavaScript, so they would show the
-   home page preview for every link. This writes one static HTML file per route with the
-   right <title>, description, canonical and social tags already in it:
+/* Runs after `npm run build` (postbuild), which makes the site (dist/) and a
+   server copy of it (dist-ssr/, src/entry-server.jsx).
+   Writes one static HTML file per route, both languages, with the whole page
+   in it: the right <title>, description, canonical and social tags (LinkedIn,
+   WhatsApp and Slack don't run JavaScript), and the page itself (headings,
+   text, links), so it's there before any JavaScript runs. In the browser,
+   React takes over that HTML (hydration, src/main.jsx):
      /work                   -> dist/work.html (and dist/work/index.html, see below)
      /work/pentis            -> dist/work/pentis.html
      /de/work/pentis         -> dist/de/work/pentis.html
@@ -16,6 +18,7 @@ import { dirname, join } from 'node:path'
 import { execSync } from 'node:child_process'
 import { seoFor, allRoutes, SITE_URL, LEGACY_ROUTES, workPath } from '../src/seo/pages.js'
 import { LANGS, OG_LOCALES, langOfPath, stripLang } from '../src/i18n/languages.js'
+import { render as renderPage } from '../dist-ssr/entry-server.js'
 
 const root = new URL('..', import.meta.url).pathname
 const dist = join(root, 'dist')
@@ -34,12 +37,16 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 // Replace the content/href of one existing tag; fail loudly if index.html lost it
 function setAttr(html, tagMatch, attr, value) {
   const re = new RegExp(`(<(?:meta|link)[^>]*${tagMatch}[^>]*\\s${attr}=")[^"]*(")`)
-  if (!re.test(html)) throw new Error(`prerender-head: no tag matching ${tagMatch} in index.html`)
+  if (!re.test(html)) throw new Error(`prerender: no tag matching ${tagMatch} in index.html`)
   return html.replace(re, `$1${esc(value)}$2`)
 }
 
-function render(s) {
+// the page's head (s: its tags from seoFor) and body (the app at that route)
+function render(s, route) {
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(s.title)}</title>`)
+  if (!html.includes('<div id="root"></div>')) throw new Error('prerender: no empty <div id="root"> in index.html')
+  // data-route: src/main.jsx hydrates only when it matches the address
+  html = html.replace('<div id="root"></div>', () => `<div id="root" data-route="${esc(route)}">${renderPage(route)}</div>`)
   const tags = [
     ['name="description"', 'content', s.description],
     ['rel="canonical"', 'href', s.url],
@@ -90,7 +97,7 @@ const routes = allRoutes(projects)
 const urls = []
 for (const route of routes) {
   const s = seoFor(route, content, imageSizes)
-  const html = render(s)
+  const html = render(s, route)
   const file = route === '/' ? join(dist, 'index.html') : join(dist, `${route.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
@@ -116,7 +123,7 @@ for (const route of routes) {
 // /de/<page>). If GitHub Pages treats one as the folder, it serves its
 // index.html: make that the page too.
 for (const route of ['/work', '/de', '/de/work']) {
-  writeFileSync(join(dist, route.slice(1), 'index.html'), render(seoFor(route, content, imageSizes)))
+  writeFileSync(join(dist, route.slice(1), 'index.html'), render(seoFor(route, content, imageSizes), route))
 }
 
 // Old addresses: a tiny page that forwards straight away (keeping #section)
@@ -150,4 +157,4 @@ for (const [from, path] of REDIRECTS) {
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`)
 
-console.log(`prerender-head: ${routes.length} pages + sitemap.xml + ${REDIRECTS.length} redirects (${SITE_URL})`)
+console.log(`prerender: ${routes.length} pages + sitemap.xml + ${REDIRECTS.length} redirects (${SITE_URL})`)

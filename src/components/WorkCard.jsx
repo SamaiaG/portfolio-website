@@ -6,13 +6,19 @@
 // exists (status "live"): archived and upcoming projects show the same card
 // without a link, so no card leads to "Page not found".
 import LangLink from '../i18n/LangLink'
-import imageSizes from '../data/image-sizes.json'
+import { sizeOf, responsive } from './images'
 import MetaParts from './MetaParts'
 import './work-card.css'
 
-export default function WorkCard({ project, headingLevel = 3 }) {
+// how wide the card image is shown (the Work grid, Home, and the wider
+// "next project" card under a case study)
+const CARD_SIZES = '(min-width: 1024px) 400px, (min-width: 768px) 80vw, calc(100vw - 100px)'
+
+/* first: the first card on the Work page, on the first screen: loaded
+   straight away, before other images */
+export default function WorkCard({ project, headingLevel = 3, first = false }) {
   const { id, title, homeTitle, homeMeta, homeSummary, cardImage, cardImageAlt, status } = project
-  const [w, h] = imageSizes[cardImage] ?? []
+  const [w, h] = sizeOf(cardImage) ?? []
   const Heading = `h${headingLevel}`
   const live = status === 'live'
   // ["Volunteer client", "Website", "2026"] → two tags, without the year
@@ -21,7 +27,16 @@ export default function WorkCard({ project, headingLevel = 3 }) {
   const content = (
     <>
       <div className="work-card__image card-link__image">
-        <img src={cardImage} alt={cardImageAlt ?? ''} width={w} height={h} loading="lazy" />
+        <img
+          {...responsive(cardImage, CARD_SIZES, !first)}
+          src={cardImage}
+          alt={cardImageAlt ?? ''}
+          width={w}
+          height={h}
+          loading={first ? 'eager' : 'lazy'}
+          fetchPriority={first ? 'high' : undefined}
+          decoding="async"
+        />
       </div>
       <div className="work-card__body">
         {tags.length > 0 && (

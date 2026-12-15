@@ -71,8 +71,14 @@
   pointer-events: none;
   translate: -50% -50%;
   scale: var(--room-scale, 1);
-  transition: scale var(--dur-card-image) var(--ease-out);
   color-scheme: light;
+  /* hidden until Explorations.jsx has worked out its scale (the page's HTML
+     is prerendered, so it would first show at scale 1) */
+  opacity: 0;
+}
+.xp-room__view.is-ready .xp-room__frame {
+  opacity: 1;
+  transition: scale var(--dur-card-image) var(--ease-out), opacity 200ms var(--ease-out);
 }
 @media (hover: hover) {
   .xp-room:has(.xp-room__link:hover) .xp-room__frame {

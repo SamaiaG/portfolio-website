@@ -28,7 +28,7 @@ export default function Work() {
 
           {/* h2 titles: straight under the page's h1 */}
           <ul className="work-list hero-enter hero-enter--image" aria-label={t('work.ariaList')}>
-            {projects.map(p => <WorkCard key={p.id} project={p} headingLevel={2} />)}
+            {projects.map((p, i) => <WorkCard key={p.id} project={p} headingLevel={2} first={i === 0} />)}
           </ul>
         </div>
       </main>

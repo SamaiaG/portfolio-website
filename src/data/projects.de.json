@@ -10,7 +10,7 @@
       "2026"
     ],
     "homeSummary": "Eine neue Website für ein Tierheim in Hürth, die die Adoption auf jedem Gerät leicht verständlich macht. Umgesetzt in Webflow und live.",
-    "cardImage": "/assets/TierheimHelenenhof/th-hero.png",
+    "cardImage": "/assets/TierheimHelenenhof/th-hero.webp",
     "cardImageAlt": "Die neue Website des Tierheims Helenenhof auf einem Laptop und zwei Smartphones",
     "shortDescription": "Ein Relaunch der Website eines Tierheims, der es auf jedem Gerät leichter macht, ein Tier zu finden, die Adoption zu verstehen und mitzuhelfen.",
     "heroImage": "/assets/TierheimHelenenhof/cardImageth.webp",
@@ -27,7 +27,7 @@
       "2026"
     ],
     "homeSummary": "Ein Pentomino-Puzzlespiel, das für Neulinge leichter zu lernen ist. Version 0.9 ist das erste öffentliche Release für macOS und Windows.",
-    "cardImage": "/assets/Pentis/pentis-hero.png",
+    "cardImage": "/assets/Pentis/pentis-hero.webp",
     "cardImageAlt": "Das Startmenü von Pentis auf einem Laptop, umgeben von Pentomino-Steinen",
     "shortDescription": "Ein Puzzlespiel mit fallenden Blöcken aus fünf Teilen. Ich habe es für Neulinge leicht erlernbar gemacht, ohne es für die Stammspieler zu verändern.",
     "heroImage": null,
@@ -44,10 +44,10 @@
       "2026"
     ],
     "homeSummary": "Eine App, die Zugewanderten hilft, in einem neuen Land anzukommen. Ein Prototyp mit 54 Screens, getestet mit 5 Menschen, die im Ausland gelebt haben.",
-    "cardImage": "/assets/SideBySideRedesign/sbs-hero.png",
+    "cardImage": "/assets/SideBySideRedesign/sbs-hero.webp",
     "cardImageAlt": "Drei Screens der App Side By Side auf Smartphones",
     "shortDescription": "Eine mobile App, die Zugewanderten hilft, in einem neuen Land anzukommen, mit Tools für das emotionale Wohlbefinden, Community und praktischen Infos. Das ist die zweite Runde: Ich habe die App früh in meiner UX-Ausbildung gestaltet und sie jetzt mit Recherche hinter jeder Entscheidung neu aufgebaut.",
-    "heroImage": "/assets/SideBySideRedesign/sbs-hero.png",
+    "heroImage": "/assets/SideBySideRedesign/sbs-hero.webp",
     "resultVideos": [
       {
         "src": "/assets/SideBySideRedesign/flow1.mp4",
@@ -84,7 +84,7 @@
       "E-Commerce-Website"
     ],
     "homeSummary": "Ein Mobile-first Onlineshop für Menschen mit Zahnspange oder Alignern in Deutschland, auch für alle, die im Ausland behandelt werden und hier keine Kieferorthopädin haben.",
-    "cardImage": "/assets/BraceKit/bracekit-cover.png",
+    "cardImage": "/assets/BraceKit/bracekit-cover.webp",
     "cardImageAlt": "BraceKit-Logo mit dem Satz: One trusted place for orthodontic care supplies, with guidance, not guesswork",
     "shortDescription": "Mobile-first Onlineshop für Menschen mit Zahnspange oder Alignern in Deutschland, auch für alle, die im Ausland behandelt werden und hier niemanden fragen können."
   }

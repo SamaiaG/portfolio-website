@@ -38,14 +38,27 @@ export function Rich({ text }) {
    The tile is a button that opens the lightbox on the block's images
    (group), at this one (index). The pill sits beside the button, so the
    button's name is just "Enlarge: <alt text>". */
+/* How wide each kind of tile is shown (measured at 360–1920px), for the
+   browsers that don't work out sizes="auto" themselves */
+const TILE_SIZES = {
+  'dl-tile--hero': '(min-width: 1440px) 540px, (min-width: 768px) 42vw, calc(100vw - 100px)',
+  'dl-tile--decision': '(min-width: 1440px) 540px, (min-width: 768px) 42vw, calc(100vw - 100px)',
+  'dl-tile--pair': '(min-width: 1440px) 544px, (min-width: 768px) 42vw, calc(100vw - 100px)',
+  'dl-tile--shot': '(min-width: 1440px) 592px, (min-width: 768px) 45vw, calc(100vw - 55px)',
+  'dl-tile--compare': '(min-width: 1440px) 487px, (min-width: 768px) 37vw, 70vw',
+  'dl-tile--process': '(min-width: 1440px) 341px, (min-width: 1024px) 24vw, (min-width: 768px) 36vw, calc(100vw - 100px)',
+  phone: '(min-width: 1440px) 270px, (min-width: 1024px) 20vw, (min-width: 768px) 40vw, 37vw',
+}
+
 function Tile({ src, alt, label, fit = 'cover', kind, className = '', group, index = 0, eager = false, zoom = true }) {
   const t = useT()
   const { open } = useLightbox()
   const mode = kind === 'phone' ? 'phone' : fit
   const items = group ?? [{ src, alt }]
+  const sizes = (kind === 'phone' && TILE_SIZES.phone) || TILE_SIZES[className] || '(min-width: 1440px) 592px, (min-width: 768px) 45vw, 100vw'
   const img = eager
-    ? <Img src={src} alt={alt} eager fetchPriority="high" />
-    : <Img src={src} alt={alt} />
+    ? <Img src={src} alt={alt} eager fetchPriority="high" sizes={sizes} />
+    : <Img src={src} alt={alt} sizes={sizes} />
   return (
     <figure className={`dl-tile dl-tile--${mode} ${className}`}>
       {zoom ? (
@@ -274,7 +287,7 @@ function Sitemap({ src, alt }) {
         aria-label={t('caseStudy.enlarge', { alt })}
         onClick={e => open([{ src, alt, wide: true }], 0, e.currentTarget)}
       >
-        <Img src={src} alt={alt} />
+        <Img src={src} alt={alt} sizes="(min-width: 1440px) 1198px, calc(100vw - 55px)" />
       </button>
     </figure>
   )

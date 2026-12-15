@@ -1,13 +1,17 @@
 // Reads the pixel size of every image in public/assets and writes
-// src/data/image-sizes.json ({ "/assets/…/file.png": [width, height] }).
+// src/data/image-sizes.json ({ "/assets/…/file.webp": [width, height] }).
 // Images then get width/height attributes, so the page doesn't jump while
-// they load. Runs automatically before `npm run dev` and `npm run build`.
+// they load. The smaller srcset copies (file-800w.webp, made by
+// scripts/optimize-images.mjs) go to src/data/image-variants.json instead
+// ({ "/assets/…/file.webp": [480, 800] }).
+// Runs automatically before `npm run dev` and `npm run build`.
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import { join, relative, extname } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const PUBLIC = join(ROOT, 'public')
 const OUT = join(ROOT, 'src/data/image-sizes.json')
+const OUT_VARIANTS = join(ROOT, 'src/data/image-variants.json')
 
 function size(buf, ext) {
   // AVIF (sometimes saved with another extension): width/height in the 'ispe' box
@@ -44,16 +48,23 @@ function size(buf, ext) {
 }
 
 const sizes = {}
+const variants = {}
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name)
     if (statSync(path).isDirectory()) { walk(path); continue }
     const ext = extname(name).toLowerCase()
     if (!['.png', '.jpg', '.jpeg', '.webp', '.avif'].includes(ext)) continue
+    const url = '/' + relative(PUBLIC, path).split('\\').join('/')
+    const variant = url.match(/^(.*)-(\d+)w\.webp$/)
+    if (variant) { (variants[variant[1] + '.webp'] ??= []).push(Number(variant[2])); continue }
     const s = size(readFileSync(path), ext)
-    if (s) sizes['/' + relative(PUBLIC, path).split('\\').join('/')] = s
+    if (s) sizes[url] = s
   }
 }
 walk(join(PUBLIC, 'assets'))
-writeFileSync(OUT, JSON.stringify(sizes, null, 0).replace(/],/g, '],\n') + '\n')
-console.log(`image-sizes: ${Object.keys(sizes).length} images`)
+const sorted = obj => Object.fromEntries(Object.keys(obj).sort().map(k => [k, obj[k]]))
+for (const list of Object.values(variants)) list.sort((a, b) => a - b)
+writeFileSync(OUT, JSON.stringify(sorted(sizes), null, 0).replace(/],/g, '],\n') + '\n')
+writeFileSync(OUT_VARIANTS, JSON.stringify(sorted(variants), null, 0).replace(/],/g, '],\n') + '\n')
+console.log(`image-sizes: ${Object.keys(sizes).length} images, ${Object.keys(variants).length} with srcset copies`)

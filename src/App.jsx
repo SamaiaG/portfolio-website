@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { useT, useProjects } from './i18n'
 
@@ -87,9 +87,12 @@ const PAGES = [
   ['contact', <Contact />],
 ]
 
+/* The whole site, without its router: src/main.jsx puts it in a
+   BrowserRouter, src/entry-server.jsx (the build's prerender) in a
+   StaticRouter for each address. */
 export default function App() {
   return (
-    <BrowserRouter>
+    <>
       <MainSkipLink />
       <ScrollToTop />
       <Seo />
@@ -113,6 +116,6 @@ export default function App() {
         <Route path="/datenschutz" element={<MovedTo to="/de/datenschutz" />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
-    </BrowserRouter>
+    </>
   )
 }

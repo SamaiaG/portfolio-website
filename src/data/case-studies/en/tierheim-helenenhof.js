@@ -16,7 +16,7 @@ export default {
       { label: 'Timeline', value: '6 months, live since August 2026' },
       { label: 'Team', value: 'Just me, with the shelter’s staff as reviewers' },
     ],
-    image: { src: A + 'th-hero.png', alt: 'The new Tierheim Helenenhof website on a laptop and a phone' },
+    image: { src: A + 'th-hero.webp', alt: 'The new Tierheim Helenenhof website on a laptop and a phone' },
   },
   sections: [
     {
@@ -101,8 +101,8 @@ export default {
             'My first design used a warm orange, and the shelter approved it. After testing, they asked for their own green so people would recognise the shelter. I lost some of the harmony of my first palette, but kept the warmth: the soft background, the rounded shapes and the overall atmosphere stayed. Two more changes came with the green: a shorter navbar, with Karriere moved out of the main menu, and a floating contact button, so people can call or write from any page.',
           ],
           images: [
-            { src: A + 'tierheimV1.png', alt: 'First direction in orange', label: 'First version, orange', fit: 'contain' },
-            { src: A + 'tierheimV2.png', alt: 'Final direction in the shelter’s green', label: 'Shipped, green', fit: 'contain' },
+            { src: A + 'tierheimV1.webp', alt: 'First direction in orange', label: 'First version, orange', fit: 'contain' },
+            { src: A + 'tierheimV2.webp', alt: 'Final direction in the shelter’s green', label: 'Shipped, green', fit: 'contain' },
           ],
           imagesBelow: true,
         },
@@ -149,9 +149,9 @@ export default {
           title: 'Home page',
           summary: 'The adoption call to action and the animals now appear on the first screen.',
           tiles: [
-            { src: A + 'Home-old.png', alt: 'Old home page: two navigation bars, three columns of news and notes', label: 'Before' },
-            { src: A + 'Home-new.png', alt: 'New home page: one navigation, a welcome, two actions and the animals', label: 'After' },
-            { src: A + 'Home-new-mobile.png', alt: 'New home page on a phone', label: 'Phone' },
+            { src: A + 'Home-old.webp', alt: 'Old home page: two navigation bars, three columns of news and notes', label: 'Before' },
+            { src: A + 'Home-new.webp', alt: 'New home page: one navigation, a welcome, two actions and the animals', label: 'After' },
+            { src: A + 'Home-new-mobile.webp', alt: 'New home page on a phone', label: 'Phone' },
           ],
           changes: [
             'Two navigation bars with 14 items became one short navbar and a search.',
@@ -163,9 +163,9 @@ export default {
           title: 'Animals looking for a home',
           summary: 'From reading through stories to scanning faces.',
           tiles: [
-            { src: A + 'Petstoadopt-old.png', alt: 'Old animals page: a long text list, one animal after another', label: 'Before' },
-            { src: A + 'Petstoadopt-new.png', alt: 'New animals page: a photo grid with filters', label: 'After' },
-            { src: A + 'Petstoadopt-new-mobile.png', alt: 'New animals page on a phone', label: 'Phone' },
+            { src: A + 'Petstoadopt-old.webp', alt: 'Old animals page: a long text list, one animal after another', label: 'Before' },
+            { src: A + 'Petstoadopt-new.webp', alt: 'New animals page: a photo grid with filters', label: 'After' },
+            { src: A + 'Petstoadopt-new-mobile.webp', alt: 'New animals page on a phone', label: 'Phone' },
           ],
           changes: [
             'A long text list became a grid of photos.',
@@ -177,9 +177,9 @@ export default {
           title: 'Pet profile',
           summary: 'Everything you need to decide, then one step to apply.',
           tiles: [
-            { src: A + 'petprofile-old.png', alt: 'Old pet profile: a long story with large photos stacked in between', label: 'Before' },
-            { src: A + 'Petprofile-new.png', alt: 'New pet profile: photo, gallery, key facts as icons and the adoption form', label: 'After' },
-            { src: A + 'Petprofile-new-mobile.png', alt: 'New pet profile on a phone', label: 'Phone' },
+            { src: A + 'petprofile-old.webp', alt: 'Old pet profile: a long story with large photos stacked in between', label: 'Before' },
+            { src: A + 'Petprofile-new.webp', alt: 'New pet profile: photo, gallery, key facts as icons and the adoption form', label: 'After' },
+            { src: A + 'Petprofile-new-mobile.webp', alt: 'New pet profile on a phone', label: 'Phone' },
           ],
           changes: [
             'One main photo with a small gallery.',
@@ -195,7 +195,7 @@ export default {
       title: 'Process, at a glance',
       images: [
         { src: A + 'sketch1.webp', alt: 'Paper sketch of the home page', label: 'Paper sketch' },
-        { src: A + 'tierheim-lofi1.png', alt: 'Lo-fi wireframes', label: 'Lo-fi wireframes' },
+        { src: A + 'tierheim-lofi1.webp', alt: 'Lo-fi wireframes', label: 'Lo-fi wireframes' },
         { src: A + 'moodboardt.webp', alt: 'Moodboard', label: 'Moodboard' },
         { src: A + 'designsystemt.webp', alt: 'UI kit', label: 'UI kit' },
       ],
