@@ -1,0 +1,14 @@
+/* 404 page (PageNotFound.jsx): the quick links under the buttons */
+.nf-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-decoration: none;
+}
+.nf-quick-link .link-arrow {
+  font-size: 14px;
+}

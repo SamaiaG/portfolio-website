@@ -44,6 +44,26 @@
   list-style: none;
 }
 
+/* Desktop: a card alone in the last row (now BraceKit, "Coming soon") runs
+   the full width, image left at one column's width (in line with the cards
+   above), text right. Tablets and phones: the normal card. */
+@media (min-width: 1024px) {
+  .work-list > .work-grid__item:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+  .work-list > .work-grid__item:last-child:nth-child(3n + 1) .work-card {
+    flex-direction: row;
+  }
+  .work-list > .work-grid__item:last-child:nth-child(3n + 1) .work-card__image {
+    flex: 0 0 calc((100% - 2 * var(--grid-gap)) / 3);
+  }
+  .work-list > .work-grid__item:last-child:nth-child(3n + 1) .work-card__body {
+    justify-content: center;
+    max-width: 640px;
+    padding: var(--space-40);
+  }
+}
+
 @media (max-width: 1023px) {
   .work-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

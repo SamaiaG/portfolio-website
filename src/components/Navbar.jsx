@@ -36,7 +36,7 @@ function LangSwitch({ onNavigate }) {
   const { lang, to } = useSwitchTarget()
   return (
     <Link to={to} className="nav__lang-option" lang={lang} hrefLang={lang} onClick={onNavigate}>
-      <span aria-hidden="true">{LANG_NAMES[lang].short}</span>
+      <span className="link-underline" aria-hidden="true">{LANG_NAMES[lang].short}</span>
       <span className="sr-only">{LANG_NAMES[lang].name}</span>
     </Link>
   )

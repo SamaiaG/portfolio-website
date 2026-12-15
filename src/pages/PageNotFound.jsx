@@ -3,6 +3,7 @@ import LangLink from '../i18n/LangLink'
 import Navbar from '../components/Navbar'
 import CompactFooter from '../components/CompactFooter'
 import Button from '../components/Button'
+import './not-found.css'
 
 const textStyle = {
   fontFamily: 'var(--font-heading)',
@@ -14,30 +15,13 @@ const mutedStyle = {
   color: 'var(--color-text-muted)',
 }
 
+/* "→ Projects": the underline draws in under the label and the arrow
+   nudges right on hover (.link-underline, .link-arrow in src/index.css) */
 function QuickLink({ href, label }) {
-  const shared = {
-    ...mutedStyle,
-    fontSize: '15px',
-    textDecoration: 'none',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    transition: 'opacity 0.2s',
-    cursor: 'pointer',
-    background: 'none',
-    border: 'none',
-    padding: 0,
-  }
-
   return (
-    <LangLink
-      to={href}
-      style={shared}
-      onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-      onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-    >
-      <span style={{ fontSize: '14px' }}>→</span>
-      {label}
+    <LangLink to={href} className="nf-quick-link">
+      <span className="link-arrow" aria-hidden="true">→</span>
+      <span className="link-underline">{label}</span>
     </LangLink>
   )
 }
