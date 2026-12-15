@@ -1,17 +1,14 @@
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
-import { useLang, useT, useProjects } from './i18n'
+import { useT, useProjects } from './i18n'
 
 /* New page: start at the top, or at #section when the link has one
    (e.g. the room's shelf links to /about#skills).
    After a link to another page (not on the first load), focus moves to the
    new page's <main>, so keyboard users continue there and screen readers
-   start reading the new page.
-   Switching language counts as a new page too (on Impressum and Datenschutz
-   only the language changes, not the address). */
+   start reading the new page. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
-  const lang = useLang()
   const firstLoad = useRef(true)
   useEffect(() => {
     const isFirst = firstLoad.current
@@ -31,7 +28,7 @@ function ScrollToTop() {
       else window.scrollTo(0, 0)
     })
     return () => cancelAnimationFrame(frame)
-  }, [pathname, hash, lang])
+  }, [pathname, hash])
   return null
 }
 import Home from './pages/Home'
@@ -65,6 +62,13 @@ function LegacyProjectRoute() {
   return <Navigate to={workPath(slug) + search + hash} replace />
 }
 
+/* The legal pages used to live at /impressum and /datenschutz (German only):
+   old links go to the German pages, #section included */
+function MovedTo({ to }) {
+  const { search, hash } = useLocation()
+  return <Navigate to={to + search + hash} replace />
+}
+
 function MainSkipLink() {
   const t = useT()
   return <SkipLink to="main">{t('common.skipToContent')}</SkipLink>
@@ -92,17 +96,21 @@ export default function App() {
       <PageViews />
       <Routes>
         {PAGES.map(([path, page]) => <Route key={path} path={`/${path}`} element={page} />)}
+        {/* legal pages: the German ones have their own names (DE_SLUGS in src/i18n/languages.js) */}
+        <Route path="/legal-notice" element={<Impressum />} />
+        <Route path="/privacy" element={<Datenschutz />} />
         <Route path="/de">
           {PAGES.map(([path, page]) => path
             ? <Route key={path} path={path} element={page} />
             : <Route key="index" index element={page} />)}
+          <Route path="impressum" element={<Impressum />} />
+          <Route path="datenschutz" element={<Datenschutz />} />
           {/* unknown /de/... addresses: the 404 page in German */}
           <Route path="*" element={<PageNotFound />} />
         </Route>
         <Route path="/collection/:slug" element={<LegacyProjectRoute />} />
-        {/* one address for both languages (they're German already) */}
-        <Route path="/datenschutz" element={<Datenschutz />} />
-        <Route path="/impressum" element={<Impressum />} />
+        <Route path="/impressum" element={<MovedTo to="/de/impressum" />} />
+        <Route path="/datenschutz" element={<MovedTo to="/de/datenschutz" />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </BrowserRouter>

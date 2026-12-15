@@ -159,7 +159,7 @@ export default function Contact() {
               <FormField label={t('contact.labelMessage')} name="message" multiline value={form.Message} onChange={set('Message')} error={errors.Message} fieldRef={messageRef} />
 
               <p className="contact-consent">
-                {t('contact.consentBefore')}<LangLink to="/datenschutz">{t('contact.consentLink')}</LangLink>{t('contact.consentAfter')}
+                {t('contact.consentBefore')}<LangLink to="/privacy">{t('contact.consentLink')}</LangLink>{t('contact.consentAfter')}
               </p>
 
               {/* role="alert": read out as soon as it appears */}

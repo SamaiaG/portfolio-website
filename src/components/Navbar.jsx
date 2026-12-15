@@ -33,9 +33,9 @@ function NavLinks({ onNavigate, className = 'text-link nav__link' }) {
    /de/work/pentis). Shows "DE" or "EN"; its name is the language's own
    ("Deutsch", "English"), read in that language (lang). */
 function LangSwitch({ onNavigate }) {
-  const { lang, to, state } = useSwitchTarget()
+  const { lang, to } = useSwitchTarget()
   return (
-    <Link to={to} state={state} className="nav__lang-option" lang={lang} hrefLang={lang} onClick={onNavigate}>
+    <Link to={to} className="nav__lang-option" lang={lang} hrefLang={lang} onClick={onNavigate}>
       <span aria-hidden="true">{LANG_NAMES[lang].short}</span>
       <span className="sr-only">{LANG_NAMES[lang].name}</span>
     </Link>

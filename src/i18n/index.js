@@ -1,8 +1,6 @@
 /* Text and content for the current language.
 
-   - useLang(): "en" or "de", from the URL (German under /de). On the shared
-     pages (Impressum, Datenschutz) it is the language the visitor came from
-     (passed along by LangLink), English when opened directly.
+   - useLang(): "en" or "de", from the URL (German under /de).
    - useT(): t(key, vars) returns the text for the current language from
      src/i18n/<lang>.json, e.g. t('nav.work') or t('caseStudy.decision',
      { number: 2 }) for "Decision {number}". A key that points at a list or
@@ -24,7 +22,7 @@ import de from './de.json'
 import projectsEn from '../data/projects.en.json'
 import projectsDe from '../data/projects.de.json'
 import caseStudies from '../data/case-studies'
-import { LANGS, DEFAULT_LANG, langOfPath, stripLang, localePath, isSharedPath } from './languages'
+import { LANGS, DEFAULT_LANG, langOfPath, stripLang, localePath } from './languages'
 
 export const DICTS = { en, de }
 export const PROJECTS = { en: projectsEn, de: projectsDe }
@@ -48,9 +46,7 @@ export function translator(lang) {
 const T = Object.fromEntries(LANGS.map(l => [l, translator(l)]))
 
 export function useLang() {
-  const { pathname, state } = useLocation()
-  if (isSharedPath(pathname)) return LANGS.includes(state?.lang) ? state.lang : DEFAULT_LANG
-  return langOfPath(pathname)
+  return langOfPath(useLocation().pathname)
 }
 
 export function useT() {
@@ -62,13 +58,12 @@ export function useLocalePath() {
   return useCallback(to => localePath(to, lang), [lang])
 }
 
-/* The same page in the other language: { lang, to, state } for a <Link>.
-   On a shared page the address stays and only the language changes. */
+/* The same page in the other language: { lang, to } for a <Link>
+   (/privacy ↔ /de/datenschutz, /work ↔ /de/work) */
 export function useSwitchTarget() {
   const { pathname } = useLocation()
-  const lang = useLang() === 'de' ? 'en' : 'de'
-  if (isSharedPath(pathname)) return { lang, to: pathname, state: { lang } }
-  return { lang, to: localePath(stripLang(pathname), lang), state: undefined }
+  const lang = langOfPath(pathname) === 'de' ? 'en' : 'de'
+  return { lang, to: localePath(stripLang(pathname), lang) }
 }
 
 export function useProjects() {

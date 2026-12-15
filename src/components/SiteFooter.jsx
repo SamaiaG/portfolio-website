@@ -48,7 +48,7 @@ export default function SiteFooter() {
               <li><a className="text-link" href={links.cv} target="_blank" rel="noopener" data-goatcounter-click="cv-footer-link">{t('footer.cv')}{newTab}</a></li>
               <li>
                 {/* this page in the other language ("Deutsch" / "English") */}
-                <Link className="text-link" to={other.to} state={other.state} lang={other.lang} hrefLang={other.lang}>
+                <Link className="text-link" to={other.to} lang={other.lang} hrefLang={other.lang}>
                   {LANG_NAMES[other.lang].name}
                 </Link>
               </li>
@@ -58,8 +58,8 @@ export default function SiteFooter() {
         <div className="site-footer__row site-footer__row--legal">
           <p className="site-footer__copy">{t('footer.copyright')}</p>
           <ul className="site-footer__legal" aria-label={t('footer.ariaLegal')}>
-            <li><LangLink className="text-link" to="/impressum" lang="de">{t('footer.impressum')}</LangLink></li>
-            <li><LangLink className="text-link" to="/datenschutz">{t('footer.privacy')}</LangLink></li>
+            <li><LangLink className="text-link" to="/legal-notice">{t('footer.impressum')}</LangLink></li>
+            <li><LangLink className="text-link" to="/privacy">{t('footer.privacy')}</LangLink></li>
           </ul>
         </div>
       </footer>

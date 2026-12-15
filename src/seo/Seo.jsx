@@ -32,7 +32,6 @@ function replaceTags(selector, items, make) {
    The same values are written into static HTML at build time (scripts/prerender-head.mjs). */
 export default function Seo() {
   const { pathname } = useLocation()
-  // the page's language (on Impressum / Datenschutz: the navbar's and footer's)
   const lang = useLang()
 
   useEffect(() => {

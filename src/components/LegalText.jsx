@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom'
 import { SITE_URL } from '../seo/pages'
+import { useT } from '../i18n'
 import './legal-text.css'
 
-/* Renders the legal texts in src/content/*.md (Datenschutz, Impressum).
+/* Renders the legal texts in src/content/*.md (privacy policy and legal
+   notice, English and German).
    A small subset of Markdown, so the texts can be edited without touching
    layout code:
      # / ## / ### headings (## gets an id for the table of contents)
      "- " list items, blank line = new paragraph, line break inside a paragraph = <br>
      **bold**, [text](url), bare https:// URLs and e-mail addresses become links
-   External links open in a new tab; links to this site stay in the app.
-   The texts are German: the page wraps them in lang="de". */
+   External links open in a new tab; links to this site stay in the app. */
 
 // "Webanalyse mit GoatCounter" -> "webanalyse-mit-goatcounter"
 const slugify = text => text.toLowerCase()
@@ -17,12 +18,13 @@ const slugify = text => text.toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 function TextLink({ href, children }) {
+  const t = useT()
   if (href.startsWith('#') || href.startsWith('mailto:')) return <a href={href}>{children}</a>
   const internal = href.startsWith('/') ? href : href.startsWith(SITE_URL) ? href.slice(SITE_URL.length) || '/' : null
   if (internal) return <Link to={internal}>{children}</Link>
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}<span className="sr-only"> (öffnet in einem neuen Tab)</span>
+      {children}<span className="sr-only">{t('common.newTab')}</span>
     </a>
   )
 }

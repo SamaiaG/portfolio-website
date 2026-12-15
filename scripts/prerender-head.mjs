@@ -10,7 +10,7 @@
    Each file also gets its <html lang> and hreflang links to the page in the
    other language (src/seo/pages.js).
    It also writes dist/sitemap.xml from the same route list, and small
-   redirect pages for the old case study addresses (/collection/<id>). */
+   redirect pages for old addresses (/collection/<id>, /impressum, /datenschutz). */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { execSync } from 'node:child_process'
@@ -79,6 +79,13 @@ function lastmod(files) {
   return new Date().toISOString().slice(0, 10)
 }
 
+// pages whose component isn't named after the path
+const PAGE_FILES = { '/': 'Home', '/explorations/room': 'Room', '/legal-notice': 'Impressum', '/privacy': 'Datenschutz' }
+const LEGAL_TEXTS = {
+  '/legal-notice': { en: 'impressum.en.md', de: 'impressum.md' },
+  '/privacy': { en: 'privacy.en.md', de: 'datenschutz.md' },
+}
+
 const routes = allRoutes(projects)
 const urls = []
 for (const route of routes) {
@@ -88,15 +95,14 @@ for (const route of routes) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
 
-  // noindex pages (Datenschutz, Impressum) get their HTML file but no sitemap entry
-  if (s.robots?.includes('noindex')) continue
-
+  // the legal pages are listed too (on request), although they are noindex
   const lang = langOfPath(route)
   const base = stripLang(route)
   const isCase = base.startsWith('/work/')
-  const pageFile = { '/': 'Home', '/explorations/room': 'Room' }[base] ?? (isCase ? 'ProjectPage' : base.slice(1)[0].toUpperCase() + base.slice(2))
+  const pageFile = PAGE_FILES[base] ?? (isCase ? 'ProjectPage' : base.slice(1)[0].toUpperCase() + base.slice(2))
   const sources = [
     `src/pages/${pageFile}.jsx`, `src/i18n/${lang}.json`,
+    ...(LEGAL_TEXTS[base] ? [`src/content/${LEGAL_TEXTS[base][lang]}`] : []),
     ...(isCase || base === '/work' ? [`src/data/projects.${lang}.json`] : []),
     ...(isCase ? [`src/data/case-studies/${lang}/${base.slice(6)}.js`] : []),
   ]
@@ -111,11 +117,18 @@ for (const route of ['/work', '/de', '/de/work']) {
   writeFileSync(join(dist, route.slice(1), 'index.html'), render(seoFor(route, content, imageSizes)))
 }
 
-// Old addresses: /collection/<id> -> /work/<id>. A tiny page that forwards
-// straight away and tells search engines where the page lives now.
-for (const oldId of LEGACY_ROUTES) {
-  const to = SITE_URL + workPath(oldId)
-  const file = join(dist, 'collection', `${oldId}.html`)
+// Old addresses: a tiny page that forwards straight away (keeping #section)
+// and tells search engines where the page lives now.
+//   /collection/<id> -> /work/<id>
+//   /impressum, /datenschutz (German only before) -> /de/impressum, /de/datenschutz
+const REDIRECTS = [
+  ...LEGACY_ROUTES.map(oldId => [`/collection/${oldId}`, workPath(oldId)]),
+  ['/impressum', '/de/impressum'],
+  ['/datenschutz', '/de/datenschutz'],
+]
+for (const [from, path] of REDIRECTS) {
+  const to = SITE_URL + path
+  const file = join(dist, `${from.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, `<!doctype html>
 <html lang="en">
@@ -135,4 +148,4 @@ for (const oldId of LEGACY_ROUTES) {
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`)
 
-console.log(`prerender-head: ${routes.length} pages + sitemap.xml + ${LEGACY_ROUTES.length} redirects (${SITE_URL})`)
+console.log(`prerender-head: ${routes.length} pages + sitemap.xml + ${REDIRECTS.length} redirects (${SITE_URL})`)

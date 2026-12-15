@@ -46,7 +46,7 @@ export default function CompactFooter({ action = 'message' }) {
                 <li><a className="text-link cfooter__link" href={links.cv} target="_blank" rel="noopener" data-goatcounter-click="cv-compact-footer-link">{t('footer.cv')}{newTab}</a></li>
                 <li>
                   {/* this page in the other language ("Deutsch" / "English") */}
-                  <Link className="text-link cfooter__link" to={other.to} state={other.state} lang={other.lang} hrefLang={other.lang}>
+                  <Link className="text-link cfooter__link" to={other.to} lang={other.lang} hrefLang={other.lang}>
                     {LANG_NAMES[other.lang].name}
                   </Link>
                 </li>
@@ -56,8 +56,8 @@ export default function CompactFooter({ action = 'message' }) {
           <div className="cfooter__row cfooter__row--legal">
             <p className="cfooter__copy">{t('footer.copyright')}</p>
             <ul className="cfooter__legal" aria-label={t('footer.ariaLegal')}>
-              <li><LangLink className="text-link" to="/impressum" lang="de">{t('footer.impressum')}</LangLink></li>
-              <li><LangLink className="text-link" to="/datenschutz">{t('footer.privacy')}</LangLink></li>
+              <li><LangLink className="text-link" to="/legal-notice">{t('footer.impressum')}</LangLink></li>
+              <li><LangLink className="text-link" to="/privacy">{t('footer.privacy')}</LangLink></li>
             </ul>
           </div>
         </div>

@@ -4,8 +4,8 @@
    English lives at the current URLs (/, /work, /work/pentis, …), German
    under /de (/de, /de/work, /de/work/pentis, …). English is the default:
    nothing is remembered and nobody is redirected by browser language.
-   Impressum and Datenschutz exist once (they are German already) and are
-   linked from both languages. */
+   A few pages have their own German address: /legal-notice is
+   /de/impressum, /privacy is /de/datenschutz (DE_SLUGS). */
 
 export const LANGS = ['en', 'de']
 export const DEFAULT_LANG = 'en'
@@ -19,8 +19,13 @@ export const LANG_NAMES = {
 
 export const OG_LOCALES = { en: 'en_US', de: 'de_DE' }
 
-/* Pages that exist once, for both languages */
-export const SHARED_PATHS = ['/impressum', '/datenschutz']
+/* English path → German path (under /de), where the German page has its
+   own name. Every other page has the same path in both languages. */
+export const DE_SLUGS = {
+  '/legal-notice': '/impressum',
+  '/privacy': '/datenschutz',
+}
+const EN_SLUGS = Object.fromEntries(Object.entries(DE_SLUGS).map(([en, de]) => [de, en]))
 
 const DE_PREFIX = /^\/de(?=\/|$)/
 
@@ -30,19 +35,24 @@ export const normalizePath = path => path.replace(/\/+$/, '') || '/'
 /* Language of a URL: German under /de, English everywhere else */
 export const langOfPath = path => (DE_PREFIX.test(path) ? 'de' : 'en')
 
-/* The path without its language prefix: "/de/work" → "/work", "/de" → "/" */
-export const stripLang = path => normalizePath(normalizePath(path).replace(DE_PREFIX, ''))
+/* The page's English path: "/de/work" → "/work", "/de" → "/",
+   "/de/impressum" → "/legal-notice" */
+export function stripLang(path) {
+  const p = normalizePath(path)
+  if (!DE_PREFIX.test(p)) return p
+  const base = normalizePath(p.replace(DE_PREFIX, ''))
+  return EN_SLUGS[base] ?? base
+}
 
-export const isSharedPath = path => SHARED_PATHS.includes(normalizePath(path))
-
-/* A site path in one language: localePath('/work', 'de') → "/de/work".
-   Accepts a path with or without a language prefix, with ?query and #hash.
-   Shared pages (Impressum, Datenschutz) keep their one address. */
+/* A site path in one language: localePath('/work', 'de') → "/de/work",
+   localePath('/privacy', 'de') → "/de/datenschutz".
+   Accepts a path with or without a language prefix, with ?query and #hash. */
 export function localePath(to, lang) {
   const at = to.search(/[?#]/)
   const path = at === -1 ? to : to.slice(0, at)
   const rest = at === -1 ? '' : to.slice(at)
   const base = stripLang(path)
-  if (lang !== 'de' || SHARED_PATHS.includes(base)) return base + rest
-  return (base === '/' ? '/de' : `/de${base}`) + rest
+  if (lang !== 'de') return base + rest
+  const de = DE_SLUGS[base] ?? base
+  return (de === '/' ? '/de' : `/de${de}`) + rest
 }

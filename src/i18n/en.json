@@ -28,7 +28,7 @@
     "linkedin": "LinkedIn",
     "cv": "CV (PDF)",
     "copyright": "© 2026 Samaia Gahramanov",
-    "impressum": "Impressum",
+    "impressum": "Legal notice",
     "privacy": "Privacy"
   },
   "splash": {
@@ -304,6 +304,14 @@
       "side-by-side": "SideBySide: mobile app redesign"
     },
     "caseImageAlt": "{title}: final design shown on screen",
-    "defaultImageAlt": "Samaia Gahramanov, UX/UI Designer"
+    "defaultImageAlt": "Samaia Gahramanov, UX/UI Designer",
+    "legalNotice": {
+      "title": "Legal notice – Samaia Gahramanov",
+      "description": "Legal notice (information according to § 5 DDG) for samaiagahramanov.de."
+    },
+    "privacy": {
+      "title": "Privacy policy – Samaia Gahramanov",
+      "description": "Privacy policy for samaiagahramanov.de."
+    }
   }
 }

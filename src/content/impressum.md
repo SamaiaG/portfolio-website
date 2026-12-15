@@ -1,5 +1,5 @@
 <!--
-  Impressum: rendered at /impressum (src/pages/Impressum.jsx). Same format as datenschutz.md.
+  Impressum: rendered at /de/impressum (src/pages/Impressum.jsx). English: impressum.en.md at /legal-notice. Same format as datenschutz.md.
   No USt-IdNr (VAT ID): that paragraph is left out. If you get one, add after the e-mail line:
 
   Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:

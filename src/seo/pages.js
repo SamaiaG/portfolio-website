@@ -9,8 +9,7 @@
    - src/seo/Seo.jsx updates the tags while you click around the site
    - scripts/prerender-head.mjs writes them into a static HTML file per route
      at build time, because LinkedIn, WhatsApp and Slack don't run JavaScript
-   The texts are seo.* in src/i18n/<lang>.json; only the legal pages (German,
-   one address for both languages) keep theirs here.
+   The texts are seo.* in src/i18n/<lang>.json.
    Every page in both languages links to its other version (hreflang en, de,
    and x-default → English). */
 import { LANGS, DEFAULT_LANG, OG_LOCALES, normalizePath, langOfPath, stripLang, localePath } from '../i18n/languages.js'
@@ -26,23 +25,13 @@ const PAGE_KEYS = {
   '/explorations/room': 'room',
   '/about': 'about',
   '/contact': 'contact',
+  '/legal-notice': 'legalNotice',
+  '/privacy': 'privacy',
 }
 
-// Legal pages (German, one address): reachable, but kept out of search
-// results (and out of the sitemap) so they don't show up instead of the
-// portfolio. No hreflang: there is no other language version.
-const LEGAL = {
-  '/datenschutz': {
-    title: `Datenschutzerklärung – ${SITE_NAME}`,
-    description: 'Datenschutzerklärung für samaiagahramanov.de.',
-    robots: 'noindex, follow',
-  },
-  '/impressum': {
-    title: `Impressum – ${SITE_NAME}`,
-    description: 'Impressum (Angaben gemäß § 5 DDG) für samaiagahramanov.de.',
-    robots: 'noindex, follow',
-  },
-}
+// Legal pages: reachable in both languages, but kept out of search results
+// so they don't show up instead of the portfolio
+const NOINDEX = ['/legal-notice', '/privacy']
 
 // Keep descriptions under ~155 characters: use the first sentence if the text is longer
 function shorten(text = '') {
@@ -63,11 +52,10 @@ const translator = (dict, fallback) => (key, vars = {}) => {
   return value.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m))
 }
 
-/* Every route that gets its own static HTML file: each page in both
-   languages, then the legal pages */
+/* Every route that gets its own static HTML file: each page in both languages */
 export function allRoutes(projects) {
   const bases = [...Object.keys(PAGE_KEYS), ...liveProjects(projects).map(p => `/work/${p.id}`)]
-  return [...LANGS.flatMap(lang => bases.map(base => localePath(base, lang))), ...Object.keys(LEGAL)]
+  return LANGS.flatMap(lang => bases.map(base => localePath(base, lang)))
 }
 
 /* Case studies used to live at /collection/<id>; one id changed too.
@@ -84,18 +72,10 @@ export const workPath = oldId => `/work/${LEGACY_IDS[oldId] || oldId}`
    and src/data/projects.<lang>.json). imageSizes is src/data/image-sizes.json
    ({ path: [w, h] }).
    Returns the tags plus lang (for <html lang>), ogLocale and alternates
-   ([{ hreflang, href }], empty on the legal pages and the 404 page). */
+   ([{ hreflang, href }], empty on the 404 page). */
 export function seoFor(pathname, content, imageSizes = {}) {
   const path = normalizePath(pathname)
   const en = content[DEFAULT_LANG].dict
-
-  if (LEGAL[path]) {
-    const page = LEGAL[path]
-    return {
-      ...page, ogDescription: page.description, url: urlOf(path),
-      image: defaultImage(translator(en)), lang: 'de', ogLocale: OG_LOCALES.de, alternates: [],
-    }
-  }
 
   const lang = langOfPath(path)
   const base = stripLang(path)
@@ -134,6 +114,7 @@ export function seoFor(pathname, content, imageSizes = {}) {
     ...page,
     ...shared,
     ogDescription: page.ogDescription || page.description,
+    ...(NOINDEX.includes(base) && { robots: 'noindex, follow' }),
     url: urlOf(path),
     alternates: [
       ...LANGS.map(l => ({ hreflang: l, href: urlOf(localePath(base, l)) })),

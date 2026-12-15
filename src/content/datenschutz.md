@@ -1,5 +1,5 @@
 <!--
-  Datenschutzerklärung: rendered at /datenschutz (src/pages/Datenschutz.jsx).
+  Datenschutzerklärung: rendered at /de/datenschutz (English: privacy.en.md at /privacy) (src/pages/Datenschutz.jsx).
   Edit the text here; the layout code doesn't need to change.
   Format (src/components/LegalText.jsx):
     # Heading 1, ## Heading 2 (gets an id for the table of contents), ### Heading 3
@@ -17,7 +17,7 @@ Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, we
 
 Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
 
-Stand: 6. Dezember 2026
+Stand: 15. Dezember 2026
 
 ## Inhaltsübersicht
 
@@ -29,7 +29,7 @@ Stand: 6. Dezember 2026
 - [Allgemeine Informationen zur Datenspeicherung und Löschung](#allgemeine-informationen-zur-datenspeicherung-und-loeschung)
 - [Rechte der betroffenen Personen](#rechte-der-betroffenen-personen)
 - [Bereitstellung des Onlineangebots und Webhosting](#bereitstellung-des-onlineangebots-und-webhosting)
-- [Speicherung im Browser (Local Storage)](#speicherung-im-browser-local-storage)
+- [Speicherung im Browser (Local Storage und Session Storage)](#speicherung-im-browser-local-storage-und-session-storage)
 - [Kontakt- und Anfrageverwaltung](#kontakt-und-anfrageverwaltung)
 - [Webanalyse mit GoatCounter](#webanalyse-mit-goatcounter)
 - [Änderung und Aktualisierung](#aenderung-und-aktualisierung)
@@ -43,7 +43,7 @@ Ernst-Reuter-Str. 111
 
 E-Mail-Adresse: samaiagahramanov@gmail.com
 
-Impressum: https://samaiagahramanov.de/impressum
+Impressum: https://samaiagahramanov.de/de/impressum
 
 ## Übersicht der Verarbeitungen
 
@@ -146,11 +146,11 @@ Wir verarbeiten die Daten der Nutzer, um ihnen unsere Online-Dienste zur Verfüg
 
 - **Bereitstellung Onlineangebot auf gemietetem Speicherplatz:** Für die Bereitstellung unseres Onlineangebotes nutzen wir Speicherplatz, Rechenkapazität und Software, die wir von einem entsprechenden Serveranbieter (auch "Webhoster" genannt) mieten oder anderweitig beziehen; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
 - **Erhebung von Zugriffsdaten und Logfiles:** Der Zugriff auf unser Onlineangebot wird in Form von sogenannten "Server-Logfiles" protokolliert. Zu den Serverlogfiles können die Adresse und der Name der abgerufenen Webseiten und Dateien, Datum und Uhrzeit des Abrufs, übertragene Datenmengen, Meldung über erfolgreichen Abruf, Browsertyp nebst Version, das Betriebssystem des Nutzers, Referrer URL (die zuvor besuchte Seite) und im Regelfall IP-Adressen und der anfragende Provider gehören. Die Serverlogfiles können zum einen zu Sicherheitszwecken eingesetzt werden, z. B. um eine Überlastung der Server zu vermeiden (insbesondere im Fall von missbräuchlichen Angriffen, sogenannten DDoS-Attacken), und zum anderen, um die Auslastung der Server und ihre Stabilität sicherzustellen; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO). Löschung von Daten: Die Speicherdauer der Logfiles richtet sich nach den Vorgaben des Webhosters (siehe GitHub Pages).
-- **GitHub Pages:** Unser Onlineangebot (einschließlich der auf der Seite „Explorations" eingebetteten Demos unter samaiag.github.io) wird über GitHub Pages bereitgestellt und über ein Content-Delivery-Network (CDN) ausgeliefert. Beim Aufruf der Website verarbeitet GitHub die IP-Adresse sowie die oben genannten Zugriffsdaten, um die Inhalte auszuliefern und die Sicherheit des Dienstes zu gewährleisten; Dienstanbieter: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Website: https://pages.github.com; Datenschutzerklärung: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement; Grundlage Drittlandtransfers: Data Privacy Framework (DPF), Standardvertragsklauseln.
+- **GitHub Pages:** Unser Onlineangebot (einschließlich der auf der Seite „Experimente" eingebetteten Demos unter samaiag.github.io) wird über GitHub Pages bereitgestellt und über ein Content-Delivery-Network (CDN) ausgeliefert. Beim Aufruf der Website verarbeitet GitHub die IP-Adresse sowie die oben genannten Zugriffsdaten, um die Inhalte auszuliefern und die Sicherheit des Dienstes zu gewährleisten; Dienstanbieter: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA; Rechtsgrundlagen: Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Website: https://pages.github.com; Datenschutzerklärung: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement; Grundlage Drittlandtransfers: Data Privacy Framework (DPF), Standardvertragsklauseln.
 
-## Speicherung im Browser (Local Storage)
+## Speicherung im Browser (Local Storage und Session Storage)
 
-Diese Website setzt keine Cookies. Im lokalen Speicher Ihres Browsers (Local Storage) werden lediglich zwei technisch notwendige Einstellungen gespeichert: die gewählte Darstellung (Tag/Nacht, Schlüssel „room-theme") sowie die Information, ob die Einstiegsanimation bereits angezeigt wurde (Schlüssel „roomIntroSeen"). Diese Angaben enthalten keine personenbezogenen Daten, werden nicht an uns oder Dritte übermittelt und können jederzeit über die Einstellungen Ihres Browsers gelöscht werden.
+Diese Website setzt keine Cookies. Im Speicher Ihres Browsers werden lediglich drei technisch notwendige Einstellungen gespeichert. Im lokalen Speicher (Local Storage): die gewählte Darstellung (Tag/Nacht, Schlüssel „room-theme") sowie die Information, ob die Einstiegsanimation der Illustration bereits angezeigt wurde (Schlüssel „roomIntroSeen"). Im Sitzungsspeicher (Session Storage), den Ihr Browser beim Schließen des Tabs leert: die Information, ob die kurze Einstiegsanimation der Startseite in diesem Besuch bereits angezeigt wurde (Schlüssel „sg-intro-seen"). Diese Angaben enthalten keine personenbezogenen Daten, werden nicht an uns oder Dritte übermittelt und können jederzeit über die Einstellungen Ihres Browsers gelöscht werden.
 
 **Rechtsgrundlagen:** Die Speicherung ist unbedingt erforderlich, um die von Ihnen gewünschte Darstellung bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG); die Verarbeitung erfolgt auf Grundlage unserer berechtigten Interessen an einer nutzerfreundlichen Website (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
 
