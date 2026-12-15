@@ -88,7 +88,7 @@ export function seoFor(pathname, content, imageSizes = {}) {
     // optional (only Home has its own)
     ogDescription: lookup(dict, `seo.${key}.ogDescription`) ?? lookup(en, `seo.${key}.ogDescription`),
   }
-  let image = defaultImage(t)
+  let image = defaultImage(t, lang)
 
   const slug = base.match(/^\/work\/([^/]+)$/)?.[1]
   if (slug) {
@@ -126,7 +126,10 @@ export function seoFor(pathname, content, imageSizes = {}) {
   }
 }
 
-/* Link preview image: public/og-image.jpg (1200 × 630), made from Preview_Image/ */
-function defaultImage(t) {
-  return { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: t('seo.defaultImageAlt') }
+/* Link preview image (1200 × 630), per language: public/og-image.jpg
+   (English) and public/og-image-de.jpg (German). Case studies use their
+   hero instead (seoFor). */
+const DEFAULT_IMAGES = { en: '/og-image.jpg', de: '/og-image-de.jpg' }
+function defaultImage(t, lang = DEFAULT_LANG) {
+  return { url: SITE_URL + (DEFAULT_IMAGES[lang] ?? DEFAULT_IMAGES[DEFAULT_LANG]), width: 1200, height: 630, alt: t('seo.defaultImageAlt') }
 }
