@@ -194,7 +194,7 @@ export default function Explorations() {
                 <NewTab />
               </a>
               <div className="xp-tool__body">
-                <p className="xp-tool__meta"><MetaParts parts={t('explorations.pickMeta')} /></p>
+                <p className="xp-tool__meta meta-row"><MetaParts parts={t('explorations.pickMeta')} /></p>
                 <h3 className="xp-tool__title">{t('explorations.pickTitle')}</h3>
                 <p className="xp-tool__text">
                   {t('explorations.pickText1')}

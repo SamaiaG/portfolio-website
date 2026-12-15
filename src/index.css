@@ -283,13 +283,26 @@ a:hover .link-arrow {
 }
 
 /* ── Label rows (MetaParts) ──
-   A thin vertical line between the parts of a short label row. */
-.meta-divider {
-  display: inline-block;
+   The parts wrap as a flex row; the thin line before each part sits in
+   the middle of the gap. overflow: hidden clips the line of a part that
+   wraps to the start of a new line, so no line starts or ends a line. */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 25px;
+  overflow: hidden;
+}
+.meta-part {
+  position: relative;
+}
+.meta-part + .meta-part::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -13px;
   width: 1px;
   height: 0.9em;
-  margin: 0 var(--space-12);
-  vertical-align: -0.1em;
+  translate: 0 -50%;
   background: var(--color-border-strong);
 }
 

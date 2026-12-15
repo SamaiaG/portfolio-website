@@ -40,7 +40,7 @@ export default function WorkCard({ project, headingLevel = 3, first = false }) {
       </div>
       <div className="work-card__body">
         {tags.length > 0 && (
-          <p className="work-card__tags"><MetaParts parts={tags} /></p>
+          <p className="work-card__tags meta-row"><MetaParts parts={tags} /></p>
         )}
         <Heading className="work-card__title">{homeTitle ?? title}</Heading>
         <p className="work-card__text">{homeSummary}</p>

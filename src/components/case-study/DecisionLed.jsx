@@ -112,7 +112,7 @@ function Hero({ meta, title, intro, cta, facts, image }) {
       <div className="container dl-hero__grid">
         <div className="dl-hero__text">
           <div className="dl-hero__back hero-enter"><BackLink /></div>
-          <p className="dl-hero__meta hero-enter"><MetaParts parts={meta} /></p>
+          <p className="dl-hero__meta meta-row hero-enter"><MetaParts parts={meta} /></p>
           <h1 className="dl-h1 hero-enter">{title}</h1>
           <p className="dl-hero__intro hero-enter">{intro}</p>
           <div className="dl-hero__cta hero-enter">
