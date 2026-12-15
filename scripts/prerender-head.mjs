@@ -95,7 +95,9 @@ for (const route of routes) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
 
-  // the legal pages are listed too (on request), although they are noindex
+  // noindex pages (the legal pages) get their HTML file but no sitemap entry
+  if (s.robots?.includes('noindex')) continue
+
   const lang = langOfPath(route)
   const base = stripLang(route)
   const isCase = base.startsWith('/work/')
