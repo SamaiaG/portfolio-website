@@ -1,0 +1,135 @@
+/* ── Lightbox (Lightbox.jsx) ─────────────────────────────────
+   Full-screen, dark backdrop; the image centred at its natural width up to
+   min(1200px, 92vw); long images scroll inside. Buttons: white, 44 × 44.
+   Tokens: src/theme.css. */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--color-lightbox-scrim);
+  animation: lb-in var(--dur-lightbox) var(--ease-out);
+}
+.lb.is-closing {
+  animation: lb-out var(--dur-lightbox) var(--ease-out) forwards;
+}
+@keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-out { from { opacity: 1; } to { opacity: 0; } }
+
+.lb__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.lb__stage {
+  display: flex;
+  /* safe: a figure wider than the screen starts at its left edge */
+  justify-content: safe center;
+  min-height: 100%;
+  padding: var(--space-72) var(--space-16) var(--space-48);
+}
+.lb__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: var(--lightbox-max-w);
+  margin: auto 0;
+}
+.lb__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+.lb__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+.lb__count {
+  color: var(--color-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb__btn {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lightbox-button);
+  height: var(--lightbox-button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: scale var(--dur-button) var(--ease-out);
+}
+.lb__btn:hover {
+  scale: 1.06;
+}
+.lb__btn:focus-visible {
+  outline-color: var(--color-on-dark);
+}
+.lb__close {
+  top: var(--space-16);
+  right: var(--space-16);
+}
+.lb__prev,
+.lb__next {
+  top: 50%;
+  translate: 0 -50%;
+}
+.lb__prev {
+  left: var(--space-16);
+}
+.lb__next {
+  right: var(--space-16);
+}
+/* phones: the arrows sit at the bottom, out of the image's way */
+@media (max-width: 767px) {
+  .lb__prev,
+  .lb__next {
+    top: auto;
+    bottom: var(--space-16);
+    translate: none;
+  }
+  .lb__stage {
+    padding-bottom: calc(var(--lightbox-button) + 2 * var(--space-24));
+  }
+  /* wide images (sitemaps) open larger than the screen, to read them:
+     they scroll sideways, and the caption stays in view */
+  .lb__scroll:has(.lb__figure--wide) {
+    overflow-x: auto;
+  }
+  .lb__figure--wide {
+    max-width: none;
+  }
+  .lb__figure--wide .lb__img {
+    width: var(--lightbox-wide-w);
+    max-width: none;
+  }
+  .lb__figure--wide .lb__caption {
+    position: sticky;
+    left: var(--space-16);
+    max-width: calc(100vw - 2 * var(--space-16));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb,
+  .lb.is-closing {
+    animation: none;
+  }
+  .lb__btn {
+    transition: none;
+  }
+  .lb__btn:hover {
+    scale: none;
+  }
+}

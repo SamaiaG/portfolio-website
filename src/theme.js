@@ -29,7 +29,7 @@ function applyTheme(theme, animate) {
   }
   html.classList.toggle('dark', theme === 'night')
   // browser bar colour (index.html)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#1C1613' : '#F6ECDF')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#1C1613' : '#F7F5F2')
   listeners.forEach(fn => fn())
 }
 

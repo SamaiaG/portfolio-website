@@ -1,0 +1,76 @@
+/* Mobile splash (src/components/Splash.jsx). Transform and opacity only. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;  /* above the header (50) and the skip link (100) */
+}
+/* the background is its own layer so it can fade by opacity */
+.splash__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg);
+}
+.splash__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+/* 0–300ms: the tile appears */
+.splash__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  animation: splash-tile 300ms cubic-bezier(.2, .7, .2, 1) both;
+}
+/* 300–900ms: name and role rise in, then hold */
+.splash__text {
+  animation: splash-text 400ms cubic-bezier(.2, .7, .2, 1) 300ms both;
+}
+.splash__name,
+.splash__role {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+.splash__name {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+.splash__role {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+@keyframes splash-tile {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes splash-text {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* while the splash shows: the hero waits for its rise (released at 900ms by
+   .sg-splash--leaving), and the header tile hides under the flying one */
+html.sg-splash:not(.sg-splash--leaving) .home-hero .hero-enter {
+  animation-play-state: paused;
+}
+html.sg-splash .nav__brand .logo-tile {
+  visibility: hidden;
+}

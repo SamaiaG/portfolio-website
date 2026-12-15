@@ -1,166 +1,312 @@
-/* ── Home: below the room ─────────────────────────────── */
+/* ── Home ─────────────────────────────────────────────────
+   Four sections, each at least one screen tall: hero, Selected work,
+   How I work, then the dark closing section with the footer
+   (src/components/site-footer.css). Tokens: src/theme.css. */
 
-/* Intro */
-.home-intro {
+/* ── Hero: "corners" ──────────────────────────────────────
+   Desktop (1024px+): three columns. The illustration (HomeHero.jsx, an
+   iframe) stands in the centre column on the bottom of the hero; the text
+   sits in the four corners around it: h1 top left, buttons bottom left,
+   lead top right, availability bottom right. The column gaps (40px) and the
+   hero's padding keep at least 40px of clear space around the illustration.
+   The illustration's own page draws the girl centred and on its bottom edge
+   inside whatever box it gets (public/assets/hero-girl/css/hero.css). */
+.home-hero {
+  display: flex;
+  min-height: var(--section-h);
+  padding-top: var(--nav-h);
+}
+.home-hero__grid {
+  flex: 1;
+  display: grid;
+  /* the side columns never narrower than the h1's longest word (236px at
+     60px), so no word runs out of its corner; the centre gives way first */
+  grid-template-columns: minmax(240px, 1fr) minmax(300px, 440px) minmax(240px, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "title   figure lead"
+    ".       figure ."
+    "buttons figure status";
+  column-gap: var(--space-40);
+  row-gap: var(--space-24);
+  padding-top: var(--space-56);
+  padding-bottom: var(--space-56);
+}
+
+.home-hero__title {
+  grid-area: title;
+  align-self: start;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: var(--text-display--font-weight);
+}
+.home-hero__lead {
+  grid-area: lead;
+  align-self: start;
+  justify-self: end;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-top: 96px !important;
-  padding-bottom: 48px !important;
+  align-items: flex-end;
+  gap: var(--space-16);
+  max-width: 340px;
+  text-align: right;
 }
-.home-intro__eyebrow {
+.home-hero__lead-text {
   margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.home-intro__title {
-  max-width: 18ch;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(36px, 4.6vw, 60px);
-  line-height: 1.12;
   color: var(--color-text);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
 }
-.home-intro__text {
-  max-width: none;
+.home-hero__lead-text span {
+  display: block; /* one line each (each can still wrap in a narrow column) */
+}
+/* "Cologne, Germany": a small outlined tag */
+.home-hero__tag {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.45rem;
-  line-height: 1.65;
-  color: var(--color-text-body);
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
 }
-.home-intro__buttons {
+
+/* The illustration: takes no height of its own (the text decides the rows);
+   the iframe stands on the bottom of the column, as tall as its shape
+   allows, never taller than the column */
+.home-hero__figure {
+  grid-area: figure;
+  position: relative;
+  min-height: 0;
+}
+.home-hero__figure iframe {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  aspect-ratio: 49 / 68.5;  /* the illustration's own shape */
+  max-height: 100%;
+  border: 0;
+  color-scheme: light; /* the same as the illustration's page: keeps it transparent */
+}
+
+.home-hero__buttons {
+  grid-area: buttons;
+  align-self: end;
+  justify-self: start;
+  display: grid; /* stacked, both as wide as the wider one */
+  gap: var(--space-12);
+}
+
+.home-hero__status {
+  grid-area: status;
+  align-self: end;
+  justify-self: end;
+  max-width: 300px;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  text-align: right;
+}
+.home-hero__status p {
+  margin: 0;
+}
+.home-hero__available {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.home-hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+}
+
+/* Tablet (768–1023px): two columns, the text stacked on the left, the
+   illustration on the right */
+@media (max-width: 1023px) {
+  .home-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas:
+      "title   figure"
+      "lead    figure"
+      ".       figure"
+      "status  figure"
+      "buttons figure";
+  }
+  .home-hero__lead,
+  .home-hero__status {
+    justify-self: start;
+    text-align: left;
+  }
+  .home-hero__lead {
+    align-items: flex-start;
+  }
+  .home-hero__available {
+    justify-content: flex-start;
+  }
+}
+
+/* Phones: one column. h1 and lead (with the location tag), then the
+   illustration, then availability; the buttons at the bottom of the
+   screen, full width */
+@media (max-width: 767px) {
+  .home-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "title"
+      "lead"
+      "figure"
+      "status"
+      "buttons";
+    row-gap: var(--space-12);
+    padding-top: var(--space-40);    /* 40px clear space under the navbar */
+    padding-bottom: var(--space-24);
+  }
+  .home-hero__figure {
+    height: 252px;
+    margin-block: var(--space-24); /* with the 12px row gap: 36px to the text above and below */
+  }
+  .home-hero__figure iframe {
+    height: 100%;
+  }
+  .home-hero__lead {
+    gap: var(--space-12);
+  }
+  .home-hero__status {
+    max-width: none;
+  }
+  .home-hero__buttons {
+    justify-self: stretch;
+    margin-top: var(--space-12);
+  }
+}
+
+/* ── Sections ── */
+.home-section {
+  min-height: var(--section-h);
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
+  background-color: var(--color-bg);
+}
+.home-section--surface {
+  background-color: var(--color-surface);
+}
+.home-section__title {
+  max-width: 920px;
+  margin: 0 0 var(--heading-gap);
+  color: var(--color-ink);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+.home-section__title-second {
+  color: var(--color-subtle); /* large text only: 24px and up */
+}
+
+/* ── Selected work: three cards ── */
+.work-grid,
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the cards themselves: WorkCard.jsx + src/components/work-card.css */
+
+/* ── How I work: three principles + tools ── */
+.how-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-32);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+.how-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent);
+}
+.how-card__title {
+  color: var(--color-ink);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: var(--text-h3--font-weight);
+}
+.how-card__text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin-top: var(--space-56);
+  padding-top: var(--space-40);
+  border-top: 1px solid var(--color-border);
+}
+.tools__title {
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.tools__list {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 8px;
+  gap: var(--space-16) var(--space-40);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tools__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.tools__item svg {
+  flex-shrink: 0;
 }
 
-/* Selected work: three cards in a row */
-.selected-work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-@media (max-width: 1024px) {
-  .selected-work-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 899px) {
+  .work-grid,
+  .how-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* Hero (the room): one screen tall. On phones also the buttons area below
-   the first screen; --hero-below must match --below in
-   public/assets/girl_current/css/mobile.css */
-.hero-section {
-  --hero-below: 152px;
-  height: 100vh;
-  height: 100svh;
-}
-@media (max-width: 700px) {
-  .hero-section {
-    height: calc(100svh + var(--hero-below));
+@media (max-width: 767px) {
+  .how-card {
+    padding: var(--space-24);
   }
-}
-
-/* Mobile-only pieces are hidden on larger screens */
-.mobile-tiles {
-  display: none;
-}
-
-/* The room already shows the greeting and the two buttons: on the back wall
-   on desktop and tablet (.wall-intro), under the room on phones
-   (.hero-intro), both in girl_current/index.html. So they aren't repeated
-   here, at any width. */
-.home-intro__eyebrow,
-.home-intro__buttons,
-.home-intro__text {
-  display: none;
-}
-/* keep the page's h1 for screen readers, hide it visually */
-.home-intro__title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-/* nothing visible is left in this block, so it takes no space */
-.home-intro {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  gap: 0;
-}
-
-@media (max-width: 700px) {
-  /* Case studies: horizontal swipe carousel, next card peeking in */
-  #work {
-    padding-top: 40px !important;
-    padding-bottom: 32px !important;
-  }
-  .selected-work-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    gap: 14px;
-    margin: 0 -24px;          /* run to the screen edges */
-    padding: 4px 24px 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 24px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .selected-work-grid::-webkit-scrollbar {
-    display: none;
-  }
-  .selected-work-grid > * {
-    scroll-snap-align: start;
-  }
-
-  /* 2 × 2 tiles with mini room objects */
-  .mobile-tiles {
-    display: block;
-    padding-bottom: 48px !important;
-  }
-  .mobile-tiles__grid {
+  .tools__list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
-  .tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 132px;
-    padding: 18px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: 20px;
-    background-color: var(--color-surface);
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: 1.2rem;
-    color: var(--color-text);
-    text-decoration: none;
-    text-align: center;
-  }
-  .tile svg {
-    width: 64px;
-    height: 48px;
-  }
-  .tile:active {
-    background-color: var(--color-hover);
-  }
-
 }

@@ -1,213 +1,282 @@
 /* ── Case study pages ─────────────────────────────────────
-   Spec token → site token:
-   --bg = --color-bg (case studies: #F7F5F2 in light mode, set below)
-   --surface = --color-surface   --soft = --color-soft
-   --text = --color-text   --text2 = --color-text-muted   --text3 = --color-text-body
-   --accent = --color-accent-strong   --accent-h = --color-accent-dark
-   --on-accent = --color-on-accent   --tint = --color-accent-light
-   --hover = --color-hover   --line = --color-border   --line2 = --color-border-strong
-   quote bar = --cs-quote-bar (#C08F8F, decoration only, never behind text) */
+   The new design: tokens from src/theme.css, Geist only, no italics, no
+   uppercase labels. First screen: the hero (CsHero); second screen: the
+   project summary (ProjectSummary); then the chapters with the "On this
+   page" navigation, Next project, and the closing section (SiteFooter). */
 
 .cs-page {
-  --cs-quote-bar: #C08F8F;
-  --cs-wood: #9C6B4E;
   min-height: 100vh;
   background-color: var(--color-bg);
 }
-/* light mode: the case study background, set on the root so the
-   body (and the strip behind the scrollbar) match */
-html:not(.dark):has(.cs-page) {
-  --color-bg: #F7F5F2;
-}
 
-/* small uppercase label (summary, goal, persona lists, refinements) */
+/* small label (goal, persona lists, refinements, How might we) */
 .cs-small-label {
   margin: 0 0 6px;
-  font-family: var(--font-heading);
   font-weight: 500;
-  font-size: 13px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent-strong);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  color: var(--color-accent);
 }
 
-/* Buttons on case studies: 48px tall, 16px text */
+/* Buttons inside the case study (old .sg-btn): 48px tall, 16px text */
 .cs-page main .sg-btn {
   min-height: 48px;
   padding: 0 22px;
   font-size: 16px;
 }
 
-/* ── Hero ── */
+/* ── Hero (first screen) ──
+   Desktop (1024px+): 12 columns; the text in columns 1–5, the image tile in
+   7–12. Phones: one column, the tile between the button and the facts. */
 .cs-hero {
-  padding-top: 112px !important;
+  display: flex;
+  min-height: var(--section-h);
+  padding-top: var(--nav-h);
+  background-color: var(--color-bg);
 }
+.cs-hero__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: center;
+  padding-top: var(--space-40);
+  padding-bottom: var(--space-40);
+}
+.cs-hero__text {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .cs-back {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   min-height: 44px;
-  margin-bottom: 28px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--color-accent-strong);
+  color: var(--color-muted);
+  font-size: var(--text-small);
   text-decoration: none;
 }
-.cs-back:hover,
-.cs-back:focus-visible {
+.cs-back:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.cs-hero__row {
+.cs-hero__meta {
+  margin: 28px 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+.cs-h1 {
+  margin: 12px 0 0;
+  color: var(--color-ink);
+  font-size: var(--text-cs-title);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.cs-intro {
+  margin: 24px 0 0;
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.cs-hero__cta {
+  margin-top: var(--space-32);
+}
+.cs-hero__cta .btn svg {
+  margin-left: 2px;
+}
+
+/* facts: a 2 × 2 definition list under a hairline */
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+  align-self: stretch;
+  margin: var(--space-32) 0 0;
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+}
+.cs-fact dt {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+.cs-fact dd {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.cs-fact__link {
+  color: inherit;
+  white-space: nowrap; /* the name and its ↗ stay on one line */
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+}
+.cs-fact__link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* image tile: links to the same place as the button */
+.cs-hero__tile {
+  grid-column: 7 / span 6;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 48px;
+  justify-content: center;
+  height: min(660px, calc(var(--section-h) - var(--nav-h) - 2 * var(--space-40)));
+  padding: var(--space-40);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-muted);
 }
-.cs-hero__text {
-  flex: 1 1 440px;
-  min-width: 0;
+.cs-hero__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: scale var(--dur-card-image) var(--ease-out);
 }
-.cs-tags {
+@media (hover: hover) {
+  a.cs-hero__tile:hover img {
+    scale: 1.02;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.cs-hero__tile:hover img {
+    scale: none;
+  }
+}
+
+/* Tablet (768–1023px): text and tile side by side, tile narrower */
+@media (max-width: 1023px) {
+  .cs-hero__text {
+    grid-column: 1 / span 6;
+  }
+  .cs-hero__tile {
+    grid-column: 7 / span 6;
+    height: min(520px, calc(var(--section-h) - var(--nav-h) - 2 * var(--space-40)));
+    padding: var(--space-24);
+  }
+}
+
+/* Phones: one column. Back link, meta, h1, intro, button (full width),
+   the image tile, then the facts */
+@media (max-width: 767px) {
+  /* narrow fact columns: the name may wrap, its last word keeps the ↗ */
+  .cs-fact__link {
+    white-space: normal;
+  }
+  .cs-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-16);
+  }
+  .cs-hero__text {
+    display: contents;
+  }
+  .cs-hero__grid > *,
+  .cs-hero__text > * {
+    grid-column: 1;
+  }
+  .cs-hero__back,
+  .cs-hero__meta,
+  .cs-h1,
+  .cs-intro,
+  .cs-hero__cta {
+    order: 1;
+  }
+  .cs-hero__tile {
+    order: 2;
+    height: 300px;
+    margin-top: var(--space-32);
+    padding: var(--space-24);
+  }
+  .cs-facts {
+    order: 3;
+  }
+  .cs-hero__cta .btn {
+    width: 100%;
+  }
+  .cs-hero__back {
+    justify-self: start;
+  }
+  .cs-intro {
+    font-size: 17px;
+  }
+}
+
+/* ── Project summary (second screen) ── */
+.cs-summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px;
+  flex-direction: column;
+  justify-content: center; /* the cards sit in the middle of the screen */
+  min-height: var(--section-h);
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
+  background-color: var(--color-surface);
+}
+.cs-summary__title {
+  max-width: 920px;
+  margin: 0 0 var(--heading-gap);
+  color: var(--color-ink);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+.cs-summary__title-second {
+  color: var(--color-subtle); /* large text only: 24px and up */
+}
+.cs-summary__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.cs-tag {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 13px;
-  line-height: 1.3;
+.cs-summary__card {
+  padding: var(--space-32);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
 }
-.cs-tag--rose  { background-color: var(--color-accent-light); color: var(--color-accent-dark); }
-.cs-tag--sage  { background-color: var(--color-sage-bg);      color: var(--color-sage-fg); }
-.cs-tag--amber { background-color: var(--color-amber-bg);     color: var(--color-amber-fg); }
-.cs-tag--blue  { background-color: var(--color-blue-bg);      color: var(--color-blue-fg); }
-.cs-h1 {
-  margin: 0 0 20px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(44px, 5.5vw, 72px);
-  line-height: 1.04;
-  color: var(--color-text);
-}
-.cs-h1 em {
-  font-style: italic;
-  color: var(--color-accent-strong);
-}
-.cs-intro {
-  max-width: 520px;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 20px;
-  line-height: 1.6;
-  color: var(--color-text-body);
-}
-.cs-hero__image {
-  flex: 1 1 520px;
-  min-width: 0;
-}
-.cs-hero__image img {
-  display: block;
-  width: 100%;
-  height: 360px;
-  object-fit: contain;
-  border-radius: 16px;
-}
-
-/* Facts row: 4 facts + the button column */
-.cs-facts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  margin-top: 40px;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-.cs-facts__list {
-  display: grid;
-  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-  margin: 0;
-}
-.cs-fact {
-  padding: 18px 20px;
-  border-right: 1px solid var(--color-border);
-}
-.cs-fact:first-child {
-  padding-left: 0;
-}
-/* no buttons after the facts: no divider after the last one */
-.cs-facts:not(:has(.cs-facts__buttons)) .cs-fact:last-child {
-  border-right: 0;
-}
-.cs-fact dt {
-  margin-bottom: 6px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.cs-fact dd {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 16px;
+.cs-summary__label {
+  margin: 0 0 var(--space-12);
+  color: var(--color-accent);
+  font-size: var(--text-small);
   line-height: 1.4;
-  color: var(--color-text);
+  letter-spacing: 0;
+  font-weight: 500;
 }
-.cs-fact a {
-  color: var(--color-accent-strong);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+.cs-summary__text {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 20px;
+  line-height: 1.5;
 }
-.cs-fact a:hover {
-  color: var(--color-accent-dark);
-  text-decoration-thickness: 2px;
-}
-.cs-facts__buttons {
-  margin-left: 20px;
+@media (max-width: 767px) {
+  .cs-summary__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-summary__card {
+    padding: var(--space-24);
+  }
+  .cs-summary__text {
+    font-size: 18px;
+  }
 }
 
-/* Summary box: 1px gaps show the line colour as dividers */
-.cs-summary-box {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  background-color: var(--color-border);
-}
-.cs-summary-box__cell {
-  padding: 20px 22px;
-  background-color: var(--color-surface);
-}
-.cs-summary-box dd {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 15.5px;
-  line-height: 1.55;
-  color: var(--color-text-body);
-}
-
-/* ── Body: table of contents + article ── */
+/* ── Body: "On this page" + article ── */
 .cs-body {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 48px;
-  padding-top: 64px !important;
+  gap: var(--space-48);
+  padding-top: var(--section-pad-top);
 }
 .cs-toc {
   flex: 1 1 200px;
@@ -217,42 +286,40 @@ html:not(.dark):has(.cs-page) {
 @media (min-width: 900px) {
   .cs-toc {
     position: sticky;
-    top: 110px;
+    top: calc(var(--nav-h) + var(--space-32));
   }
 }
 .cs-toc__label {
-  margin: 0 0 10px;
-  font-family: var(--font-heading);
+  margin: 0 0 var(--space-12);
+  color: var(--color-muted);
+  font-size: var(--text-meta);
   font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
 }
 .cs-toc__list {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 0;
   list-style: none;
+  border-left: 1px solid var(--color-border);
 }
 .cs-toc__list a {
   display: block;
+  margin-left: -1px;
   padding: 8px 12px;
-  border-radius: 10px;
-  font-family: var(--font-heading);
-  font-size: 15px;
+  border-left: 2px solid transparent;
+  color: var(--color-muted);
+  font-size: var(--text-small);
   line-height: 1.4;
-  color: var(--color-text-body);
   text-decoration: none;
 }
 .cs-toc__list a:hover {
-  background-color: var(--color-hover);
+  color: var(--color-ink);
 }
 .cs-toc__list a.is-active {
-  background-color: var(--color-accent-light);
-  color: var(--color-accent-dark);
+  border-left-color: var(--color-accent);
+  color: var(--color-ink);
   font-weight: 500;
 }
 .cs-article {
@@ -263,41 +330,38 @@ html:not(.dark):has(.cs-page) {
 /* ── Chapters and sections ── */
 /* chapter opener: 2px line, then the label */
 .cs-chapter {
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 2px solid var(--color-text);
-  scroll-margin-top: 110px;
+  margin-top: var(--space-96);
+  scroll-margin-top: calc(var(--nav-h) + var(--space-24));
 }
 .cs-article > :first-child .cs-chapter {
   margin-top: 0;
 }
+/* chapter label above the chapter's first h2 */
 .cs-chapter__label {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent-strong);
+  margin: 0 0 var(--space-8);
+  color: var(--color-accent);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
 }
 .cs-section {
-  margin-top: 56px;
-  padding-top: 56px;
+  margin-top: var(--space-56);
+  padding-top: var(--space-56);
   border-top: 1px solid var(--color-border);
-  scroll-margin-top: 110px;
+  scroll-margin-top: calc(var(--nav-h) + var(--space-24));
 }
 .cs-section--first {
   margin-top: 0;
-  padding-top: 16px;
+  padding-top: 0;
   border-top: none;
 }
 .cs-h2 {
-  margin: 0 0 18px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 36px;
-  line-height: 1.15;
-  color: var(--color-text);
+  margin: 0 0 var(--space-24);
+  color: var(--color-ink);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
 }
 .cs-content {
   display: flex;
@@ -318,10 +382,9 @@ html:not(.dark):has(.cs-page) {
 }
 .cs-prose p {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.7;
-  color: var(--color-text-body);
+  color: var(--color-text);
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 /* list with a · bullet in the accent colour */
@@ -342,24 +405,21 @@ html:not(.dark):has(.cs-page) {
   content: '·';
   position: absolute;
   left: 2px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-accent-strong);
 }
 
 /* Quote (problemText, testingOverall) */
+/* Callout (problemText, testingOverall): a full card */
 .cs-callout {
-  max-width: 640px;
+  max-width: 680px;
   margin: 0;
-  padding: 18px 22px;
-  border-left: 4px solid var(--cs-quote-bar);
-  border-radius: 0 14px 14px 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-style: italic;
+  color: var(--color-ink);
   font-size: 20px;
-  line-height: 1.45;
-  color: var(--color-text);
+  line-height: 1.5;
 }
 
 /* rose-tinted callout (How might we) */
@@ -409,7 +469,7 @@ html:not(.dark):has(.cs-page) {
 }
 .cs-compare__table thead th {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 14.5px;
   color: var(--color-text);
   white-space: nowrap;
@@ -423,7 +483,7 @@ html:not(.dark):has(.cs-page) {
 /* the marks */
 .cs-compare__table td {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
 }
 .cs-compare__cell--yes     { color: var(--color-sage-fg); }
@@ -451,7 +511,7 @@ html:not(.dark):has(.cs-page) {
   color: var(--color-text-muted);
 }
 .cs-compare__legend > span > span {
-  font-weight: 700;
+  font-weight: 500;
 }
 @media (max-width: 699px) {
   .cs-compare__table {
@@ -479,7 +539,7 @@ html:not(.dark):has(.cs-page) {
 .cs-feature__title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 26px;
   line-height: 1.2;
   color: var(--color-text);
@@ -579,15 +639,14 @@ html:not(.dark):has(.cs-page) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 22px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
 }
 .cs-card__title {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 17px;
   line-height: 1.35;
   color: var(--color-text);
@@ -611,8 +670,7 @@ html:not(.dark):has(.cs-page) {
   align-items: center;
   gap: 14px;
   padding: 18px 22px;
-  border-radius: 16px 16px 0 0;
-  background-color: var(--color-soft);
+  border-bottom: 1px solid var(--color-border);
 }
 .cs-persona__head .cs-card__text {
   margin-top: 2px;
@@ -633,15 +691,12 @@ html:not(.dark):has(.cs-page) {
 }
 .cs-persona__quote {
   margin: 0;
-  padding: 12px 14px;
-  border-left: 3px solid var(--cs-quote-bar);
-  border-radius: 0 10px 10px 0;
-  background-color: var(--color-soft);
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--color-text-body);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 /* ── Images ── */
@@ -653,8 +708,7 @@ html:not(.dark):has(.cs-page) {
   display: block;
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
 }
 .cs-img img {
@@ -668,7 +722,7 @@ html:not(.dark):has(.cs-page) {
 /* design system: space around it, on the light surface in dark mode too */
 .cs-figure--ds .cs-img {
   padding: 24px;
-  background-color: #FFFDF8;
+  background-color: var(--color-surface);
 }
 .cs-img__pill {
   position: absolute;
@@ -679,7 +733,7 @@ html:not(.dark):has(.cs-page) {
   border-radius: 999px;
   background-color: var(--color-surface);
   font-family: var(--font-heading);
-  font-size: 12px;
+  font-size: var(--text-meta);
   line-height: 1.3;
   color: var(--color-text-muted);
   pointer-events: none;
@@ -777,7 +831,7 @@ html:not(.dark):has(.cs-page) {
 }
 .cs-metric__value {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 40px;
   font-variant-numeric: lining-nums;
   line-height: 1.1;
@@ -840,7 +894,7 @@ html:not(.dark):has(.cs-page) {
 .cs-reflect__title {
   margin: 0 0 8px;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 17px;
   line-height: 1.35;
   color: var(--color-accent-dark);
@@ -929,6 +983,7 @@ html.dark .cs-phone {
   width: 100%;
   height: auto;
   aspect-ratio: 780 / 1696;
+  object-fit: cover;
   border-radius: calc(var(--radius) - var(--bezel));
   background: #F7F5F2;
 }
@@ -1121,100 +1176,34 @@ html.dark .cs-phone {
   }
 }
 
-/* ── Next project + live website ── */
+/* ── Next project: the shared WorkCard (src/components/work-card.css) ── */
 .cs-next-wrap {
-  padding-top: 80px !important;
-  padding-bottom: 96px !important;
-}
-.cs-next-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
-}
-.cs-next {
-  flex: 1 1 520px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 28px;
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  background-color: var(--color-surface);
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-.cs-next:hover,
-.cs-next:focus-visible {
-  border-color: var(--cs-quote-bar);
-}
-.cs-next__text {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  padding-top: var(--space-120);
+  padding-bottom: var(--section-pad-top);
 }
 .cs-next__label {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  color: var(--color-text-muted);
+  margin: 0 0 var(--space-24);
+  color: var(--color-ink);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 500;
 }
-.cs-next__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 32px;
-  line-height: 1.15;
-  color: var(--color-text);
+.cs-next__list {
+  /* one card, as wide as a card in the three-column grids; white card on
+     the page's bg, like on the Work page */
+  --work-card-bg: var(--color-surface);
+  display: grid;
+  max-width: calc((100% - 2 * var(--grid-gap)) / 3);
+  min-width: min(100%, 360px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.cs-next__thumb {
-  flex-shrink: 0;
-  width: 200px;
-  overflow: hidden;
-  border: 6px solid var(--cs-wood);
-  border-radius: 10px;
-  background-color: var(--color-card);
-}
-.cs-next__thumb img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* the summary box sits right after the first screen */
-.cs-summary-wrap {
-  padding-top: 48px !important;
-}
-.cs-summary-wrap + .cs-body {
-  padding-top: 56px !important;
-}
-
-/* ── Wide screens: the first screen (back link to facts row) fills the viewport ── */
-@media (min-width: 900px) {
-  .cs-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding-bottom: 32px;
+@media (max-width: 767px) {
+  .cs-next__list {
+    max-width: none;
   }
-  .cs-hero > .cs-back { align-self: flex-start; }
-  .cs-hero__row { flex: 1; }
-  /* the image gives way first when the screen is short */
-  .cs-hero__image img {
-    height: clamp(240px, calc(100svh - 400px), 460px);
-  }
-}
-/* short laptop screens: tighter spacing so the first screen still fits */
-@media (min-width: 900px) and (max-height: 820px) {
-  .cs-hero { padding-top: 96px !important; padding-bottom: 20px; }
-  .cs-back { margin-bottom: 8px; }
-  .cs-tags { margin-bottom: 12px; }
-  .cs-h1 { font-size: clamp(40px, 4.6vw, 60px); margin-bottom: 14px; }
-  .cs-intro { font-size: 18px; line-height: 1.55; }
-  .cs-facts { margin-top: 20px; }
-  .cs-fact { padding-top: 12px; padding-bottom: 12px; }
-  .cs-hero__image img { height: clamp(220px, calc(100svh - 360px), 460px); }
 }
 
 /* reading progress bar: phones and tablets only */
@@ -1226,43 +1215,6 @@ html.dark .cs-phone {
 @media (max-width: 899px) {
   .cs-grid--sketches .cs-img,
   .cs-figure--ds .cs-img { padding: 12px; }
-  .cs-hero {
-    padding-top: 100px !important;
-  }
-  .cs-hero__row {
-    gap: 28px;
-  }
-  .cs-hero__image img {
-    height: auto;
-    max-height: 360px;
-  }
-
-  /* facts: 2 columns, the button on its own row below */
-  .cs-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cs-facts__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cs-fact:nth-child(odd) {
-    padding-left: 0;
-  }
-  .cs-fact:nth-child(even) {
-    border-right: 0;
-  }
-  .cs-fact:nth-child(n + 3) {
-    border-top: 1px solid var(--color-border);
-  }
-  .cs-facts__buttons {
-    margin: 0;
-    padding: 16px 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .cs-summary-box {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   /* table of contents: a wrapping row of chapter links above the article */
   .cs-body {
     gap: 32px;
@@ -1274,13 +1226,18 @@ html.dark .cs-phone {
   .cs-toc__list {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--space-8);
+    border-left: 0;
   }
+  /* chapter links as pills; the current one outlined in the accent */
   .cs-toc__list a {
+    margin-left: 0;
+    padding: 8px 14px;
     border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
   }
   .cs-toc__list a.is-active {
-    border-color: transparent;
+    border-color: var(--color-accent);
   }
 
   /* grids collapse to one column */
@@ -1304,18 +1261,6 @@ html.dark .cs-phone {
 }
 
 @media (max-width: 699px) {
-  .cs-intro {
-    font-size: 18px;
-  }
-  .cs-h2 {
-    font-size: 30px;
-  }
-  .cs-prose p {
-    font-size: 17px;
-  }
-  .cs-chapter {
-    margin-top: 48px;
-  }
   .cs-section {
     margin-top: 40px;
     padding-top: 40px;
@@ -1324,38 +1269,11 @@ html.dark .cs-phone {
     margin-top: 0;
     padding-top: 16px;
   }
-  .cs-facts__list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cs-fact,
-  .cs-fact:nth-child(odd) {
-    padding: 14px 0;
-    border-right: 0;
-  }
-  .cs-fact + .cs-fact {
-    border-top: 1px solid var(--color-border);
-  }
-  .cs-facts__buttons > * {
-    flex: 1;
-  }
   .cs-table__row {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }
   .cs-reflect {
     padding: 22px;
-  }
-  .cs-next {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .cs-next__title {
-    font-size: 26px;
-  }
-  .cs-next__thumb {
-    width: 100%;
-  }
-  .cs-next-row > .sg-btn {
-    width: 100%;
   }
 }

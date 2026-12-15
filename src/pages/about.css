@@ -1,534 +1,311 @@
-/* ── Hero: back button, then one frame (text left, photo right) ── */
-/* height follows the content */
-.about-hero-section {
-  padding: 110px 0 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.about-hero-fade {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-}
-.about-hero-section .back-btn { align-self: flex-start; }
+/* ── About ────────────────────────────────────────────────
+   Four sections, each at least one screen tall: intro, My path, Skills and
+   tools, then the dark closing section with the footer
+   (src/components/site-footer.css). Tokens: src/theme.css. */
 
-.about-hero-frame {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); /* text 70%, photo 30% */
-  align-items: center;
-  flex: 1;
-  min-height: 0;
-  gap: 56px;
-  padding: 40px 48px;
-  border-radius: 20px;
-  background-color: var(--color-card);
-}
-.about-hero-left {
+/* ── Intro ──
+   Desktop (980px+): the text column on the left, filling the screen:
+   languages at the bottom; h1, lead and buttons centred in the space above
+   them. The portrait on the right (336 × 448), centred on the same middle,
+   48px from the text. Below 980px everything stacks, photo after the lead. */
+.about-intro {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  min-height: var(--section-h);
+  padding-top: var(--nav-h);
 }
-.about-hero-name {
+.about-intro__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  /* empty 1fr rows above and below the text centre it in the space above
+     the languages; the photo spans the same rows, so it shares that middle */
+  grid-template-rows: 1fr auto auto auto 1fr auto;
+  grid-template-areas:
+    ".         figure"
+    "title     figure"
+    "lead      figure"
+    "buttons   figure"
+    ".         figure"
+    "languages .";
+  column-gap: var(--space-48); /* at least 48px between text and photo */
+  padding-top: var(--space-56);
+  padding-bottom: var(--space-72); /* the photo and the languages end here */
+}
+
+.about-intro__title {
+  grid-area: title;
+  max-width: 700px;
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(36px, 5vw, 5.5rem);
-  line-height: 1.1;
+  color: var(--color-ink);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: var(--text-display--font-weight);
+}
+.about-intro__lead {
+  grid-area: lead;
+  max-width: 600px;
+  margin: 28px 0 0;
   color: var(--color-text);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
 }
-.about-hero-name em {
-  font-style: italic;
-  color: var(--color-accent-strong);
-}
-.about-hero-location {
-  border: 1px solid var(--color-border);
-  border-radius: 54px;
-  padding: 5px 14px;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  color: var(--color-text-muted);
-}
-.about-hero-desc {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  line-height: 1.7;
-  color: var(--color-text-muted);
-}
-.about-hero-ctas {
+.about-intro__buttons {
+  grid-area: buttons;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--space-12);
+  margin-top: 36px;
 }
 
-/* the photo in an arch frame: cream mat + thin outline,
-   a pink block offset behind it (bottom right) */
-.about-hero-photo {
-  align-self: center;
-  position: relative;
-  padding: 0 22px 22px 0; /* room for the offset block */
-  isolation: isolate;      /* keeps the block above the hero frame's background */
+.about-intro__languages {
+  grid-area: languages;
+  align-self: end;
+  padding-top: var(--space-56); /* at least this far below the buttons */
 }
-/* the offset block: same arch shape, moved down and right, behind the frame */
-.about-arch::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  transform: translate(var(--arch-offset, 22px), var(--arch-offset, 22px));
-  border-radius: inherit;
-  background-color: var(--color-accent-light);
+.about-intro__languages-title {
+  margin: 0 0 var(--space-16);
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 500;
 }
-.about-arch {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  margin-left: auto;
-  padding: 10px;
-  border: 1px solid var(--color-border-strong);
-  /* round top: radius larger than half the width gives a full semicircle */
-  border-radius: 999px 999px 4px 4px;
-  background-color: var(--color-surface);
-}
-.about-arch img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 999px 999px 2px 2px;
-  /* the photo is a cut-out: a muted rose fill sits behind it */
-  background-color: #876666;
-}
-
-/* ── My path: the cards in one row, arrows between ── */
-.about-path-section {
-  padding: 80px 0;
-}
-.about-path {
-  display: grid;
-  grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
-  gap: 40px; /* room for the arrows */
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.about-step {
-  --band: var(--color-sage);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 28px 22px 24px;
-  border: 1px solid var(--color-border);
-  border-top: 6px solid var(--band);
-  border-radius: 20px;
-  background-color: var(--color-surface);
-}
-/* band colour per card: green, (pink), yellow, blue, red */
-.about-step:nth-child(3) { --band: var(--color-mustard); }
-.about-step:nth-child(4) { --band: var(--color-blue); }
-.about-step:nth-child(5) { --band: var(--color-red); }
-.about-step--pink {
-  --band: var(--color-accent);
-  background-color: var(--color-accent-light);
-}
-/* Wide screens: every card shares the same rows (subgrid), so years,
-   and titles line up across the cards; the description follows
-   right below its title */
-@media (min-width: 1024px) {
-  .about-path {
-    grid-template-rows: repeat(2, auto);
-    row-gap: 0;
-  }
-  .about-step {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    row-gap: 10px;
-    justify-items: start;
-  }
-  .about-step__years { grid-row: 1; }
-  .about-step__body  { grid-row: 2; }
-
-  /* the pink card is the exception: it doesn't follow the shared rows */
-  .about-step--pink {
-    display: flex;
-  }
-}
-
-/* Pink card: an in-between step, its content in the vertical middle
-   of the card, left-aligned */
-.about-step--pink {
-  justify-content: center;
-  align-items: flex-start;
-  text-align: left;
-}
-
-/* arrow to the next card */
-.about-step:not(:last-child)::after {
-  content: '→';
-  position: absolute;
-  top: 50%;
-  right: -31px;
-  transform: translateY(-50%);
-  font-family: var(--font-body);
-  font-size: 1.6rem;
-  color: var(--color-accent-strong);
-}
-.about-step__years {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.1rem;
-  color: var(--color-text-muted);
-}
-/* title, description, tags: stacked under the year */
-.about-step__body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-.about-step__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.8rem;
-  line-height: 1.2;
-  color: var(--color-text);
-}
-.about-step__text {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: var(--color-text-body);
-}
-.about-step__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.about-step__tags li {
-  padding: 4px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 100px;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-}
-.about-step__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 14px;
-  border-radius: 12px;
-}
-
-/* Narrower screens: the cards stack, arrows point down */
-@media (max-width: 1023px) {
-  .about-path {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-  .about-step:not(:last-child)::after {
-    content: '↓';
-    top: auto;
-    right: auto;
-    bottom: -38px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-
-/* four principles in one row; two per row on tablets, one on phones */
-.about-approach-grid {
+.languages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-@media (max-width: 1100px) {
-  .about-approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* ── On my shelf: bookshelf of skills | languages and outside of UX ── */
-.about-shelf-section {
-  padding: 80px 0 100px;
-}
-.about-shelf {
-  --shelf-line: #E2D3C1;   /* the line between the two columns */
-  --pill-bg: #FBF6F0;      /* language pills and link cards */
-  display: grid;
-  grid-template-columns: 55fr 45fr;
-  padding: 48px;
-  border-radius: 20px;
-  background-color: var(--color-frame);
-}
-html.dark .about-shelf {
-  --shelf-line: var(--color-border);
-  --pill-bg: var(--color-surface);
-}
-.about-shelf__col {
+.languages__item {
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: var(--space-4);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
 }
-.about-shelf__col--books {
-  padding-right: 40px;
-  container-type: inline-size; /* the bookshelf adapts to this column's width */
-}
-.about-shelf__col--side {
-  padding-left: 40px;
-  border-left: 1px solid var(--shelf-line);
-}
-/* same style as "UX/UI designer | Germany" on the home page */
-.about-shelf__subtitle {
-  grid-column: 1 / -1;
-  margin: 0 0 28px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-/* targets of the room's shelf links (/about#skills, #languages, #hobbies):
-   stop below the fixed navbar, with "On my shelf" still in view */
-#skills, #languages, #hobbies {
-  scroll-margin-top: 160px;
-}
-.about-shelf__label {
-  margin: 0 0 16px;
-  font-family: var(--font-heading);
-  font-weight: 500;
+.languages__name {
+  color: var(--color-ink);
   font-size: 17px;
-  color: var(--color-text);
+  line-height: 1.4;
 }
-.about-shelf__label--gap { margin-top: 36px; }
-.about-shelf__text {
-  margin: 0 0 20px;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--color-text-muted);
+.languages__level {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
 }
 
-/* The bookshelf: two shelves, one above the other, books standing on a wooden plank */
-.bookshelf {
-  display: grid;
-  gap: 36px;
-}
-.bookshelf__books {
-  --scale: 1;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  min-height: 200px;
-  margin: 0;
-  padding: 0 14px;
-  list-style: none;
-}
-.bookshelf__plank {
-  height: 12px;
-  border-radius: 3px;
-  background: #A0704F;
-  box-shadow: 0 6px 0 -2px #8A5E43;
-}
-.book {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: calc(var(--book-h) * var(--scale) * 1px);
-  border-radius: 4px 4px 2px 2px;
-  background: var(--book-bg);
-  color: var(--book-fg);
-  box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.08);
-}
-.book--wide { width: 46px; }
-.book--light { border: 1.5px solid #D9C7B5; }
-.book__title {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-/* Languages: 2 × 2 pills, language left, level right */
-.about-langs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.about-lang {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 12px 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--pill-bg);
-  font-family: var(--font-body);
-  font-size: 16px;
-  color: var(--color-text);
-}
-.about-lang__level {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-accent-strong);
-}
-
-/* Outside of UX: two link cards with a small picture */
-.about-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.about-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%;
-  padding: 10px 10px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: var(--pill-bg);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-.about-card:hover,
-.about-card:focus-visible { border-color: var(--color-accent); }
-.about-card__thumb {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 96px;
+/* The portrait: a 3:4 frame (336 × 448), white, rounded; the photo fills
+   it (cover). It stands at the bottom of its column, level with the
+   languages row: both end 72px above the section's end. */
+.about-intro__figure {
+  grid-area: figure;
+  align-self: center;
+  width: 336px;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
 }
-.about-card__thumb img {
+.about-intro__photo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.about-card__row {
+
+/* Screens under 880px tall: the photo above the languages row would make
+   the intro taller than the screen (88 + 56 + 448 + 214 + 72 = 878), so
+   there it spans the languages row too and is centred in the full height */
+@media (min-width: 980px) and (max-height: 879px) {
+  .about-intro__figure {
+    grid-row: 1 / -1;
+  }
+}
+
+/* 1023px and below: languages 2 × 2 */
+@media (max-width: 1023px) {
+  .languages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Below 980px the text column would get narrower than 480px next to the
+   photo (48 + 480 + 48 + 336 + 48 = 960, plus up to 20px for a scrollbar,
+   which the media query counts but the page can't use), so the intro
+   stacks like on phones: h1 and lead, then the photo (240 × 320,
+   centred), languages and buttons */
+@media (max-width: 979px) {
+  .about-intro__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "title"
+      "lead"
+      "figure"
+      "languages"
+      "buttons";
+    padding-top: var(--space-40);
+    padding-bottom: var(--space-48);
+  }
+  .about-intro__figure {
+    align-self: start;
+    justify-self: center;
+    width: 240px;
+    margin-top: var(--space-40);
+  }
+  .about-intro__lead {
+    margin-top: var(--space-16);
+  }
+  .about-intro__languages {
+    align-self: start;
+    padding-top: var(--space-40);
+  }
+  .about-intro__buttons {
+    align-self: end;
+    margin-top: var(--space-40);
+  }
+}
+
+/* Phones: the buttons stacked, full width; less space at the bottom */
+@media (max-width: 767px) {
+  .about-intro__grid {
+    padding-bottom: var(--space-24);
+  }
+  .about-intro__buttons {
+    flex-direction: column;
+  }
+}
+
+/* ── Sections ── */
+.about-section {
+  min-height: var(--section-h);
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
+  background-color: var(--color-bg);
+}
+.about-section--surface {
+  background-color: var(--color-surface);
+}
+.about-section__title {
+  max-width: 920px;
+  margin: 0 0 var(--heading-gap);
+  color: var(--color-ink);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+.about-section__title-second {
+  color: var(--color-subtle); /* large text only: 24px and up */
+}
+
+/* ── My path: a timeline, one row per step on a 12-column grid ── */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  padding: 26px 0;
+  border-top: 1px solid var(--color-border);
+}
+.timeline__date {
+  grid-column: span 3;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  padding-top: 2px;
+}
+.timeline__title {
+  grid-column: span 4;
+  color: var(--color-ink);
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 500;
+}
+.timeline__text {
+  grid-column: span 5;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* ── Skills and tools: three groups of chips ── */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-48);
+}
+.skills__title {
+  margin: 0 0 var(--space-16);
+  color: var(--color-ink);
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.chips {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  line-height: 1.3;
+}
+
+.about-outside {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 4px;
+  gap: var(--space-24);
+  margin-top: var(--space-56);
+  padding-top: var(--space-40);
+  border-top: 1px solid var(--color-border);
 }
-.about-card__title {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 15px;
-}
-.about-card__arrow { color: var(--color-accent-strong); }
-
-/* Under 900px: one column, no line between them */
-@media (max-width: 900px) {
-  .about-shelf { grid-template-columns: 1fr; }
-  .about-shelf__col--books { padding-right: 0; }
-  .about-shelf__col--side {
-    padding-left: 0;
-    padding-top: 40px;
-    margin-top: 40px;
-    border-left: 0;
-  }
-}
-/* Narrow column (the 9-book shelf needs about 454px): slimmer books, smaller titles */
-@container (max-width: 459px) {
-  .bookshelf__books { gap: 4px; padding: 0 8px; }
-  .book { width: 26px; }
-  .book--wide { width: 28px; }
-  .book__title { font-size: 12px; }
-}
-/* Very narrow (320px screens, or zoomed in): tighter gaps so the 9-book shelf
-   fits without scrolling sideways (WCAG 1.4.10) */
-@container (max-width: 300px) {
-  .bookshelf__books { gap: 2px; padding: 0 4px; }
-}
-/* Small screens: books a little shorter so each shelf still fits */
-@media (max-width: 600px) {
-  .bookshelf__books { --scale: 0.85; min-height: 170px; padding: 0 8px; }
-  .about-lang { padding: 12px 14px; }
+.about-outside__text {
+  max-width: 640px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.6;
 }
 
-@media (max-width: 768px) {
-  /* ── Hero ── */
-  .about-hero-section {
-    padding-top: 100px;
-    padding-bottom: 0;
+@media (max-width: 899px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
   }
-  .about-hero-frame {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px 20px;
+}
+@media (max-width: 767px) {
+  .timeline__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-8);
   }
-  .about-hero-name { font-size: 2.4rem; }
-  .about-hero-location { font-size: 0.6rem; }
-  .about-hero-desc {
-    font-size: 1.3rem;
-    line-height: 1.7;
+  .timeline__date,
+  .timeline__title,
+  .timeline__text {
+    grid-column: auto;
   }
-  /* photo first, centred; then name, description, buttons */
-  .about-hero-photo {
-    order: -1;
-    justify-self: center;
-    width: 75%;
-    padding: 0 16px 16px; /* equal sides: the arch itself sits in the centre */
-    --arch-offset: 16px;
-  }
-  .about-arch { max-height: none; margin-left: 0; }
-
-  /* ── My path ── */
-  .about-path-section {
-    padding-bottom: 0;
-  }
-
-  /* ── My Approach ── */
-  .about-approach-section {
-    padding-bottom: 0 !important;
-  }
-
-  .about-approach-grid { grid-template-columns: 1fr; }
-
-  .about-approach-grid > div {
-    height: auto;
-    min-height: unset;
-  }
-
-  .about-approach-grid > div h3 {
-    font-size: 1.3rem !important;
-  }
-
-  .about-approach-grid > div p {
-    font-size: 1rem !important;
-  }
-
-  /* ── The shelf ── */
-  .about-shelf-section {
-    padding: 60px 0 60px;
-  }
-  .about-shelf {
-    padding: 28px 20px;
+  .about-outside .btn {
+    width: 100%;
   }
 }

@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
+import { useT, useLocalePath } from '../i18n'
+import LangLink from '../i18n/LangLink'
 import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import CompactFooter from '../components/CompactFooter'
 import Button from '../components/Button'
 
 const textStyle = {
@@ -29,7 +30,7 @@ function QuickLink({ href, label }) {
   }
 
   return (
-    <Link
+    <LangLink
       to={href}
       style={shared}
       onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
@@ -37,11 +38,14 @@ function QuickLink({ href, label }) {
     >
       <span style={{ fontSize: '14px' }}>→</span>
       {label}
-    </Link>
+    </LangLink>
   )
 }
 
+/* English at unknown addresses, German at unknown /de/... addresses */
 export default function PageNotFound() {
+  const t = useT()
+  const lp = useLocalePath()
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
       <Navbar />
@@ -92,7 +96,7 @@ export default function PageNotFound() {
           }}>
             <iframe
               src="https://samaiag.github.io/css-fun/anxiety/index.html"
-              title="404 illustration"
+              title={t('notFound.illustrationTitle')}
               tabIndex={-1}
               style={{ width: '100%', height: '100%', border: 'none', pointerEvents: 'none' }}
             />
@@ -117,12 +121,12 @@ export default function PageNotFound() {
           fontWeight: 500,
           marginBottom: '16px',
         }}>
-          Page{' '}
+          {t('notFound.titleStart')}{' '}
           <em style={{
             fontFamily: 'var(--font-display)',
             fontStyle: 'italic',
             color: 'var(--color-accent-strong)',
-          }}>not found</em>
+          }}>{t('notFound.titleEmphasis')}</em>
         </h1>
 
         {/* Description */}
@@ -133,25 +137,25 @@ export default function PageNotFound() {
           maxWidth: '400px',
           margin: '0 0 40px',
         }}>
-          Looks like this page wandered off. It might have been moved, deleted, or perhaps it never existed.
+          {t('notFound.text')}
         </p>
 
         {/* CTA buttons */}
         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '56px' }}>
-          <Button href="/" variant="primary">Back to home</Button>
-          <Button href="/work" variant="secondary">View my work</Button>
+          <Button href={lp('/')} variant="primary">{t('notFound.home')}</Button>
+          <Button href={lp('/work')} variant="secondary">{t('notFound.work')}</Button>
         </div>
 
         {/* Quick links */}
         <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <QuickLink href="/work" label="Projects" />
-          <QuickLink href="/about" label="About" />
-          <QuickLink href="/contact" label="Contact" />
+          <QuickLink href="/work" label={t('notFound.linkProjects')} />
+          <QuickLink href="/about" label={t('nav.about')} />
+          <QuickLink href="/contact" label={t('nav.contact')} />
         </div>
 
       </main>
 
-      <Footer />
+      <CompactFooter />
     </div>
   )
 }

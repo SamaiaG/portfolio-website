@@ -1,25 +1,29 @@
 import Navbar from '../components/Navbar'
-import Hero from '../components/Hero'
-import HomeIntro from '../components/HomeIntro'
+import HomeHero from '../components/HomeHero'
 import SelectedWork from '../components/SelectedWork'
-import MobileTiles from '../components/MobileTiles'
-import Footer from '../components/Footer'
-import FadeIn from '../components/FadeIn'
+import HowIWork from '../components/HowIWork'
+import SiteFooter from '../components/SiteFooter'
+import Splash from '../components/Splash'
+import HeroEntrance from '../components/HeroEntrance'
 import './home.css'
 
-// Home: the room (hero), then intro, selected work, footer.
-// Phones: selected work becomes a swipe carousel, and 2×2 tiles follow it.
+// Home: four sections, each at least one screen tall: the hero (the girl at
+// her laptop, text in the corners), Selected work, How I work, and the dark
+// closing section with the footer.
 export default function Home() {
   return (
-    <div className="home-page" style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
+    <div className="home-page">
       <Navbar />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <FadeIn><HomeIntro /></FadeIn>
-        <FadeIn delay={0.05}><SelectedWork /></FadeIn>
-        <MobileTiles />
+        <HomeHero />
+        <SelectedWork />
+        <HowIWork />
       </main>
-      <FadeIn><Footer /></FadeIn>
+      <SiteFooter />
+      {/* phones, first visit of the session: the intro overlay */}
+      <Splash />
+      {/* 768px and up, first visit of the session: the hero's entrance */}
+      <HeroEntrance />
     </div>
   )
 }

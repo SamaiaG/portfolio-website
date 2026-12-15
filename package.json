@@ -10,13 +10,15 @@
     "build": "vite build",
     "postbuild": "node scripts/prerender-head.mjs",
     "lint": "eslint .",
+    "i18n:check": "node scripts/i18n-check.mjs",
     "a11y": "npm run build && node scripts/a11y.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router-dom": "^7.15.1"
+    "react-router-dom": "^7.15.1",
+    "simple-icons": "^16.41.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

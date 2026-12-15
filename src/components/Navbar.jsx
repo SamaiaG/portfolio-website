@@ -1,60 +1,65 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useTheme, toggleTheme } from '../theme'
+import { useLang, useT, useSwitchTarget } from '../i18n'
+import { LANG_NAMES, stripLang } from '../i18n/languages'
+import LangLink from '../i18n/LangLink'
 import './navbar.css'
 
 const links = [
-  // case studies live under /work/..., so Work stays highlighted there
-  { to: '/', label: 'Home', match: p => p === '/' },
-  { to: '/work', label: 'Work', match: p => p.startsWith('/work') },
-  // Explorations is not in the menu: it's reached from the sketchbook on the
-  // room's desk and from the "CSS Illustrations" link on the About page
-  { to: '/about', label: 'About me', match: p => p.startsWith('/about') },
-  { to: '/contact', label: 'Contact', match: p => p.startsWith('/contact') },
+  // case studies live under /work/..., so Work stays marked there
+  { to: '/work', label: 'nav.work', match: p => p.startsWith('/work') },
+  { to: '/about', label: 'nav.about', match: p => p.startsWith('/about') },
+  { to: '/contact', label: 'nav.contact', match: p => p.startsWith('/contact') },
 ]
 
+function NavLinks({ onNavigate, className = 'text-link nav__link' }) {
+  const t = useT()
+  // the same item is marked in both languages: compare without /de
+  const path = stripLang(useLocation().pathname)
+  return links.map(l => (
+    <LangLink
+      key={l.to}
+      to={l.to}
+      className={className}
+      aria-current={l.match(path) ? 'page' : undefined}
+      onClick={onNavigate}
+    >
+      {t(l.label)}
+    </LangLink>
+  ))
+}
 
-function NavLinks({ pathname, onNavigate }) {
+/* The other language: the same page in that language (/work/pentis ↔
+   /de/work/pentis). Shows "DE" or "EN"; its name is the language's own
+   ("Deutsch", "English"), read in that language (lang). */
+function LangSwitch({ onNavigate }) {
+  const { lang, to, state } = useSwitchTarget()
   return (
-    <>
-      {links.map(l => (
-        <Link
-          key={l.to}
-          to={l.to}
-          className="nav__link"
-          aria-current={l.match(pathname) ? 'page' : undefined}
-          onClick={onNavigate}
-        >
-          {l.label}
-        </Link>
-      ))}
-    </>
+    <Link to={to} state={state} className="nav__lang-option" lang={lang} hrefLang={lang} onClick={onNavigate}>
+      <span aria-hidden="true">{LANG_NAMES[lang].short}</span>
+      <span className="sr-only">{LANG_NAMES[lang].name}</span>
+    </Link>
   )
 }
 
-/* Lamp: switches the whole site (and the room) between day and night.
-   A toggle button: the name stays "Dark mode", aria-pressed says whether it
-   is on (a name that also flipped would announce the state twice). The
-   tooltip says what a click does. */
-function LampToggle() {
-  const dark = useTheme() === 'night'
-  const tip = dark ? 'Switch the lamp off (light mode)' : 'Switch the lamp on (dark mode)'
+/* The current language: plain text, marked as current */
+function LangCurrent() {
+  const lang = useLang()
   return (
-    <button type="button" className="nav__lamp" onClick={toggleTheme} aria-pressed={dark} aria-label="Dark mode" title={tip}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {/* shade, stem, base */}
-        <path d="M8 3h8l3 7H5z" fill={dark ? 'currentColor' : 'none'} />
-        <path d="M12 10v11M8 21h8" />
-        {/* light rays when on */}
-        {dark && <path d="M7 13l-2 2M17 13l2 2M12 13v1.5" />}
-      </svg>
-    </button>
+    <span className="nav__lang-option nav__lang-option--current" aria-current="true" lang={lang}>
+      <span aria-hidden="true">{LANG_NAMES[lang].short}</span>
+      <span className="sr-only">{LANG_NAMES[lang].name}</span>
+    </span>
   )
 }
 
+/* Navbar: logo + name left; Work, About, Contact, EN / DE and
+   "Send a message" right. Below 1024px: logo + name, the other language
+   and the menu button; the menu opens below the bar. */
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { pathname } = useLocation()
+  const t = useT()
+  const lang = useLang()
   const close = () => setMenuOpen(false)
   const toggleRef = useRef(null)
 
@@ -72,24 +77,30 @@ export default function Navbar() {
 
   return (
     <header className="nav-wrap">
-      <nav className="nav" aria-label="Main">
-        <div className="nav__bar">
-          <Link to="/" className="nav__brand" onClick={close}>
-            {/* The logo is the only thing in this link, so its alt names the link.
-                Two versions: the CSS shows the light or dark one to match the theme
-                (the hidden one is display: none, so it is never read out twice) */}
-            <img className="nav__logo nav__logo--light" src="/assets/sg-logo.svg" alt="Samaia Gahramanov, home" width="44" height="44" />
-            <img className="nav__logo nav__logo--dark" src="/assets/sg-logo-dark.svg" alt="Samaia Gahramanov, home" width="44" height="44" />
-          </Link>
+      <nav className="nav" aria-label={t('nav.ariaMain')}>
+        <div className="container nav__bar">
+          <LangLink to="/" className="nav__brand" onClick={close}>
+            <span className="logo-tile" aria-hidden="true">{t('common.logoInitials')}</span>
+            <span className="nav__name">{t('common.brandName')}</span>
+          </LangLink>
 
-          {/* Right: links (desktop) + lamp, or lamp + menu toggle (mobile) */}
           <div className="nav__right">
+            {/* wide screens */}
             <div className="nav__links">
-              <NavLinks pathname={pathname} />
+              <NavLinks />
             </div>
-            <LampToggle />
+            {/* EN / DE, always in this order; the current one is plain text */}
+            <div className="nav__lang nav__lang--wide" role="group" aria-label={t('nav.ariaLanguage')}>
+              {lang === 'en' ? <LangCurrent /> : <LangSwitch />}
+              <span className="nav__lang-sep" aria-hidden="true">/</span>
+              {lang === 'de' ? <LangCurrent /> : <LangSwitch />}
+            </div>
+            <LangLink to="/contact" className="btn btn-primary nav__cta">{t('common.sendMessage')}</LangLink>
 
-            {/* Mobile menu toggle */}
+            {/* narrow screens: only the other language */}
+            <div className="nav__lang nav__lang--narrow">
+              <LangSwitch onNavigate={close} />
+            </div>
             <button
               ref={toggleRef}
               type="button"
@@ -97,9 +108,9 @@ export default function Navbar() {
               onClick={() => setMenuOpen(o => !o)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={t('nav.openMenu')}
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" focusable="false">
                 {menuOpen
                   ? <path d="M6 6l12 12M18 6L6 18" />
                   : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -111,7 +122,10 @@ export default function Navbar() {
         {/* Mobile menu: always in the page (so aria-controls points at it),
             hidden while closed */}
         <div id="mobile-menu" className="nav__menu" hidden={!menuOpen}>
-          <NavLinks pathname={pathname} onNavigate={close} />
+          <div className="container nav__menu-inner">
+            <NavLinks onNavigate={close} className="nav__menu-link" />
+            <LangLink to="/contact" className="btn btn-primary nav__menu-cta" onClick={close}>{t('common.sendMessage')}</LangLink>
+          </div>
         </div>
       </nav>
     </header>

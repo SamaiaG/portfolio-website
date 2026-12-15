@@ -1,77 +1,61 @@
-/* Back button at the same height as on the About page */
-.work-page {
-  padding-top: 110px;
-  padding-bottom: 100px;
-}
-@media (max-width: 768px) {
-  .work-page { padding-top: 100px; }
+/* ── Work overview ─────────────────────────────────────────────
+   Header (h1 + one line), then every project as a card: 3 columns on
+   desktop, 2 on tablets, 1 on phones. The card itself: WorkCard.jsx +
+   src/components/work-card.css. Tokens from src/theme.css. */
+
+.work-screen {
+  background-color: var(--color-bg);
 }
 
-/* Page header: back link, title, description */
-.work-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin: 0 0 48px;
+.work-page {
+  padding-top: calc(var(--nav-h) + var(--space-72));
+  padding-bottom: var(--space-120);
+  /* cards: white on the bg page (on Home they are bg on a white section) */
+  --work-card-bg: var(--color-surface);
 }
-.work-page > .back-btn {
-  margin-bottom: 24px;
+
+.work-head {
+  margin-bottom: var(--space-56);
 }
 .work-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(36px, 4.6vw, 56px);
-  line-height: 1.12;
-  color: var(--color-text);
-}
-.work-title em {
-  font-style: italic;
-  color: var(--color-accent-strong);
+  color: var(--color-ink);
+  font-size: var(--text-display);
+  font-weight: var(--text-display--font-weight);
+  font-style: normal;
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
 }
 .work-desc {
-  max-width: 56ch;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.35rem;
-  line-height: 1.6;
-  color: var(--color-text-body);
+  max-width: 620px;
+  margin: var(--space-24) 0 0;
+  color: var(--color-text);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  text-wrap: pretty; /* no single word alone on the last line */
 }
 
-@media (max-width: 768px) {
-  .work-head {
-    margin: 0 0 32px;
-  }
-  .work-desc {
-    font-size: 1.15rem;
-  }
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-  /* projects stack to single column */
-  .work-projects-grid {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
+@media (max-width: 1023px) {
+  .work-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  /* card image area */
-  .work-projects-grid a > div:first-child {
-    flex: 0 0 16rem !important;
+@media (max-width: 767px) {
+  .work-page {
+    padding-top: calc(var(--nav-h) + var(--space-48));
+    padding-bottom: var(--space-72);
   }
-
-  /* project card title */
-  .work-projects-grid .pcard__title {
-    font-size: 1.6rem !important;
+  .work-list {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  /* type label (first p) */
-  .work-projects-grid p:first-of-type {
-    font-size: 0.7rem !important;
-  }
-
-  /* description (second p) */
-  .work-projects-grid p:last-of-type {
-    font-size: 1rem !important;
-  }
-
-
 }

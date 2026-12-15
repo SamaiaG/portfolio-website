@@ -14,24 +14,22 @@ html {
 }
 
 body {
-  font-family: var(--font-body);
+  margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);           /* 16px: px, so the 80% root size doesn't shrink it */
+  line-height: var(--text-body--line-height);
   -webkit-font-smoothing: antialiased;
-  }
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  margin: 0;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
 }
 
-/* Headings: Playfair Display 600 */
-h1, h2, h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
+/* Headings: Geist 500, ink. Sizes from the type scale (src/theme.css);
+   pages may still set their own until they are restyled. */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
 }
 
 /* Day/night switch: colours fade over ~0.5s, only while switching
@@ -45,27 +43,35 @@ html.theme-fading *::after {
 /* Form fields follow the theme */
 input, textarea, select {
   background-color: var(--color-input);
-  color: var(--color-text);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-/* Skip links (SkipLink.jsx): off screen until focused, then top left,
-   above the nav */
+/* Skip links (SkipLink.jsx): visually hidden (like .sr-only) until they get
+   keyboard focus, then a small white pill fixed top left, above the nav.
+   Never visible while scrolling or in screenshots. */
 .skip-link {
   position: fixed;
   top: 12px;
   left: 12px;
   z-index: 100;
-  padding: 10px 18px;
-  border-radius: 999px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
-  color: var(--color-accent-strong);
-  font: 500 16px/1.3 var(--font-heading);
+  color: var(--color-accent);
+  font: 500 15px/1.3 var(--font-sans);
   text-decoration: underline;
-  box-shadow: 0 2px 10px var(--color-shadow);
-  transform: translateY(calc(-100% - 24px));
 }
-.skip-link:focus {
-  transform: none;
+.skip-link:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 /* <main> and other skip targets get focus from script only: no ring around
    the whole page */
@@ -74,28 +80,160 @@ input, textarea, select {
   outline: none;
 }
 
-/* Visible keyboard focus everywhere */
+/* Visible keyboard focus on every interactive element */
 :focus-visible {
-  outline: 3px solid var(--color-accent-strong);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-h1 { font-size: 51px; font-weight: 600; }
-h2 { font-size: 32px; font-weight: 600; }
-h3 { font-size: 22px; font-weight: 600; }
-h4 { font-size: 16px; font-weight: 500; }
-h5 { font-size: 13px; font-weight: 500; }
-h6 { font-size: 11px; font-weight: 500; letter-spacing: 0; }
+h1 {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+}
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+/* never below 14px */
+h4 { font-size: var(--text-body);  line-height: 1.4; }
+h5 { font-size: var(--text-small); line-height: 1.4; }
+h6 { font-size: var(--text-meta);  line-height: 1.4; }
 
 .container {
-  /* max content width 1200px + 24px side padding.
+  /* max content width 1200px, centred; side padding 20px on phones, 48px
+     from tablets up (--gutter), the same on both sides.
      !important: some sections set an inline `padding: 'Npx 0'` */
   width: 100%;
-  max-width: calc(1200px + 48px);
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+
+/* ── Buttons ──────────────────────────────────────────────
+   .btn + .btn-primary | .btn-secondary; .btn-secondary.btn-on-dark in the
+   dark closing section. Pills, 16px/500, 52px tall. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 52px;
+  padding: 16px 26px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 18px; /* 16 + 18 + 16 + 2 × 1 border = 52px */
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-button) var(--ease-out),
+    background-color var(--dur-button) var(--ease-out),
+    border-color var(--dur-button) var(--ease-out),
+    color var(--dur-button) var(--ease-out);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); opacity: 1; }
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.btn-primary:hover { background-color: var(--color-accent-hover); }
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+.btn-secondary:hover { border-color: var(--color-ink); }
+
+.btn-secondary.btn-on-dark {
+  border-color: var(--color-on-dark-button-border);
+  color: var(--color-on-dark);
+}
+.btn-secondary.btn-on-dark:hover { border-color: #FFFFFF; }
+
+/* Logo tile: "SG" on the accent colour (navbar, footer) */
+.logo-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ── Motion ───────────────────────────────────────────────
+   Hero entrance: fade + rise 18px, once on load; the image 150ms later. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-enter {
+  animation: rise-in var(--dur-hero) var(--ease-out) both;
+}
+.hero-enter--image {
+  animation-delay: var(--delay-hero-image);
+}
+
+/* Linked cards: lift 2px with the hover shadow; the image inside zooms a
+   little (.card-link__image on the image's wrapper: overflow hidden) */
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--dur-card) var(--ease-out),
+    box-shadow var(--dur-card) var(--ease-out);
+}
+.card-link__image {
+  overflow: hidden;
+}
+.card-link__image img {
+  display: block;
+  transition: scale var(--dur-card-image) var(--ease-out);
+}
+@media (hover: hover) {
+  .card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .card-link:hover .card-link__image img {
+    scale: 1.03;
+  }
+}
+
+/* Text links: the underline draws in from the left on hover. For links
+   that stand on their own (nav, "View project"); links inside running
+   text keep a visible underline. */
+.text-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--dur-link) var(--ease-out);
+}
+.text-link:hover {
+  background-size: 100% 1px;
 }
 
 @keyframes marquee {
@@ -105,6 +243,17 @@ h6 { font-size: 11px; font-weight: 500; letter-spacing: 0; }
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ── Label rows (MetaParts) ──
+   A thin vertical line between the parts of a short label row. */
+.meta-divider {
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin: 0 var(--space-12);
+  vertical-align: -0.1em;
+  background: var(--color-border-strong);
 }
 
 /* ── Global tap / click feedback ── */
@@ -137,8 +286,8 @@ button:active,
   }
 }
 
-/* Reduced motion: switch off loops (e.g. the skills marquee), fades and
-   smooth scrolling across the site */
+/* Reduced motion: no animation, no transitions, no smooth scrolling,
+   anywhere on the site (elements show in their final state) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -146,8 +295,16 @@ button:active,
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  /* no hover movement either (the card shadow still shows) */
+  .btn:hover,
+  .btn:active,
+  .card-link:hover {
+    transform: none;
+  }
+  .card-link:hover .card-link__image img {
+    scale: none;
   }
 }

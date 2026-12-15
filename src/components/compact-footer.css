@@ -1,0 +1,129 @@
+/* ── Compact footer (CompactFooter.jsx) ────────────────────
+   Dark, 320px tall on desktop: the closing line + one button at the top,
+   logo, links and legal row at the bottom (space-between). Phones: height
+   auto, the top row stacks, the links wrap. Tokens: src/theme.css. */
+.cfooter {
+  display: flex;
+  min-height: 320px;
+  padding-top: 64px;
+  padding-bottom: 40px;
+  background-color: var(--color-dark-bg);
+  color: var(--color-on-dark);
+}
+.cfooter__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-32);
+}
+/* the wine focus ring is too faint on the dark background (2.3:1): light
+   ring here (14:1) */
+.cfooter :focus-visible {
+  outline-color: var(--color-on-dark);
+}
+
+.cfooter__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-24);
+}
+.cfooter__title {
+  margin: 0;
+  color: var(--color-on-dark);
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.cfooter__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-on-dark-border);
+}
+.cfooter__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16) var(--space-32);
+}
+.cfooter__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 44px;
+  color: var(--color-on-dark);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.cfooter__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.cfooter__links,
+.cfooter__legal {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cfooter__links {
+  gap: var(--space-4) 28px;
+}
+/* same underline-on-hover as the navbar (.text-link), at text level */
+.cfooter__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-on-dark);
+  font-size: 15px;
+  background-position: 0 calc(50% + 0.85em);
+}
+
+.cfooter__copy {
+  margin: 0;
+}
+.cfooter__legal {
+  gap: var(--space-24);
+}
+.cfooter__copy,
+.cfooter__legal a {
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-meta);
+}
+.cfooter__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+@media (max-width: 767px) {
+  .cfooter {
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+  .cfooter__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cfooter__title {
+    font-size: 24px;
+  }
+  .cfooter__button {
+    width: 100%;
+  }
+  .cfooter__links {
+    column-gap: var(--space-24);
+  }
+}

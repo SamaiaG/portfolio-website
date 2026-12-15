@@ -1,8 +1,11 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import projects from '../data/projects.json'
 import imageSizes from '../data/image-sizes.json'
+import { DICTS, PROJECTS, useLang } from '../i18n'
+import { LANGS, OG_LOCALES } from '../i18n/languages'
 import { seoFor } from './pages'
+
+const CONTENT = Object.fromEntries(LANGS.map(l => [l, { dict: DICTS[l], projects: PROJECTS[l] }]))
 
 /* Sets the head tag `selector` (already in index.html) to `value`; creates it if missing */
 function setTag(selector, attr, value, create) {
@@ -18,16 +21,42 @@ function setTag(selector, attr, value, create) {
 const meta = (key, value, by = 'property') =>
   setTag(`meta[${by}="${key}"]`, 'content', String(value), { tag: 'meta', attrs: { [by]: key } })
 
-/* Keeps <title>, description, canonical and the social tags in step with the route.
+/* Replaces every tag matching `selector` with one per item */
+function replaceTags(selector, items, make) {
+  document.head.querySelectorAll(selector).forEach(el => el.remove())
+  items.forEach(item => document.head.appendChild(make(item)))
+}
+
+/* Keeps <html lang>, <title>, description, canonical, the hreflang links and
+   the social tags in step with the route.
    The same values are written into static HTML at build time (scripts/prerender-head.mjs). */
 export default function Seo() {
   const { pathname } = useLocation()
+  // the page's language (on Impressum / Datenschutz: the navbar's and footer's)
+  const lang = useLang()
 
   useEffect(() => {
-    const s = seoFor(pathname, projects, imageSizes)
+    const s = seoFor(pathname, CONTENT, imageSizes)
+    document.documentElement.lang = lang
     document.title = s.title
     meta('description', s.description, 'name')
     setTag('link[rel="canonical"]', 'href', s.url, { tag: 'link', attrs: { rel: 'canonical' } })
+    replaceTags('link[rel="alternate"][hreflang]', s.alternates, a => {
+      const link = document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = a.hreflang
+      link.href = a.href
+      return link
+    })
+    meta('og:locale', s.ogLocale)
+    replaceTags('meta[property="og:locale:alternate"]',
+      s.alternates.length ? Object.values(OG_LOCALES).filter(l => l !== s.ogLocale) : [],
+      locale => {
+        const el = document.createElement('meta')
+        el.setAttribute('property', 'og:locale:alternate')
+        el.setAttribute('content', locale)
+        return el
+      })
     meta('og:title', s.title)
     meta('og:description', s.ogDescription)
     meta('og:url', s.url)
@@ -43,7 +72,7 @@ export default function Seo() {
     const robots = document.head.querySelector('meta[name="robots"]')
     if (s.robots) meta('robots', s.robots, 'name')
     else if (robots) robots.remove()
-  }, [pathname])
+  }, [pathname, lang])
 
   return null
 }

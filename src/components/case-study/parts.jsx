@@ -2,10 +2,13 @@
    The page template (src/pages/ProjectPage.jsx) picks one pattern per section. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { useT } from '../../i18n'
+import LangLink from '../../i18n/LangLink'
 import ImageLightbox from '../ImageLightbox'
 import { trapFocus } from '../trapFocus'
 import ExternalArrow from '../ExternalArrow'
+import MetaParts from '../MetaParts'
+import WorkCard from '../WorkCard'
 import imageSizes from '../../data/image-sizes.json'
 import './case-study.css'
 
@@ -33,87 +36,106 @@ export function Img({ src, alt, eager = false, ...rest }) {
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
 
 /* ── Hero ─────────────────────────────────────────────────── */
-export function BackLink() {
-  return (
-    <Link to="/work" className="cs-back">
-      <span aria-hidden="true">←</span> All work
-    </Link>
-  )
-}
 
-/* Pills above the title: first rose, second sage, then amber, blue */
-const TAG_TONES = ['rose', 'sage', 'amber', 'blue']
-export function Tags({ items }) {
-  if (!items.length) return null
+/* Hero (first screen): back link, meta line, h1, intro, the main link
+   (live site / game / prototype) and the facts on the left; the hero image
+   in a tile on the right, linking to the same place.
+   cta: { label, href } or null. facts: [{ label, value, href? }] */
+export function CsHero({ meta, title, intro, cta, facts, image, imageAlt }) {
+  const tileImage = image && <Img src={image} alt={imageAlt} eager fetchPriority="high" />
   return (
-    <ul className="cs-tags" aria-label="Project tags">
-      {items.map((t, i) => <li key={t} className={`cs-tag cs-tag--${TAG_TONES[i % TAG_TONES.length]}`}>{t}</li>)}
-    </ul>
-  )
-}
-
-export function HeroImage({ src, alt }) {
-  if (!src) return null
-  return (
-    <div className="cs-hero__image">
-      <Img src={src} alt={alt} eager fetchPriority="high" />
-    </div>
-  )
-}
-
-/* Facts row: Role · Duration · Tools · Client, the link buttons at the end */
-export function FactsRow({ items, links = [] }) {
-  if (!items.length && !links.length) return null
-  return (
-    <div className="cs-facts" style={{ '--n': items.length }}>
-      <dl className="cs-facts__list">
-        {items.map(f => (
-          <div key={f.label} className="cs-fact">
-            <dt>{f.label}</dt>
-            <dd>
-              {f.href ? (
-                <a href={f.href} target="_blank" rel="noopener">
-                  {f.value}{'\u00a0'}<ExternalArrow /><NewTab />
-                </a>
-              ) : f.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <LinkButtons links={links} className="cs-facts__buttons" />
-    </div>
-  )
-}
-
-/* Summary box: Problem | What I did | Solution | Result */
-export function Summary({ items }) {
-  const cells = items.filter(c => c.text)
-  if (!cells.length) return null
-  return (
-    <dl className="cs-summary-box" aria-label="Project summary">
-      {cells.map(c => (
-        <div key={c.label} className="cs-summary-box__cell">
-          <dt className="cs-small-label">{c.label}</dt>
-          <dd>{c.text}</dd>
+    <header className="cs-hero">
+      <div className="container cs-hero__grid">
+        <div className="cs-hero__text">
+          <div className="cs-hero__back hero-enter"><BackLink /></div>
+          {meta?.length > 0 && <p className="cs-hero__meta hero-enter"><MetaParts parts={meta} /></p>}
+          <h1 className="cs-h1 hero-enter">{title}</h1>
+          {intro && <p className="cs-intro hero-enter">{intro}</p>}
+          {cta && (
+            <div className="cs-hero__cta hero-enter">
+              <a className="btn btn-primary" href={cta.href} target="_blank" rel="noopener">
+                {cta.label}<ExternalArrow /><NewTab />
+              </a>
+            </div>
+          )}
+          {facts.length > 0 && (
+            <dl className="cs-facts hero-enter">
+              {facts.map(f => (
+                <div key={f.label} className="cs-fact">
+                  <dt>{f.label}</dt>
+                  <dd>
+                    {f.href ? (
+                      <a className="cs-fact__link" href={f.href} target="_blank" rel="noopener">
+                        {f.value}{'\u00a0'}<ExternalArrow /><NewTab />
+                      </a>
+                    ) : f.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-      ))}
-    </dl>
+        {image && (
+          cta ? (
+            <a className="cs-hero__tile hero-enter hero-enter--image" href={cta.href} target="_blank" rel="noopener">
+              {tileImage}<NewTab />
+            </a>
+          ) : (
+            <div className="cs-hero__tile hero-enter hero-enter--image">{tileImage}</div>
+          )
+        )}
+      </div>
+    </header>
   )
 }
+
+/* Project summary (second screen): a one-line takeaway in the heading and
+   four cards. items: [{ label, text }] */
+export function ProjectSummary({ takeaway, items }) {
+  const cards = items.filter(c => c.text)
+  if (!cards.length) return null
+  return (
+    <section className="cs-summary" aria-labelledby="cs-summary-title">
+      <div className="container">
+        <h2 id="cs-summary-title" className="cs-summary__title">
+          Project summary.
+          {takeaway && <span className="cs-summary__title-second"> {takeaway}</span>}
+        </h2>
+        <ul className="cs-summary__grid">
+          {cards.map(c => (
+            <li key={c.label} className="cs-summary__card">
+              <h3 className="cs-summary__label">{c.label}</h3>
+              <p className="cs-summary__text">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+export function BackLink() {
+  const t = useT()
+  return (
+    <LangLink to="/work" className="cs-back">
+      <span aria-hidden="true">←</span> {t('caseStudy.allWork')}
+    </LangLink>
+  )
+}
+
 
 /* ── Table of contents: chapters, the current one highlighted ── */
 export function Toc({ chapters }) {
   const [active, setActive] = useState(chapters[0]?.id)
   useEffect(() => {
-    // the active chapter is the last one whose opener has passed
-    // the top of the screen (just below the navbar)
+    // the active chapter is the last one whose opener has crossed a line
+    // 30% down the screen
     let frame = 0
     const update = () => {
       frame = 0
       let current = chapters[0]?.id
       for (const c of chapters) {
         const el = document.getElementById(c.id)
-        if (el && el.getBoundingClientRect().top <= 160) current = c.id
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.3) current = c.id
       }
       setActive(current)
     }
@@ -499,7 +521,8 @@ const PauseIcon = () => (
 
 /* inView: play while on screen (the row of phones).
    startAt: start from this second and play right away (the enlarged copy). */
-function PhonePlayer({ src, alt, inView = false, startAt, onEnlarge }) {
+function PhonePlayer({ src, alt, poster, inView = false, startAt, onEnlarge }) {
+  const t = useT()
   const ref = useRef(null)
   const [still] = useState(reducedMotion)
   const [playing, setPlaying] = useState(false)
@@ -537,6 +560,8 @@ function PhonePlayer({ src, alt, inView = false, startAt, onEnlarge }) {
         className="cs-phone__screen"
         // #t: Safari shows the first frame as a still with preload="metadata"
         src={still && startAt == null ? `${src}#t=0.001` : src}
+        // the first frame as a still, so the phone isn't empty before it plays
+        poster={poster}
         muted
         loop
         playsInline
@@ -549,16 +574,17 @@ function PhonePlayer({ src, alt, inView = false, startAt, onEnlarge }) {
         <button
           type="button"
           className="cs-phone__enlarge"
-          aria-label={alt ? `Open larger video: ${alt}` : 'Open larger video'}
+          // the name starts with the visible text ("Click to enlarge")
+          aria-label={alt ? t('caseStudy.enlargeVideo', { alt }) : t('caseStudy.enlargeVideoNoAlt')}
           onClick={() => onEnlarge(ref.current)}
         >
-          <span className="cs-img__pill" aria-hidden="true">Click to enlarge</span>
+          <span className="cs-img__pill" aria-hidden="true">{t('caseStudy.clickToEnlarge')}</span>
         </button>
       )}
       <button
         type="button"
         className={`cs-phone__play${playing ? '' : ' is-paused'}`}
-        aria-label={playing ? 'Pause video' : 'Play video'}
+        aria-label={playing ? t('caseStudy.pauseVideo') : t('caseStudy.playVideo')}
         onClick={toggle}
       >
         {playing ? <PauseIcon /> : <PlayIcon />}
@@ -574,6 +600,7 @@ function PhonePlayer({ src, alt, inView = false, startAt, onEnlarge }) {
 /* The enlarged video: a bigger phone on the dimmed page.
    Closes with the ✕, Escape or a click outside the phone. */
 function VideoLightbox({ flow, startAt, onClose }) {
+  const t = useT()
   const closeRef = useRef(null)
   const rootRef = useRef(null)
   useEffect(() => {
@@ -595,13 +622,13 @@ function VideoLightbox({ flow, startAt, onClose }) {
         className="cs-vlb__box"
         role="dialog"
         aria-modal="true"
-        aria-label={flow.caption || flow.alt || 'Enlarged video'}
+        aria-label={flow.caption || flow.alt || t('caseStudy.enlargedVideo')}
         onClick={e => e.stopPropagation()}
       >
-        <PhonePlayer src={flow.src} alt={flow.alt} startAt={startAt} />
+        <PhonePlayer src={flow.src} alt={flow.alt} poster={flow.poster} startAt={startAt} />
         {flow.caption && <p className="cs-vlb__caption">{flow.caption}</p>}
       </div>
-      <button ref={closeRef} type="button" className="cs-vlb__close" aria-label="Close" onClick={onClose}>✕</button>
+      <button ref={closeRef} type="button" className="cs-vlb__close" aria-label={t('caseStudy.close')} onClick={onClose}>✕</button>
     </div>,
     document.body
   )
@@ -631,7 +658,7 @@ export function PhoneFlows({ flows }) {
     <div className="cs-flows">
       {items.map((f, i) => (
         <figure key={f.src} className="cs-flow">
-          <PhonePlayer src={f.src} alt={f.alt} inView onEnlarge={video => enlarge(i, video)} />
+          <PhonePlayer src={f.src} alt={f.alt} poster={f.poster} inView onEnlarge={video => enlarge(i, video)} />
           {f.caption && <figcaption>{f.caption}</figcaption>}
         </figure>
       ))}
@@ -640,22 +667,15 @@ export function PhoneFlows({ flows }) {
   )
 }
 
-/* ── Next project ─────────────────────────────────────────── */
+/* ── Next project: the same card as on Home and the Work page (WorkCard) ── */
 export function NextProject({ project }) {
   if (!project) return null
   return (
-    <div className="cs-next-row">
-      <Link to={project.slug} className="cs-next">
-        <span className="cs-next__text">
-          <span className="cs-next__label">Next project</span>
-          <span className="cs-next__title">{project.title}</span>
-        </span>
-        {project.cardImage && (
-          <span className="cs-next__thumb">
-            <Img src={project.cardImage} alt="" />
-          </span>
-        )}
-      </Link>
-    </div>
+    <section className="cs-next" aria-labelledby="cs-next-title">
+      <h2 id="cs-next-title" className="cs-next__label">Next project</h2>
+      <ul className="cs-next__list">
+        <WorkCard project={project} />
+      </ul>
+    </section>
   )
 }

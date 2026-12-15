@@ -1,0 +1,22 @@
+{
+  "_comment": "Keys in en.json whose German text is meant to be the same (names, brands, levels). npm run i18n:check doesn't list them as untranslated. * matches one part of a key.",
+  "keys": [
+    "common.brandName",
+    "common.logoInitials",
+    "footer.linkedin",
+    "footer.copyright",
+    "footer.impressum",
+    "about.languages.1.level",
+    "about.languages.2.level",
+    "about.languages.3.level",
+    "about.skills.groups.1.items.*",
+    "about.skills.groups.2.items.0",
+    "about.skills.groups.2.items.1",
+    "about.skills.groups.2.items.2",
+    "about.skills.groups.2.items.3",
+    "about.skills.groups.2.items.4",
+    "about.skills.groups.2.items.6",
+    "explorations.pickTitle",
+    "seo.caseTitle"
+  ]
+}

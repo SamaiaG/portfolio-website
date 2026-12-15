@@ -1,3 +1,7 @@
+/* Room illustration – kept for the Explorations page. Not used on Home.
+   Styles of the old hero (word reveal, the two-column hero before the room)
+   and, at the end, the room hero's own wrapper (RoomHero.jsx). */
+
 /* ── Heading word reveal ── */
 @keyframes wordSlideUp {
   from { transform: translateY(115%); }
@@ -122,5 +126,20 @@
 
   .hero-scroll {
     display: none;
+  }
+}
+
+
+/* ── RoomHero.jsx: the room, one screen tall (moved from src/pages/home.css).
+   On phones also the buttons area below the first screen; --hero-below must
+   match --below in public/assets/girl_current/css/mobile.css */
+.room-hero {
+  --hero-below: 152px;
+  height: 100vh;
+  height: 100svh;
+}
+@media (max-width: 700px) {
+  .room-hero {
+    height: calc(100svh + var(--hero-below));
   }
 }

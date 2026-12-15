@@ -1,40 +1,234 @@
 /* ── Design tokens ────────────────────────────────────────
-   Light values live in @theme (Tailwind exposes them as CSS variables).
-   Dark values override them when <html> has the class "dark"
-   (switched by the lamp; see src/theme.js).
-   Every UI colour must come from one of these variables. */
-@theme {
-  /* Fonts */
-  --font-display: 'Playfair Display', serif;   /* headings */
-  --font-heading: 'DM Sans', sans-serif;       /* UI text: nav, labels, buttons */
-  --font-body:    'DM Sans', sans-serif;       /* body text */
+   Minimal, clean, grown up: one neutral background, one wine accent, one
+   typeface (Geist, self-hosted: public/fonts/geist.css).
 
-  /* Surfaces */
-  --color-bg:      #F6ECDF;  /* page background (cream) */
-  --color-surface: #FFFDF8;  /* cards, nav, labels */
-  --color-card:    #FFF8EE;  /* project cards */
-  --color-frame:   #F3E6D6;  /* About page: the shelf frame */
-  --color-input:   #FFFFFF;  /* form fields */
-  --color-soft:    #F3E6D6;  /* shelf section, image placeholders */
-  --color-hover:   #EFE4DA;  /* hover background */
+   1. @theme: the tokens, also exposed to Tailwind (bg-bg, text-ink,
+      text-accent, rounded-md, shadow-card-hover, text-display, ease-out …).
+      "static": every variable is always written to :root, also the ones
+      only used from plain CSS files.
+   2. :root: layout and spacing tokens, and the phone values of the type
+      scale.
+   3. :root: legacy names that the current pages still use, as aliases of the
+      new tokens. Remove each one once no page references it.
+   4. html.dark: night mode (the lamp, src/theme.js). PROVISIONAL: the new
+      design has no night palette yet; these keep the current night look
+      working on the new token names. */
 
-  /* Text (all pass 4.5:1 on bg and surface) */
-  --color-text:        #2E2420;  /* --text */
-  --color-text-muted:  #6B5248;  /* --text2: secondary */
-  --color-text-body:   #4A3A33;  /* --text3: paragraphs */
-  --color-text-subtle: #6B5248;  /* meta, placeholders (same as --text2) */
+@theme static {
+  /* ── Typeface ── */
+  --font-sans: 'Geist', system-ui, sans-serif;
 
-  /* Accent
-     --color-accent-strong = "--accent" in the design system: links, buttons, dots.
-     --color-accent = rose, decoration only (never text). */
-  --color-accent:              #C08F8F;
-  --color-accent-strong:       #8C4A4A;  /* --accent */
-  --color-accent-strong-hover: #6E3333;  /* --accent-h */
-  --color-accent-dark:         #6E3333;  /* text on tint (--accent-h) */
-  --color-on-accent:           #FFFFFF;  /* text on buttons */
-  --color-accent-light:        #F1E3E0;  /* --tint: tag bg, highlighted panels */
+  /* ── Colours ── */
+  --color-bg:            #F7F5F2;  /* page background */
+  --color-surface:       #FFFFFF;  /* cards, form panel, alternating sections */
+  --color-surface-muted: #ECE9E4;  /* image tiles behind project covers */
+  --color-ink:           #1C1917;  /* headings, primary text */
+  --color-text:          #44403C;  /* body text */
+  --color-muted:         #57534E;  /* secondary text, meta lines, labels */
+  --color-subtle:        #78716C;  /* grey second half of headings: ONLY text 24px and up (4.4:1) */
+  --color-border:        #E2DFDA;  /* dividers, list rows */
+  --color-border-strong: #C9C4BD;  /* outline buttons */
+  --color-field-border:  #A8A29E;  /* input borders */
+  --color-accent:        #8C4A4A;  /* wine: primary buttons, logo tile, focus ring */
+  --color-accent-hover:  #74393A;
+  --color-accent-tint:   #F3E9E9;  /* small icon tiles */
+  --color-on-accent:     #FFFFFF;  /* text on accent fills (primary buttons) */
+  --color-success:       #3F8F5A;  /* "Available now" dot */
 
-  /* Status / category colours */
+  /* dark closing section */
+  --color-dark-bg:               #1C1917;
+  --color-on-dark:               #F5F5F4;
+  --color-on-dark-muted:         #A8A29E;
+  --color-on-dark-border:        #3A3532;
+  --color-on-dark-button-border: #57534E;
+
+  /* ── Type scale (desktop; phone values in :root below) ──
+     Never below 14px. No italics, no serif, no all-caps labels. */
+  --text-display: 60px;                     /* h1 */
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+
+  --text-close: 64px;                       /* closing section h2 */
+  --text-close--line-height: 1.05;
+  --text-close--letter-spacing: -0.035em;
+  --text-close--font-weight: 500;
+
+  --text-h2: 40px;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 500;
+
+  --text-h3: 22px;                          /* card titles */
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 500;
+
+  --text-lead: 19px;                        /* hero and intro lines */
+  --text-lead--line-height: 1.55;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+
+  --text-small: 15px;                       /* nav, card descriptions */
+  --text-small--line-height: 1.55;
+
+  --text-meta: 14px;                        /* label rows, e.g. "Volunteer client | Website" */
+  --text-meta--line-height: 1.5;
+
+  --text-cs-title: 52px;                    /* case study h1 */
+
+  /* ── Spacing: Tailwind's spacing unit is 4px, so the 8px scale is
+     p-1 (4) p-2 (8) p-3 (12) p-4 (16) p-6 (24) p-8 (32) p-10 (40) p-12 (48)
+     p-14 (56) p-16 (64) p-18 (72) p-24 (96) p-30 (120). In px, not rem:
+     the page's root font size is 80% (src/index.css). */
+  --spacing: 4px;
+
+  /* ── Radius ── */
+  --radius-sm:   10px;   /* inputs, logo tile, icon tiles */
+  --radius-md:   16px;   /* cards */
+  --radius-lg:   20px;   /* large panels, contact form */
+  --radius-pill: 999px;  /* buttons */
+
+  /* ── Shadow: only on card hover; no other shadows ── */
+  --shadow-card-hover: 0 14px 32px rgba(28, 25, 23, 0.08);
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root {
+  /* ── Spacing scale (the same steps as plain variables, for CSS files) ── */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-96: 96px;
+  --space-120: 120px;
+
+  /* ── Layout ── */
+  --container: 1200px;           /* max content width, centred */
+  --gutter: 48px;                /* side padding: tablets and up */
+  --section-pad-top: 120px;
+  --section-pad-bottom: 72px;
+  --section-h: 100svh;           /* one screen; two = calc(2 * var(--section-h)) */
+  --grid-gap: 24px;
+  --heading-gap: 56px;           /* section heading → its content */
+
+  /* ── Motion ── */
+  --dur-button: 150ms;
+  --dur-card: 250ms;
+  --dur-card-image: 500ms;
+  --dur-link: 250ms;
+  --dur-hero: 800ms;
+  --delay-hero-image: 150ms;
+
+  /* ── Case studies (decision-led template, src/components/case-study/) ── */
+  --text-cs-intro: 18px;                 /* hero intro */
+  --text-cs-body: 17px;                  /* paragraphs */
+  --text-cs-body--line-height: 1.65;
+  --text-cs-label: 15px;                 /* section labels, card labels (accent) */
+  --text-cs-card: 18px;                  /* summary card sentence */
+  --text-cs-h3: 26px;                    /* decision titles, next project name */
+  --text-cs-card-h3: 20px;               /* card titles */
+  --text-cs-stat: 40px;                  /* big numbers */
+  --text-cs-stat--letter-spacing: -0.03em;
+  --space-28: 28px;                      /* card padding */
+  --radius-xs: 6px;                      /* placeholders */
+  --cs-section-pad: 120px;               /* top and bottom of every section */
+  --cs-fact-label-w: 120px;
+  --cs-hero-tile-h: 640px;
+  --cs-hero-tile-pad: 40px;
+  --cs-tile-h: 420px;                    /* decision images */
+  --cs-tile-2up-h: 300px;                /* two decision images side by side */
+  --cs-pair-h: 380px;                    /* before & after, desktop screenshots */
+  --cs-pair-phone-h: 520px;              /* before & after, phone screenshots */
+  --cs-process-h: 240px;
+  --cs-shot-ratio: 1559 / 980;            /* full desktop screenshots, nothing cropped */
+  --cs-tile-pad: 24px;                   /* diagrams in a tile */
+  --cs-tile-pad-phone: 8px;              /* phone screenshots in a tile */
+  --cs-toc-h: 56px;                      /* the sticky "On this page" bar */
+  --cs-placeholder-pad: 1px 6px;
+  --cs-phone-pair-w: 720px;              /* two phone screenshots side by side */
+  --cs-compare-h: 460px;                 /* before & after comparison tiles */
+  --cs-compare-tile-w-phone: 80%;        /* phones: each tile in the sideways row */
+  --text-cs-compare-title: 24px;
+  --space-10: 10px;
+  --space-14: 14px;
+
+  /* lightbox (Lightbox.jsx) */
+  --color-lightbox-scrim: rgba(28, 25, 23, 0.92);
+  --lightbox-max-w: min(1200px, 92vw);
+  --lightbox-wide-w: 960px;   /* sitemaps on phones: wider than the screen */
+  --lightbox-button: 44px;
+  --dur-lightbox: 200ms;
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  :root {
+    --text-display: 40px;
+    --text-close: 36px;
+    --text-h2: 30px;
+    --text-h3: 20px;
+    --text-lead: 17px;
+    --text-cs-title: 36px;
+    --text-cs-h3: 22px;
+    --text-cs-stat: 34px;
+    --cs-section-pad: 72px;
+    --cs-tile-h: 260px;
+    --cs-tile-2up-h: 200px;
+    --cs-compare-h: 420px;
+    --text-cs-compare-title: 22px;
+    --cs-pair-h: 240px;
+    --cs-pair-phone-h: 420px;
+    --cs-process-h: 200px;
+    --cs-hero-tile-h: 300px;
+    --cs-hero-tile-pad: 24px;
+
+    --gutter: 20px;
+    --section-pad-top: 96px;
+    --section-pad-bottom: 48px;
+    --section-h: 100lvh;
+  }
+}
+
+/* ── Legacy names (old design) ────────────────────────────
+   Still used by the pages. Each points to its new token, so the pages
+   take on the new colours and font without being restyled. Replace them
+   page by page, then delete them here. */
+:root {
+  --font-display: var(--font-sans);   /* was Playfair Display */
+  --font-heading: var(--font-sans);   /* was DM Sans */
+  --font-body:    var(--font-sans);   /* was DM Sans */
+
+  --color-card:   var(--color-surface);
+  --color-input:  var(--color-surface);
+  --color-frame:  var(--color-surface-muted);
+  --color-soft:   var(--color-surface-muted);
+  --color-hover:  var(--color-surface-muted);
+
+  --color-text-body:   var(--color-text);
+  --color-text-muted:  var(--color-muted);
+  --color-text-subtle: var(--color-muted);   /* NOT --color-subtle: that one is only for 24px+ */
+
+  --color-accent-strong:       var(--color-accent);
+  --color-accent-strong-hover: var(--color-accent-hover);
+  --color-accent-dark:         var(--color-accent-hover);
+  --color-accent-light:        var(--color-accent-tint);
+
+  --color-border-input: var(--color-field-border);
+
+  /* no new equivalent yet: kept as they were, to be designed or dropped */
+  --color-shadow: rgba(28, 25, 23, 0.08);   /* the new design has no shadows but card hover */
+  --color-scrim:  rgba(28, 25, 23, 0.45);
   --color-sage-bg:  #E6ECE6;
   --color-sage-fg:  #3E5543;
   --color-amber-bg: #FBF0D4;
@@ -42,60 +236,41 @@
   --color-blue-bg:  #E3EAF3;
   --color-blue-fg:  #2D4566;
   --color-err:      #A12C2C;
-
-  /* Room palette (objects keep these in both modes) */
+  /* room palette (About page details) */
   --color-sage:    #7F9583;
   --color-mustard: #E0B83A;
-  --color-wood:    #9C6B4E;  /* frames */
+  --color-wood:    #9C6B4E;
   --color-wall:    #F3E6D6;
-  --color-blue:    #8DA2BC;  /* About: My path card band */
-  --color-red:     #B5524A;  /* About: My path card band */
-
-  /* Dark skill tags (white text; same in both modes) */
-  /* sage, wine and mustard at 90% opacity (#546D59, #7B2E3E, #87620C).
-     Sage and mustard are a touch darker so white text still passes 4.5:1
-     on every light background once the 10% shows through. */
-  --color-tag-dark-green: rgb(84 109 89 / 0.9);    /* sage    (white text ≥ 4.55:1) */
-  --color-tag-dark-red:   rgb(123 46 62 / 0.9);    /* wine    (white text ≥ 7:1) */
-  --color-tag-dark-blue:  #2D4566;
-  --color-tag-dark-yellow: rgb(135 98 12 / 0.9);   /* mustard (white text ≥ 4.52:1) */
-
-  /* Tag palette (project thumbnail backgrounds) */
-  --color-tag-green: rgb(181, 212, 192);
-  --color-tag-blue:  rgb(181, 196, 212);
-  --color-tag-rose:  rgb(212, 181, 181);
-
-  /* Lines, shadows, scrims */
-  --color-border:        #E7DCCF;  /* --line */
-  --color-border-strong: #D9C7B5;  /* --line2 */
-  --color-border-input:  #9A8472;  /* form field borders: 3.5:1 on the field (WCAG 1.4.11) */
-  --color-shadow:        rgba(46, 36, 32, 0.08);
-  --color-scrim:         rgba(46, 36, 32, 0.45);
+  --color-blue:    #8DA2BC;
+  --color-red:     #B5524A;
 }
 
+/* ── Night (PROVISIONAL, see the top of this file) ── */
 html.dark {
   color-scheme: dark;
 
-  --color-bg:      #1C1613;
-  --color-surface: #2A221D;
-  --color-card:    #2A221D;
-  --color-frame:   #2A221D;
-  --color-input:   #241C18;
-  --color-soft:    #251E1A;
-  --color-hover:   #3A2F28;
-
-  --color-text:        #F3E9DF;
-  --color-text-muted:  #C9B6A6;
-  --color-text-body:   #E2D3C5;
-  --color-text-subtle: #C9B6A6;
+  --color-bg:            #1C1613;
+  --color-surface:       #2A221D;
+  --color-surface-muted: #251E1A;
+  --color-ink:           #F3E9DF;
+  --color-text:          #E2D3C5;
+  --color-muted:         #C9B6A6;
+  --color-subtle:        #B3A193;
+  --color-border:        #3E332C;
+  --color-border-strong: #56473D;
+  --color-field-border:  #806F62;  /* 3.5:1 on the field */
 
   /* buttons flip: light rose fill, dark text */
-  --color-accent-strong:       #E8B4B4;
-  --color-accent-strong-hover: #F5CFCF;
-  --color-accent-dark:         #F5CFCF;
-  --color-on-accent:           #2A1414;
-  --color-accent-light:        #3D2828;
+  --color-accent:        #E8B4B4;
+  --color-accent-hover:  #F5CFCF;
+  --color-accent-tint:   #3D2828;
+  --color-on-accent:     #2A1414;
 
+  --color-input:  #241C18;
+  --color-hover:  #3A2F28;
+
+  --color-shadow: rgba(0, 0, 0, 0.35);
+  --color-scrim:  rgba(0, 0, 0, 0.6);
   --color-sage-bg:  #25302A;
   --color-sage-fg:  #BFD6C4;
   --color-amber-bg: #3A3020;
@@ -103,10 +278,4 @@ html.dark {
   --color-blue-bg:  #1F2A3A;
   --color-blue-fg:  #BCD0EA;
   --color-err:      #F4A6A6;
-
-  --color-border:        #3E332C;
-  --color-border-strong: #56473D;
-  --color-border-input:  #806F62;  /* 3.5:1 on the field */
-  --color-shadow:        rgba(0, 0, 0, 0.35);
-  --color-scrim:         rgba(0, 0, 0, 0.6);
 }

@@ -1,18 +1,20 @@
 import { useMemo } from 'react'
 import ReadingProgress from '../components/ReadingProgress'
 import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import CompactFooter from '../components/CompactFooter'
 import FadeIn from '../components/FadeIn'
 import ComparisonCard from '../components/ComparisonCard'
-import projects from '../data/projects.json'
+import projects from '../data/projects.en.json'
+import { useCaseStudies, useProjects } from '../i18n'
+import DecisionLed from '../components/case-study/DecisionLed'
 import {
-  BackLink, Tags, HeroImage, FactsRow, Summary, Toc, CsSection, Prose, Callout,
+  CsHero, ProjectSummary, Toc, CsSection, Prose, Callout,
   OverviewWithGoal, ImageFull, ImageGrid, CardGrid, PersonaCard, MetricTiles,
   RefinementsTable, ReflectionPanel, LinkButtons, VideoCard, NextProject,
   CompetitorTable, HmwCard, FeatureSpotlight, PhoneFlows,
 } from '../components/case-study/parts'
 
-/* Case study template: one layout for every project in projects.json.
+/* Case study template: one layout for every project in projects.<lang>.json.
    A section only appears when the project has content for it
    (null or empty keys are skipped, no empty headings). */
 
@@ -262,24 +264,56 @@ function buildSections(p) {
 }
 
 export default function ProjectPage({ project: p }) {
+  const content = useCaseStudies()[p.id]
+  if (content) return <DecisionLedPage project={p} content={content} />
+  return <ClassicPage project={p} />
+}
 
-  const tags = list(p.tags)
+/* The decision-led case studies (content in src/data/case-studies/<lang>/) */
+function DecisionLedPage({ project: p, content }) {
+  const projects = useProjects()
+  const next = projects.find(x => x.id === content.next && x.status === 'live')
+  // phone recordings of the new flows (Side By Side), shown under Before & after
+  const flows = list(p.resultVideos).filter(v => typeof v === 'object' && v.src)
+  return (
+    <div className="cs-page">
+      <ReadingProgress />
+      <Navbar />
+      <main id="main" tabIndex={-1}>
+        <DecisionLed content={content} next={next} flows={flows} />
+      </main>
+      <CompactFooter action="message" />
+    </div>
+  )
+}
 
-  /* Buttons at the end of the facts row.
-     heroButtons: [{ label, href, variant? }] — up to 2, shown inline.
-     A button without an href is hidden until the link is added.
-     Without heroButtons, the project's live site / prototype links are used. */
-  const heroButtons = (p.heroButtons
-    // the ↗ is added by the button itself, so a label ending in ↗ doesn't show it twice
-    ? list(p.heroButtons).filter(b => b?.href).map(b => ({ ...b, label: b.label.replace(/\s*↗\s*$/, '') }))
+/* The older template: for a live project without decision-led content.
+   No live project uses it now (all three have decision-led content), and
+   projects.<lang>.json no longer has its fields (overviewText, personas,
+   metrics, …; removed to keep the bundle small, still in git history:
+   src/data/projects.json before the German version). Its labels were not
+   moved to src/i18n either. Kept as code only; it would render a near-empty
+   page for a project without decision-led content. */
+function ClassicPage({ project: p }) {
+
+  /* Hero and summary. The new fields (heroMeta, heroTitle, heroIntro,
+     ctaLabel / ctaUrl, facts, summaryTakeaway, summaryCards) win; projects
+     without them fall back to their older fields. */
+  const meta = list(p.heroMeta).length ? p.heroMeta : [...list(p.tags), p.year].filter(Boolean)
+
+  /* main link: ctaLabel + ctaUrl; otherwise the first of heroButtons, the
+     live site or a prototype (a label's trailing ↗ is dropped: the button
+     draws its own) */
+  const cta = p.ctaUrl
+    ? { href: p.ctaUrl, label: p.ctaLabel || 'Open the project' }
     : [
+        ...list(p.heroButtons).filter(b => b?.href).map(b => ({ href: b.href, label: b.label.replace(/\s*↗\s*$/, '') })),
         p.liveUrl && { href: p.liveUrl, label: p.liveLabel ?? 'Live website' },
         p.prototypeUrlMobile && { href: p.prototypeUrlMobile, label: 'App prototype' },
         p.prototypeUrlWeb && { href: p.prototypeUrlWeb, label: 'Web prototype' },
-      ].filter(Boolean)
-  ).slice(0, 2).map((b, i) => ({ ...b, variant: b.variant ?? (i === 0 ? 'primary' : 'secondary') }))
+      ].filter(Boolean)[0] ?? null
 
-  const facts = [
+  const facts = list(p.facts).length ? p.facts : [
     list(p.roles).length && { label: 'Role', value: joined(p.roles) },
     list(p.duration).length && { label: 'Duration', value: joined(p.duration) },
     list(p.tools).length && { label: 'Tools', value: joined(p.tools) },
@@ -288,19 +322,19 @@ export default function ProjectPage({ project: p }) {
     p.team && { label: 'Team', value: p.team },
   ].filter(Boolean)
 
-  // summary: { problem, whatIDid, solution, result }
-  const summary = p.summary ? [
-    { label: 'Problem', text: p.summary.problem },
-    { label: 'What I did', text: p.summary.whatIDid },
-    { label: 'Solution', text: p.summary.solution },
-    { label: 'Result', text: p.summary.result },
+  // summaryCards (or the older summary): { problem, whatIDid, solution, result }
+  const sum = p.summaryCards || p.summary
+  const summary = sum ? [
+    { label: 'The problem', text: sum.problem },
+    { label: 'What I did', text: sum.whatIDid },
+    { label: 'The solution', text: sum.solution },
+    { label: 'The result', text: sum.result },
   ] : []
 
   const sections = useMemo(() => buildSections(p), [p])
   const chapters = useMemo(() => sections
     .filter(x => x.chapterStart)
     .map(x => ({ id: `chapter-${x.chapter}`, label: CHAPTERS[x.chapter] })), [sections])
-  const [first, ...rest] = p.title.split(' ')
 
   return (
     <div className="cs-page">
@@ -308,27 +342,18 @@ export default function ProjectPage({ project: p }) {
       <Navbar />
 
       <main id="main" tabIndex={-1}>
-        <header className="container cs-hero">
-          <BackLink />
-          <div className="cs-hero__row">
-            <div className="cs-hero__text">
-              <Tags items={tags} />
-              <h1 className="cs-h1">
-                {first}{rest.length > 0 && <> <em>{rest.join(' ')}</em></>}
-              </h1>
-              {p.shortDescription && <p className="cs-intro">{p.shortDescription}</p>}
-            </div>
-            <HeroImage src={p.heroImage || p.cardImage} alt={`${p.title}: final design shown on screen`} />
-          </div>
-          <FactsRow items={facts} links={heroButtons} />
-        </header>
+        <CsHero
+          meta={meta}
+          title={p.heroTitle || p.title}
+          intro={p.heroIntro || p.shortDescription}
+          cta={cta}
+          facts={facts}
+          image={p.heroImage || p.cardImage}
+          imageAlt={`${p.title}: final design shown on screen`}
+        />
 
-        {/* Problem / What I did / Solution / Result: right below the first screen */}
-        {summary.length > 0 && (
-          <div className="container cs-summary-wrap">
-            <Summary items={summary} />
-          </div>
-        )}
+        {/* second screen: the summary */}
+        <ProjectSummary takeaway={p.summaryTakeaway} items={summary} />
 
         {/* Table of contents + article */}
         <div className="container cs-body">
@@ -354,7 +379,7 @@ export default function ProjectPage({ project: p }) {
         </div>
       </main>
 
-      <Footer />
+      <CompactFooter />
     </div>
   )
 }

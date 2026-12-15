@@ -5,17 +5,27 @@
    right <title>, description, canonical and social tags already in it:
      /work                   -> dist/work.html (and dist/work/index.html, see below)
      /work/pentis            -> dist/work/pentis.html
+     /de/work/pentis         -> dist/de/work/pentis.html
    (GitHub Pages serves /work from work.html without a redirect.)
+   Each file also gets its <html lang> and hreflang links to the page in the
+   other language (src/seo/pages.js).
    It also writes dist/sitemap.xml from the same route list, and small
    redirect pages for the old case study addresses (/collection/<id>). */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { execSync } from 'node:child_process'
 import { seoFor, allRoutes, SITE_URL, LEGACY_ROUTES, workPath } from '../src/seo/pages.js'
+import { LANGS, OG_LOCALES, langOfPath, stripLang } from '../src/i18n/languages.js'
 
 const root = new URL('..', import.meta.url).pathname
 const dist = join(root, 'dist')
-const projects = JSON.parse(readFileSync(join(root, 'src/data/projects.json'), 'utf8'))
+const readJson = file => JSON.parse(readFileSync(join(root, file), 'utf8'))
+// per language: the dictionary (src/i18n) and the projects
+const content = Object.fromEntries(LANGS.map(l => [l, {
+  dict: readJson(`src/i18n/${l}.json`),
+  projects: readJson(`src/data/projects.${l}.json`),
+}]))
+const projects = content.en.projects
 const imageSizes = JSON.parse(readFileSync(join(root, 'src/data/image-sizes.json'), 'utf8'))
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
@@ -28,23 +38,8 @@ function setAttr(html, tagMatch, attr, value) {
   return html.replace(re, `$1${esc(value)}$2`)
 }
 
-// Font preloads: only what a page shows above the fold. On the home page
-// that is the nav's links (DM Sans), and only where the nav shows them
-// (768px and up, src/components/navbar.css); the room on top is its own
-// document (an iframe) and can't use this page's preloads, and Playfair
-// (headings) only comes further down. Every other page starts with a
-// Playfair heading and DM Sans text.
-const PLAYFAIR_PRELOAD = /\n\s*<link rel="preload" href="\/fonts\/playfair-display-[^"]+" as="font"[^>]*>/
-const DM_SANS_PRELOAD = '<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font"'
-function render(s, route) {
+function render(s) {
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(s.title)}</title>`)
-  if (route === '/') {
-    if (!PLAYFAIR_PRELOAD.test(html) || !html.includes(DM_SANS_PRELOAD)) {
-      throw new Error('prerender-head: index.html lost a font preload')
-    }
-    html = html.replace(PLAYFAIR_PRELOAD, '')
-      .replace(DM_SANS_PRELOAD, `${DM_SANS_PRELOAD} media="(min-width: 768px)"`)
-  }
   const tags = [
     ['name="description"', 'content', s.description],
     ['rel="canonical"', 'href', s.url],
@@ -60,6 +55,17 @@ function render(s, route) {
     ['name="twitter:image"', 'content', s.image.url],
   ]
   for (const [match, attr, value] of tags) html = setAttr(html, match, attr, value)
+  html = html.replace(/<html lang="[^"]*"/, `<html lang="${s.lang}"`)
+  html = setAttr(html, 'property="og:locale"', 'content', s.ogLocale)
+  // hreflang: the page in each language (not on the legal and 404 pages)
+  const head = []
+  for (const a of s.alternates) head.push(`<link rel="alternate" hreflang="${a.hreflang}" href="${esc(a.href)}" />`)
+  if (s.alternates.length) {
+    for (const l of Object.values(OG_LOCALES)) {
+      if (l !== s.ogLocale) head.push(`<meta property="og:locale:alternate" content="${l}" />`)
+    }
+  }
+  if (head.length) html = html.replace(/(<link rel="canonical"[^>]*>)/, `$1\n    ${head.join('\n    ')}`)
   if (s.robots) html = html.replace('</head>', `    <meta name="robots" content="${esc(s.robots)}" />\n  </head>`)
   return html
 }
@@ -76,8 +82,8 @@ function lastmod(files) {
 const routes = allRoutes(projects)
 const urls = []
 for (const route of routes) {
-  const s = seoFor(route, projects, imageSizes)
-  const html = render(s, route)
+  const s = seoFor(route, content, imageSizes)
+  const html = render(s)
   const file = route === '/' ? join(dist, 'index.html') : join(dist, `${route.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
@@ -85,15 +91,25 @@ for (const route of routes) {
   // noindex pages (Datenschutz, Impressum) get their HTML file but no sitemap entry
   if (s.robots?.includes('noindex')) continue
 
-  const isCase = route.startsWith('/work/')
-  const page = route === '/' ? 'Home' : isCase ? 'ProjectPage' : route.slice(1)[0].toUpperCase() + route.slice(2)
-  const sources = [`src/pages/${page}.jsx`, ...(isCase || route === '/work' ? ['src/data/projects.json'] : [])]
-  urls.push(`  <url>\n    <loc>${s.url}</loc>\n    <lastmod>${lastmod(sources)}</lastmod>\n  </url>`)
+  const lang = langOfPath(route)
+  const base = stripLang(route)
+  const isCase = base.startsWith('/work/')
+  const pageFile = { '/': 'Home', '/explorations/room': 'Room' }[base] ?? (isCase ? 'ProjectPage' : base.slice(1)[0].toUpperCase() + base.slice(2))
+  const sources = [
+    `src/pages/${pageFile}.jsx`, `src/i18n/${lang}.json`,
+    ...(isCase || base === '/work' ? [`src/data/projects.${lang}.json`] : []),
+    ...(isCase ? [`src/data/case-studies/${lang}/${base.slice(6)}.js`] : []),
+  ]
+  const alternates = s.alternates.map(a => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${esc(a.href)}" />`)
+  urls.push(`  <url>\n    <loc>${s.url}</loc>\n${alternates.map(a => a + '\n').join('')}    <lastmod>${lastmod(sources)}</lastmod>\n  </url>`)
 }
 
-// /work is a page and also a folder (/work/<case study>). If GitHub Pages treats
-// /work as the folder, it serves its index.html: make that the Work page too.
-writeFileSync(join(dist, 'work', 'index.html'), render(seoFor('/work', projects, imageSizes), '/work'))
+// /work, /de and /de/work are pages and also folders (/work/<case study>,
+// /de/<page>). If GitHub Pages treats one as the folder, it serves its
+// index.html: make that the page too.
+for (const route of ['/work', '/de', '/de/work']) {
+  writeFileSync(join(dist, route.slice(1), 'index.html'), render(seoFor(route, content, imageSizes)))
+}
 
 // Old addresses: /collection/<id> -> /work/<id>. A tiny page that forwards
 // straight away and tells search engines where the page lives now.
@@ -117,6 +133,6 @@ for (const oldId of LEGACY_ROUTES) {
 }
 
 writeFileSync(join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`)
 
 console.log(`prerender-head: ${routes.length} pages + sitemap.xml + ${LEGACY_ROUTES.length} redirects (${SITE_URL})`)

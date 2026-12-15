@@ -1,0 +1,905 @@
+/* ── Decision-led case study (DecisionLed.jsx) ─────────────
+   Hero (one screen), then sections that alternate between the page
+   background and white, 120px top and bottom (72px on phones), max width
+   1200px. 12-column splits stack on phones (text first, then media).
+   Tokens: src/theme.css ("Case studies"). */
+
+/* ── Shared type ── */
+.dl-label {
+  margin: 0 0 var(--space-12);
+  color: var(--color-accent);
+  font-size: var(--text-cs-label);
+  line-height: var(--text-small--line-height);
+  font-weight: 500;
+}
+.dl-h2 {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+.dl-h2__second {
+  color: var(--color-subtle); /* large text only */
+}
+.dl-h3 {
+  margin: 0;
+  text-wrap: balance;  /* no single word alone on the second line */
+  color: var(--color-ink);
+  font-size: var(--text-cs-h3);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 500;
+}
+.dl-prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 62ch;
+}
+.dl-prose p,
+.dl-side__paras p,
+.dl-card__paras p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-cs-body);
+  line-height: var(--text-cs-body--line-height);
+}
+.dl-prose strong,
+.dl-side strong,
+.dl-pair__text strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.dl-intro {
+  margin-bottom: var(--space-48);
+}
+
+/* text Samaia still has to fill in */
+.dl-placeholder {
+  padding: var(--cs-placeholder-pad);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-hover);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── Sections ── */
+.dl-section {
+  padding-top: var(--cs-section-pad);
+  padding-bottom: var(--cs-section-pad);
+  scroll-margin-top: calc(var(--nav-h) + var(--cs-toc-h));
+}
+.dl-section--bg {
+  background-color: var(--color-bg);
+}
+.dl-section--surface {
+  background-color: var(--color-surface);
+}
+.dl-head {
+  margin-bottom: var(--heading-gap);
+}
+.dl-head .dl-h2 {
+  max-width: 30ch;
+}
+.dl-block {
+  margin-top: var(--space-48);
+}
+.dl-intro + .dl-block {
+  margin-top: 0;
+}
+.dl-block__title {
+  margin: 0 0 var(--space-24);
+  color: var(--color-ink);
+  font-size: var(--text-cs-card-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 500;
+}
+
+/* ── 1. Hero: 12 columns, text in 1–5, the image tile in 7–12 ── */
+.dl-hero {
+  display: flex;
+  min-height: var(--section-h);
+  padding-top: var(--nav-h);
+  background-color: var(--color-bg);
+}
+.dl-hero__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: center;
+  padding-top: var(--space-40);
+  padding-bottom: var(--space-40);
+}
+.dl-hero__text {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dl-hero__back {
+  margin-bottom: var(--space-24);
+}
+.dl-hero__meta {
+  margin: 0 0 var(--space-16);
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+.dl-h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-cs-title);
+  font-style: normal;
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: 500;
+}
+.dl-hero__intro {
+  margin: var(--space-24) 0 0;
+  color: var(--color-text);
+  font-size: var(--text-cs-intro);
+  line-height: var(--text-lead--line-height);
+}
+.dl-hero__cta {
+  margin-top: var(--space-32);
+}
+.dl-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  align-self: stretch;
+  margin: var(--space-32) 0 0;
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+}
+.dl-fact {
+  display: grid;
+  grid-template-columns: var(--cs-fact-label-w) minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: baseline;
+}
+.dl-fact dt {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+.dl-fact dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+.dl-hero__tile {
+  grid-column: 7 / span 6;
+  height: min(var(--cs-hero-tile-h), calc(var(--section-h) - var(--nav-h) - 2 * var(--space-40)));
+}
+.dl-tile--hero {
+  height: 100%;
+}
+.dl-tile--hero .dl-tile__box {
+  padding: var(--cs-hero-tile-pad);
+  border-radius: var(--radius-lg);
+}
+
+/* ── "On this page": sticky under the navbar ── */
+.dl-toc {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 20;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+.dl-toc__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  min-height: var(--cs-toc-h);
+}
+.dl-toc__label {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+.dl-toc__list {
+  display: flex;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-toc__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  background-position: 0 calc(50% + 0.85em);
+}
+.dl-toc__list a:hover,
+.dl-toc__list a.is-active {
+  color: var(--color-ink);
+}
+.dl-toc__list a.is-active {
+  background-size: 100% 1px;
+  font-weight: 500;
+}
+
+/* ── Cards (summary, stats, card grids, results, reflection) ── */
+.dl-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-cards--1 { --cols: 1; }
+.dl-cards--2 { --cols: 2; }
+.dl-cards--3 { --cols: 3; }
+.dl-cards--4 { --cols: 4; }
+/* a closer pair, e.g. Pentis' What worked / What didn't work */
+.dl-cards--tight { gap: var(--space-16); }
+.dl-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-28);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+/* white cards on a white section get the page background instead */
+.dl-section--surface .dl-card {
+  background-color: var(--color-bg);
+}
+.dl-card--dark,
+.dl-section--surface .dl-card--dark {
+  background-color: var(--color-dark-bg);
+}
+.dl-card__label {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--text-cs-label);
+  line-height: var(--text-small--line-height);
+  font-weight: 500;
+}
+.dl-card--dark .dl-card__label {
+  color: var(--color-on-dark-muted);
+}
+.dl-summary__text {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-cs-card);
+  line-height: var(--text-lead--line-height);
+}
+.dl-card--dark .dl-summary__text,
+.dl-card--dark .dl-stat__value,
+.dl-card--dark .dl-stat__text {
+  color: var(--color-on-dark);
+}
+.dl-card__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-cs-card-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 500;
+}
+.dl-card__text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-cs-body--line-height);
+}
+.dl-card__paras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.dl-stat__value {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-cs-stat);
+  line-height: 1.1;
+  letter-spacing: var(--text-cs-stat--letter-spacing);
+  font-weight: 500;
+}
+.dl-stat__value .dl-placeholder {
+  letter-spacing: 0;
+}
+.dl-stat__text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-cs-body--line-height);
+}
+
+/* ── 4. Context: text 1–6, side card 8–12 ── */
+.dl-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-40);
+  align-items: start;
+}
+.dl-split__main {
+  grid-column: 1 / span 6;
+}
+.dl-split__main .dl-h2 {
+  margin-bottom: var(--space-32);
+}
+.dl-side {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-28);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+.dl-section--surface .dl-side {
+  background-color: var(--color-bg);
+}
+.dl-side__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-side__list li {
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+.dl-side__paras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.dl-side__note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+/* ── Image tiles with a pill label inside ──
+   The box is a button that opens the lightbox (.dl-tile__zoom), except in
+   the hero, where it's a plain frame. The pill sits on top of it and lets
+   clicks through. */
+.dl-tile {
+  position: relative;
+  margin: 0;
+}
+.dl-tile__box {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+  font: inherit;
+}
+.dl-tile__zoom {
+  cursor: zoom-in;
+}
+.dl-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: scale var(--dur-card-image) var(--ease-out);
+}
+@media (hover: hover) {
+  .dl-tile__zoom:hover img {
+    scale: 1.02;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-tile img {
+    transition: none;
+  }
+  .dl-tile__zoom:hover img {
+    scale: none;
+  }
+}
+.dl-tile--cover img {
+  object-fit: cover;
+  object-position: left top; /* the start of a web page: logo, nav, heading */
+}
+.dl-tile--contain .dl-tile__box {
+  padding: var(--cs-tile-pad);
+}
+.dl-tile--contain img {
+  object-fit: contain;
+}
+.dl-tile--phone .dl-tile__box {
+  padding: var(--cs-tile-pad-phone);
+}
+.dl-tile--phone img {
+  object-fit: contain;
+}
+/* a whole web page captured on a phone: the top of it */
+.dl-tile--phone-page img {
+  object-fit: cover;
+  object-position: top;
+}
+.dl-pill {
+  position: absolute;
+  top: var(--space-12);
+  left: var(--space-12);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* ── 6. Decisions ── */
+.dl-decisions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-decision {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-32);
+  padding: var(--space-56) 0;
+  border-top: 1px solid var(--color-border);
+}
+.dl-decision:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.dl-decision:last-child {
+  padding-bottom: 0;
+}
+.dl-decision__text {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.dl-decision--wide .dl-decision__text {
+  grid-column: 1 / span 7;
+}
+.dl-decision__text .dl-label {
+  margin: 0;
+}
+.dl-decision__media {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: var(--space-16);
+  align-content: start;
+}
+.dl-decision__media--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dl-tile--decision {
+  height: var(--cs-tile-h);
+}
+/* whole screenshots under a decision: two side by side, all 12 columns,
+   nothing cropped; the pill sits bottom-left */
+.dl-decision__below {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+.dl-tile--shot {
+  aspect-ratio: var(--cs-shot-ratio);
+}
+.dl-tile--shot .dl-tile__box {
+  padding: 0;
+  border-radius: var(--radius-lg);
+}
+.dl-tile--shot img {
+  object-fit: contain;
+}
+.dl-tile--shot .dl-pill {
+  top: auto;
+  bottom: var(--space-14);
+  left: var(--space-14);
+}
+/* sitemap under a decision: full width, natural height */
+.dl-sitemap {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.dl-sitemap__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  font: inherit;
+  cursor: zoom-in;
+}
+.dl-sitemap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dl-decision__media--2 .dl-tile--decision {
+  height: var(--cs-tile-2up-h);
+}
+.dl-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+.dl-section--surface .dl-note {
+  background-color: var(--color-bg);
+}
+.dl-note__title {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--text-cs-label);
+  font-weight: 500;
+}
+.dl-note p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-cs-body--line-height);
+}
+
+/* ── 7. Testing: "What I changed" chips ── */
+.dl-chips {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-chips--4 { --cols: 4; }
+.dl-chips--5 { --cols: 5; }
+.dl-chip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.dl-chip__title {
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: var(--text-h3--line-height);
+  font-weight: 500;
+}
+.dl-chip__text {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+/* ── 8. Before & after ── */
+.dl-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+}
+.dl-pair__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+/* two desktop screenshots and the phone version: the phone narrower */
+.dl-pair__tiles--desktop-desktop-phone-page {
+  grid-template-columns: 2fr 2fr 1fr;
+}
+/* three new screens in a row */
+.dl-pair__tiles--desktop-desktop-desktop {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* two phone screens: side by side, not wider than needed */
+.dl-pair__tiles--phone-phone {
+  max-width: var(--cs-phone-pair-w);
+}
+/* only phone pairs: two pairs per row on wide screens */
+@media (min-width: 1024px) {
+  .dl-pairs--phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-56) var(--grid-gap);
+  }
+}
+.dl-tile--pair {
+  height: var(--cs-pair-h);
+}
+.dl-tile--pair.dl-tile--phone {
+  height: var(--cs-pair-phone-h);
+}
+.dl-pair__text {
+  max-width: 62ch;
+  margin: var(--space-16) 0 0;
+  color: var(--color-text);
+  font-size: var(--text-cs-body);
+  line-height: var(--text-cs-body--line-height);
+}
+.dl-pair__lead {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+/* the key to the pairs ("v1 is…, v2 is…"), right under the heading */
+.dl-pairs__note {
+  margin: 0 0 var(--space-32);
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+.dl-flows {
+  margin-top: var(--space-48);
+}
+
+/* ── 8a. Comparison blocks: Before / After / Phone, then title + changes ── */
+.dl-compares {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+.dl-compare__tiles {
+  display: grid;
+  grid-template-columns: 5fr 5fr 2fr;
+  gap: var(--space-16);
+}
+.dl-tile--compare {
+  height: var(--cs-compare-h);
+}
+/* long full-page screenshots: the top of the page */
+.dl-tile--compare.dl-tile--cover img {
+  object-position: top;
+}
+.dl-compare__text {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-16);
+  margin-top: var(--space-24);
+}
+.dl-compare__head {
+  grid-column: 1 / span 4;
+}
+.dl-compare__title {
+  margin: 0 0 var(--space-8);
+  color: var(--color-ink);
+  font-size: var(--text-cs-compare-title);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 500;
+}
+.dl-compare__summary {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-cs-body);
+  line-height: var(--text-cs-body--line-height);
+}
+.dl-compare__changes {
+  grid-column: 6 / span 7;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-compare__changes li {
+  padding: var(--space-10) 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+
+/* ── 9. Process at a glance ── */
+.dl-process {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: var(--space-16);
+}
+.dl-tile--process {
+  height: var(--cs-process-h);
+}
+.dl-tile--process .dl-tile__box {
+  padding-top: var(--space-48); /* room for the label */
+}
+
+/* ── 10. Next project ── */
+.dl-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  margin-top: var(--space-56);
+  padding: var(--space-28);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.dl-section--surface .dl-next {
+  background-color: var(--color-bg);
+}
+.dl-next__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.dl-next__label {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}
+.dl-next__name {
+  font-size: var(--text-cs-h3);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  font-weight: 500;
+}
+.dl-next__arrow {
+  font-size: var(--text-cs-h3);
+  transition: translate var(--dur-card) var(--ease-out);
+}
+@media (hover: hover) {
+  .dl-next:hover .dl-next__arrow {
+    translate: var(--space-4) 0;
+  }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1023px) {
+  .dl-hero__text {
+    grid-column: 1 / span 6;
+  }
+  .dl-hero__tile {
+    grid-column: 7 / span 6;
+  }
+  .dl-cards--4 {
+    --cols: 2;
+  }
+  .dl-chips--5 {
+    --cols: 3;
+  }
+  .dl-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dl-split__main {
+    grid-column: 1 / span 7;
+  }
+  .dl-side {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* ── Phones: everything stacks; chips in two columns ── */
+@media (max-width: 767px) {
+  .dl-hero__grid,
+  .dl-split,
+  .dl-decision {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-hero__text,
+  .dl-hero__tile,
+  .dl-split__main,
+  .dl-side,
+  .dl-decision__text,
+  .dl-decision--wide .dl-decision__text,
+  .dl-decision__media {
+    grid-column: 1;
+  }
+  .dl-decision__below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the image sits between the description and the button: the text
+     column's children join the hero grid, and the image is ordered in */
+  .dl-hero__grid {
+    row-gap: 0;
+    padding-top: var(--space-16);
+  }
+  .dl-hero__text {
+    display: contents;
+  }
+  .dl-hero__tile {
+    order: 1;
+    margin-top: var(--space-32);
+  }
+  .dl-hero__cta,
+  .dl-facts {
+    order: 2;
+  }
+  .dl-hero__cta,
+  .dl-hero__cta .btn {
+    align-self: stretch;
+    width: 100%;
+  }
+  .dl-hero__tile {
+    height: var(--cs-hero-tile-h);
+  }
+  .dl-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .dl-cards,
+  .dl-cards--4 {
+    --cols: 1;
+  }
+  .dl-chips,
+  .dl-chips--5 {
+    --cols: 2;
+  }
+  .dl-process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-pair__tiles,
+  .dl-pair__tiles--desktop-desktop-desktop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-pair__tiles--desktop-desktop-phone-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dl-pair__tiles--desktop-desktop-phone-page .dl-tile--phone-page {
+    grid-column: 1 / -1;
+  }
+  .dl-pair__tiles--phone-phone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dl-decision {
+    padding: var(--space-48) 0;
+  }
+  /* comparisons: the tiles scroll sideways inside their own row */
+  .dl-compare__tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--cs-compare-tile-w-phone);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .dl-compare__tiles::-webkit-scrollbar {
+    display: none;
+  }
+  .dl-tile--compare {
+    scroll-snap-align: start;
+  }
+  .dl-compare__text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-compare__head,
+  .dl-compare__changes {
+    grid-column: 1;
+  }
+  /* "On this page": one row that scrolls inside itself */
+  .dl-toc__inner {
+    gap: var(--space-16);
+    padding-right: 0 !important;
+  }
+  .dl-toc__list {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: var(--gutter);
+  }
+  .dl-toc__list::-webkit-scrollbar {
+    display: none;
+  }
+}

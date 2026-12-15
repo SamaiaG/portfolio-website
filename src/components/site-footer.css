@@ -1,0 +1,125 @@
+/* ── Closing section + footer (SiteFooter.jsx) ──────────────
+   Dark, one screen tall: the call to action at the top, the footer at the
+   bottom (space-between). */
+.site-close {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-96);
+  min-height: var(--section-h);
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--space-40);
+  background-color: var(--color-dark-bg);
+  color: var(--color-on-dark);
+}
+
+.site-close__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+.site-close__title {
+  max-width: 16ch;
+  color: var(--color-on-dark);
+  font-size: var(--text-close);
+  line-height: var(--text-close--line-height);
+  letter-spacing: var(--text-close--letter-spacing);
+  font-weight: var(--text-close--font-weight);
+}
+.site-close__text {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+.site-close__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+/* footer */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+}
+.site-footer::before {
+  content: '';
+  display: block;
+  border-top: 1px solid var(--color-on-dark-border);
+}
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-32);
+}
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 44px;
+  color: var(--color-on-dark);
+  font-size: var(--text-body);
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-footer__cols {
+  display: flex;
+  gap: var(--space-64);
+}
+.site-footer__links,
+.site-footer__legal {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer__links {
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-on-dark);
+  font-size: var(--text-small);
+}
+.site-footer__row--legal {
+  align-items: center;
+}
+.site-footer__copy {
+  margin: 0;
+}
+.site-footer__legal {
+  gap: var(--space-24);
+}
+.site-footer__copy,
+.site-footer__legal a {
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-meta);
+}
+.site-footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+@media (max-width: 767px) {
+  .site-close {
+    gap: var(--space-64);
+  }
+  .site-close__buttons {
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .site-footer__cols {
+    gap: var(--space-48);
+  }
+}

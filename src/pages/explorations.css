@@ -1,274 +1,362 @@
 /* ── Explorations ─────────────────────────────────────────
-   Back · title · intro, then "The sketchbook" (illustration cards)
-   and "When curiosity gets practical" (PickPerfect, full width). */
+   1) Intro + the room preview (one screen), 2) the sketchbook (white),
+   3) PickPerfect (one screen), then CompactFooter. Tokens: src/theme.css.
+   The full, interactive room: src/pages/Room.jsx (/explorations/room). */
 
-/* Fonts and sizes follow the Work page (work.css, project-card.css) */
-/* Back button at the same height as on the About page */
-.xp-page {
-  padding-top: 110px !important;
-  padding-bottom: 100px !important;
-}
-@media (max-width: 768px) {
-  .xp-page { padding-top: 100px !important; }
+.xp-screen {
+  background-color: var(--color-bg);
 }
 
-/* Header */
-.xp-head {
+/* ── 1) Intro + the room: one screen, the room fills what's left ── */
+.xp-intro {
+  display: flex;
+  min-height: var(--section-h);
+  padding-top: calc(var(--nav-h) + var(--space-32));
+  padding-bottom: var(--space-32);
+}
+.xp-intro__inner {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin: 0 0 48px;
+  gap: var(--space-32);
 }
-.xp-page > .back-btn {
-  margin-bottom: 24px;
+.xp-intro__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-16);
+  align-items: end;
 }
-.xp-title {
+.xp-intro__title {
+  grid-column: 1 / -1;
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(36px, 4.6vw, 56px);
-  line-height: 1.12;
+  color: var(--color-ink);
+  font-size: 56px;
+  font-style: normal;
+  font-weight: var(--text-display--font-weight);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+}
+.xp-intro__text {
+  grid-column: 1 / span 7; /* under the title */
+  margin: 0;
   color: var(--color-text);
-}
-.xp-title em {
-  font-style: italic;
-  color: var(--color-accent-strong);
-}
-.xp-intro {
-  max-width: 56ch;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.35rem;
-  line-height: 1.6;
-  color: var(--color-text-body);
+  font-size: 18px;
+  line-height: 1.55;
 }
 
-/* Sections */
-/* each section sits in its own fade-in wrapper, so the gap is set here */
-.xp-section--next {
-  margin-top: 80px;
+/* The frame: the preview behind, one link on top (card + button inside) */
+.xp-room {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
 }
-/* same style as "UX/UI designer | Cologne, Germany" on the home page (.home-intro__eyebrow) */
-.xp-subtitle {
-  margin: 0 0 20px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.xp-room__view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-muted);
+}
+/* the room drawn at 1440 × 900 (1200 × 900 in near-square frames;
+   --room-w), scaled (--room-scale) to cover the frame, centred; both set
+   in Explorations.jsx */
+.xp-room__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--room-w, 1440px);
+  height: 900px;
+  border: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+  scale: var(--room-scale, 1);
+  transition: scale var(--dur-card-image) var(--ease-out);
+  color-scheme: light;
+}
+@media (hover: hover) {
+  .xp-room:has(.xp-room__link:hover) .xp-room__frame {
+    scale: calc(var(--room-scale, 1) * 1.02);
+  }
 }
 
-/* External link: "View code" / "See how it works" */
-.xp-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 1.15rem;
-  color: var(--color-accent-strong);
+.xp-room__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: var(--radius-lg);
+  color: inherit;
   text-decoration: none;
 }
-.xp-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.xp-room__spacer {
+  display: none;
+}
+.xp-room__card {
+  position: absolute;
+  left: var(--space-24);
+  bottom: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 460px;
+  padding: 20px var(--space-24);
+  border-radius: var(--radius-md);
+  background-color: rgb(255 255 255 / 0.94);
+}
+.xp-room__card-title {
+  color: var(--color-ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.xp-room__card-text {
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+.xp-room__button {
+  position: absolute;
+  right: var(--space-24);
+  bottom: var(--space-24);
 }
 
-/* The sketchbook: illustration cards */
+/* ── Sections 2 and 3 ── */
+.xp-section {
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
+}
+.xp-section--surface {
+  background-color: var(--color-surface);
+}
+.xp-section--tool {
+  display: flex;
+  align-items: center;
+  min-height: var(--section-h);
+}
+.xp-section--tool > .container {
+  flex: 1;
+}
+.xp-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-40);
+  margin-bottom: var(--heading-gap);
+}
+.xp-section__title {
+  max-width: 920px;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+.xp-section__title-second {
+  color: var(--color-subtle); /* large text only */
+}
+.xp-section__link {
+  flex: none;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ── 2) The sketchbook: 3 / 2 / 1 columns ── */
 .xp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* wide screens: five cards per row */
-@media (min-width: 1100px) {
-  .xp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.xp-grid__item {
+  display: flex;
 }
 .xp-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background-color: var(--color-card);
-  overflow: hidden;
-}
-.xp-card__art {
-  aspect-ratio: 1 / 1; /* the drawing area is always square */
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-.xp-card__art iframe {
-  display: block;
   width: 100%;
-  height: 100%;
-  border: 0;
-  /* the mouse reaches the drawing, so hover effects inside it work
-     (flower pot: a leaf falls; rabbit: the ears wiggle). The title links to the code. */
-}
-.xp-card__body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 8px 14px 6px;
-}
-.xp-card__title {
-  margin: 0;
-  width: 100%;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.15rem;
-  line-height: 1.2;
-  color: var(--color-text);
-}
-/* title on the left, arrow on the right; the whole row links to the code */
-.xp-card__link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 36px;
-  color: inherit;
-  text-decoration: none;
-}
-.xp-card__arrow {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  color: var(--color-accent-strong);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-.xp-card__link:hover .xp-card__arrow,
-.xp-card__link:focus-visible .xp-card__arrow {
-  opacity: 1;
-}
-/* tooltip on the arrow */
-.xp-card__arrow::after {
-  content: attr(data-tip);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  right: -6px;
-  padding: 4px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background-color: var(--color-surface);
-  box-shadow: 0 2px 8px var(--color-shadow);
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 0.95rem;
-  white-space: nowrap;
-  color: var(--color-text);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.xp-card__arrow:hover::after,
-.xp-card__link:focus-visible .xp-card__arrow::after {
-  opacity: 1;
-}
-/* touch screens have no hover: keep the arrow visible */
-@media (hover: none) {
-  .xp-card__arrow { opacity: 1; }
-  .xp-card__link { min-height: 44px; } /* comfortable tap target */
-}
-
-/* PickPerfect: full-width card, image left, text right */
-.xp-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  background-color: var(--color-card);
   overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
 }
-/* pickperfect.webp has a thin white line (3px) down its left and right
-   edges: zoom in a little so those edges fall outside the card */
-.xp-feature__img {
-  overflow: hidden;
+.xp-card__image {
+  height: 360px;
 }
-.xp-feature__img img {
-  display: block;
-  transform: scale(1.012);
+.xp-card__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left center;
 }
-.xp-feature__body {
+.xp-card__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: 20px var(--space-24) var(--space-24);
+}
+.xp-card__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.xp-card__open {
+  flex: none;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+/* ── 3) PickPerfect ── */
+.xp-section--tool .xp-section__title {
+  margin-bottom: var(--heading-gap);
+}
+.xp-tool {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-32);
+  align-items: center;
+}
+.xp-tool__tile {
+  grid-column: 1 / span 7;
+  display: block;
+  padding: var(--space-32);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-muted);
+}
+.xp-tool__tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  transition: scale var(--dur-card-image) var(--ease-out);
+}
+@media (hover: hover) {
+  .xp-tool__tile:hover img {
+    scale: 1.02;
+  }
+}
+.xp-tool__body {
+  grid-column: 9 / span 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
-  padding: 40px;
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: var(--color-text-muted);
 }
-.xp-feature__body p {
-  margin: 0;
+.xp-tool__meta {
+  margin: 0 0 var(--space-8);
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
 }
-.xp-feature__body strong {
-  color: var(--color-text);
-}
-.xp-feature__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 2rem;
+.xp-tool__title {
+  margin: 0 0 var(--space-16);
+  color: var(--color-ink);
+  font-size: 28px;
+  font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.xp-tool__text {
+  margin: 0 0 var(--space-16);
   color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.xp-tool__button {
+  margin-top: var(--space-16);
 }
 
-/* Tablets and phones */
-@media (max-width: 899px) {
-  .xp-feature {
-    grid-template-columns: 1fr;
+/* ── Tablet ── */
+@media (max-width: 1023px) {
+  .xp-intro__text {
+    grid-column: 1 / span 9;
   }
-  .xp-feature__img img {
-    height: auto;
-  }
-  .xp-feature__body {
-    padding: 24px 20px;
-  }
-}
-@media (max-width: 768px) {
-  .xp-head {
-    margin: 0 0 32px;
-  }
-  .xp-intro {
-    font-size: 1.15rem;
-  }
-  .xp-card__title {
-    font-size: 1.1rem;
-  }
-  .xp-feature__title {
-    font-size: 1.6rem;
-  }
-  .xp-section--next {
-    margin-top: 56px;
-  }
-  .xp-feature__body {
-    font-size: 1rem;
-  }
-}
-@media (max-width: 699px) {
-  /* two illustration cards per row */
   .xp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
-  .xp-card__body {
-    padding: 6px 10px 4px;
+  .xp-tool__tile,
+  .xp-tool__body {
+    grid-column: 1 / -1;
   }
-  .xp-card__title {
-    font-size: 1rem;
+  .xp-tool__body {
+    max-width: 560px;
+  }
+}
+
+/* ── Phones: the frame 320px tall, the card and the button below it ── */
+@media (max-width: 767px) {
+  .xp-intro {
+    padding-bottom: var(--space-48);
+  }
+  .xp-intro__inner {
+    gap: var(--space-24);
+  }
+  .xp-intro__title {
+    font-size: 36px;
+  }
+  .xp-intro__text {
+    grid-column: 1 / -1;
+    font-size: 17px;
+  }
+  .xp-room {
+    flex: none;
+    min-height: 0;
+  }
+  .xp-room__view {
+    bottom: auto;
+    height: 320px;
+  }
+  .xp-room__link {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+  .xp-room__spacer {
+    display: block;
+    height: 320px;
+    border-radius: var(--radius-lg);
+  }
+  .xp-room__card {
+    position: static;
+    max-width: none;
+  }
+  .xp-room__button {
+    position: static;
+    width: 100%;
+  }
+  .xp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xp-card__image {
+    height: 240px;
+  }
+  .xp-tool__tile {
+    padding: var(--space-16);
+  }
+  .xp-tool__body {
+    align-items: stretch;
+  }
+  .xp-tool__button {
+    width: 100%;
+  }
+}
+
+/* Reduced motion: no zoom on hover (the entrance and the card lift are
+   switched off in index.css) */
+@media (prefers-reduced-motion: reduce) {
+  .xp-room:has(.xp-room__link:hover) .xp-room__frame {
+    scale: var(--room-scale, 1);
+  }
+  .xp-tool__tile:hover img {
+    scale: none;
   }
 }

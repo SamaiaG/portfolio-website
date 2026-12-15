@@ -1,0 +1,40 @@
+/* Desktop entrance of the home hero (src/components/HeroEntrance.jsx).
+   Transform and opacity only; nothing is blocked and every element keeps
+   its space. Reduced motion switches all animations off (src/index.css). */
+
+/* 768px and up, the hero has no rise animations of its own: on later
+   visits everything is simply there, and the first visit gets the one
+   choreography below. (Phones keep .hero-enter, with the splash.) */
+@media (min-width: 768px) {
+  .home-hero .hero-enter {
+    animation: none;
+  }
+
+  html.sg-entrance .nav-wrap {
+    animation: entrance-fade 200ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+  html.sg-entrance .home-hero__title,
+  html.sg-entrance .home-hero__buttons {
+    animation: entrance-rise 500ms cubic-bezier(.2, .7, .2, 1) 200ms both;
+  }
+  html.sg-entrance .home-hero__lead,
+  html.sg-entrance .home-hero__status {
+    animation: entrance-rise 500ms cubic-bezier(.2, .7, .2, 1) 280ms both;
+  }
+  html.sg-entrance .home-hero__figure {
+    animation: entrance-rise-far 600ms cubic-bezier(.2, .7, .2, 1) 500ms both;
+  }
+}
+
+@keyframes entrance-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes entrance-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes entrance-rise-far {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: none; }
+}

@@ -1,134 +1,202 @@
+// Explorations: the room (a preview linking to /explorations/room), the
+// sketchbook of CSS illustrations, PickPerfect, then the compact
+// footer (CompactFooter). Styles: src/pages/explorations.css.
+import { useEffect, useRef } from 'react'
+import { useT } from '../i18n'
+import LangLink from '../i18n/LangLink'
 import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
-import FadeIn from '../components/FadeIn'
-import BackButton from '../components/BackButton'
+import CompactFooter from '../components/CompactFooter'
+import MetaParts from '../components/MetaParts'
+import imageSizes from '../data/image-sizes.json'
 import './explorations.css'
 
-const REPO = 'https://github.com/SamaiaG/css-fun/tree/main'
 const LIVE = 'https://samaiag.github.io/css-fun'
+const REPO = 'https://github.com/SamaiaG/css-fun'
+const PICK = 'https://samaiag.github.io/the-pick/'
 
-/* The sketchbook: HTML/CSS illustrations.
-   folder = the folder name in the css-fun repository (live page + code). */
-const illustrations = [
-  { title: 'Flower pot',              folder: 'flower pot' },
-  { title: 'My Duolingo avatar',      folder: 'duolingoavatar' },
-  { title: 'Rabbit in the hat',       folder: 'rabbit' },
-  { title: 'Girl',                    folder: 'girl_moved' },
-  { title: 'Graduating girl',         folder: 'scene_1' }, /* small girl -> graduating, on a loop */
-  { title: 'A cute shark',            folder: 'shark' },
-  { title: 'Anxiety',                 folder: 'anxiety' },
-  { title: 'Me at 6 drawing sunsets', folder: 'sunset' },
-  { title: 'Superman',                folder: 'superman' },
-  { title: 'GitHub',                  folder: 'githubLogo' },
+/* static thumbnail (public/assets/explorations/, screenshots of the live
+   pages) and folder in the css-fun repository; the title is
+   explorations.illustrations.<thumb> in src/i18n/<lang>.json */
+const ILLUSTRATIONS = [
+  { thumb: 'flower-pot', folder: 'flower pot' },
+  { thumb: 'duolingo-avatar', folder: 'duolingoavatar' },
+  { thumb: 'rabbit-in-the-hat', folder: 'rabbit' },
+  { thumb: 'girl-at-her-desk', folder: 'girl_moved' },
+  { thumb: 'graduating-girl', folder: 'scene_1' },
+  { thumb: 'cute-shark', folder: 'shark' },
+  { thumb: 'anxiety', folder: 'anxiety' },
+  { thumb: 'sunset', folder: 'sunset' },
+  { thumb: 'superman', folder: 'superman' },
 ]
 
-function ExternalLink({ href, children }) {
+function NewTab() {
+  const t = useT()
+  return <span className="sr-only">{t('common.newTab')}</span>
+}
+
+/* The room as a preview: the live room page (the same one RoomHero shows),
+   drawn at a desktop size (ROOM_W × ROOM_H; 1200 wide for frames that are
+   close to square, e.g. on phones, so the pictures on the left aren't cut)
+   and scaled to cover the frame.
+   Not interactive here: no pointer events, out of the tab order, hidden
+   from screen readers. Its wall text is hidden (a style added to its
+   document once it has loaded; same origin). */
+const ROOM_W = 1440
+const ROOM_W_NARROW = 1200
+const ROOM_H = 900
+const HIDE_WALL_TEXT = '.wall-intro__text, .hero-intro, .room-hint { visibility: hidden !important; }'
+
+function RoomPreview() {
+  const t = useT()
+  const boxRef = useRef(null)
+  const frameRef = useRef(null)
+
+  // scale the desktop-sized room to cover the frame, centred
+  useEffect(() => {
+    const box = boxRef.current
+    const fit = () => {
+      const { width, height } = box.getBoundingClientRect()
+      const roomW = width / height < 1.4 ? ROOM_W_NARROW : ROOM_W
+      const s = Math.max(width / roomW, height / ROOM_H)
+      box.style.setProperty('--room-w', `${roomW}px`)
+      box.style.setProperty('--room-scale', s)
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [])
+
+  const hideWallText = () => {
+    try {
+      const doc = frameRef.current?.contentDocument
+      if (!doc || doc.getElementById('xp-hide-wall-text')) return
+      const style = doc.createElement('style')
+      style.id = 'xp-hide-wall-text'
+      style.textContent = HIDE_WALL_TEXT
+      doc.head.appendChild(style)
+    } catch {
+      // another origin (shouldn't happen): the room shows with its text
+    }
+  }
+
   return (
-    <a className="xp-link" href={href} target="_blank" rel="noopener">
-      {children}
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M7 17L17 7M17 7H8M17 7v9" />
-      </svg>
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
+    <div className="xp-room__view" ref={boxRef} aria-hidden="true">
+      <iframe
+        ref={frameRef}
+        className="xp-room__frame"
+        src="/assets/girl_current/index.html"
+        title={t('explorations.roomPreviewTitle')}
+        tabIndex={-1}
+        onLoad={hideWallText}
+      />
+    </div>
   )
 }
 
-function IllustrationCard({ title, folder }) {
-  const path = encodeURIComponent(folder)
+function IllustrationCard({ thumb, folder }) {
+  const t = useT()
+  const title = t(`explorations.illustrations.${thumb}`)
+  const src = `/assets/explorations/${thumb}.webp`
+  const [w, h] = imageSizes[src] ?? []
   return (
-    <li className="xp-card">
-      {/* live preview: decoration (the card's title link names it), so hidden
-          from screen readers and out of the tab order */}
-      <div className="xp-card__art" aria-hidden="true">
-        <iframe src={`${LIVE}/${path}/index.html`} title={title} loading="lazy" tabIndex={-1} />
-      </div>
-      <div className="xp-card__body">
-        {/* the title is the link to the code; the arrow appears on hover
-            and shows a "View on GitHub" tooltip */}
-        <h3 className="xp-card__title">
-          <a className="xp-card__link" href={`${REPO}/${path}`} target="_blank" rel="noopener">
-            <span>{title}</span>
-            <span className="sr-only">: view on GitHub (opens in a new tab)</span>
-            <span className="xp-card__arrow" aria-hidden="true" data-tip="View on GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7M17 7H8M17 7v9" />
-              </svg>
-            </span>
-          </a>
-        </h3>
-      </div>
+    <li className="xp-grid__item">
+      <a className="xp-card card-link" href={`${LIVE}/${encodeURIComponent(folder)}/index.html`} target="_blank" rel="noopener" data-goatcounter-click={`css-${thumb}`}>
+        <div className="xp-card__image card-link__image">
+          <img src={src} alt={t('explorations.illustrationAlt', { title })} width={w} height={h} loading="lazy" />
+        </div>
+        <div className="xp-card__body">
+          <h3 className="xp-card__title">{title}</h3>
+          <span className="xp-card__open">{t('explorations.openLive')} <span aria-hidden="true">↗</span><NewTab /></span>
+        </div>
+      </a>
     </li>
   )
 }
 
 export default function Explorations() {
+  const t = useT()
+  const [pw, ph] = imageSizes['/assets/pickperfect.webp'] ?? [1902, 881]
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
+    <div className="xp-screen">
       <Navbar />
 
-      <main id="main" tabIndex={-1} className="container xp-page">
+      <main id="main" tabIndex={-1}>
+        {/* 1) Intro + the room */}
+        <section className="xp-intro" aria-labelledby="xp-title">
+          <div className="container xp-intro__inner">
+            <div className="xp-intro__head hero-enter">
+              <h1 id="xp-title" className="xp-intro__title">{t('explorations.title')}</h1>
+              <p className="xp-intro__text">
+                {t('explorations.text')}
+              </p>
+            </div>
 
-        {/* Back stays still (like on About and Contact); the rest fades in */}
-        <BackButton />
+            <div className="xp-room hero-enter hero-enter--image">
+              <RoomPreview />
+              {/* the whole frame is one link; the card and the button are
+                  part of it (on phones they sit below the frame) */}
+              <LangLink className="xp-room__link" to="/explorations/room" data-goatcounter-click="room-explorations">
+                <span className="xp-room__spacer" />
+                <span className="xp-room__card">
+                  <span className="xp-room__card-title">{t('explorations.roomTitle')}</span>
+                  <span className="xp-room__card-text">{t('explorations.roomText')}</span>
+                </span>
+                <span className="btn btn-primary xp-room__button">{t('explorations.roomButton')}</span>
+              </LangLink>
+            </div>
+          </div>
+        </section>
 
-        {/* Header */}
-        <FadeIn>
-          <header className="xp-head">
-            <h1 className="xp-title">
-              Coding <em>explorations</em>
-            </h1>
-            <p className="xp-intro">
-              Here's a fun collection of my CSS illustrations! I create these whenever I'm feeling tired,
-              using them as a way to unwind. Some are inspired by other artists, while others come straight
-              from my imagination or everyday life. Enjoy exploring a few of my colorful creations!
-            </p>
-          </header>
-        </FadeIn>
-
-        {/* The sketchbook: HTML/CSS illustrations */}
-        <FadeIn delay={0.05}>
-          <section className="xp-section" aria-labelledby="xp-sketchbook">
-            <h2 id="xp-sketchbook" className="xp-subtitle">The sketchbook</h2>
+        {/* 2) The sketchbook */}
+        <section className="xp-section xp-section--surface" aria-labelledby="xp-sketchbook">
+          <div className="container">
+            <div className="xp-section__head">
+              <h2 id="xp-sketchbook" className="xp-section__title">
+                {t('explorations.sketchbookTitle')}
+                <span className="xp-section__title-second"> {t('explorations.sketchbookTitleSecond')}</span>
+              </h2>
+              <a className="text-link xp-section__link" href={REPO} target="_blank" rel="noopener" data-goatcounter-click="css-github">
+                {t('explorations.github')} <span aria-hidden="true">↗</span><NewTab />
+              </a>
+            </div>
             <ul className="xp-grid">
-              {illustrations.map(item => <IllustrationCard key={item.folder} {...item} />)}
+              {ILLUSTRATIONS.map(item => <IllustrationCard key={item.thumb} {...item} />)}
             </ul>
-          </section>
-        </FadeIn>
+          </div>
+        </section>
 
-        {/* Pick Perfect */}
-        <FadeIn>
-          <section className="xp-section xp-section--next" aria-labelledby="xp-practical">
-            <h2 id="xp-practical" className="xp-subtitle">When curiosity gets practical</h2>
-            <article className="xp-feature">
-              <div className="xp-feature__img">
-                <img src="/assets/pickperfect.webp" alt="PickPerfect: the app's main screen" width="1902" height="881" loading="lazy" />
+        {/* 3) When curiosity gets practical */}
+        <section className="xp-section xp-section--tool" aria-labelledby="xp-practical">
+          <div className="container">
+            <h2 id="xp-practical" className="xp-section__title">
+              {t('explorations.startTitle')}
+              <span className="xp-section__title-second"> {t('explorations.startTitleSecond')}</span>
+            </h2>
+            <div className="xp-tool">
+              <a className="xp-tool__tile" href={PICK} target="_blank" rel="noopener" data-goatcounter-click="pickperfect-image">
+                <img src="/assets/pickperfect.webp" alt={t('explorations.pickAlt')} width={pw} height={ph} loading="lazy" />
+                <NewTab />
+              </a>
+              <div className="xp-tool__body">
+                <p className="xp-tool__meta"><MetaParts parts={t('explorations.pickMeta')} /></p>
+                <h3 className="xp-tool__title">{t('explorations.pickTitle')}</h3>
+                <p className="xp-tool__text">
+                  {t('explorations.pickText1')}
+                </p>
+                <p className="xp-tool__text">
+                  {t('explorations.pickText2')}
+                </p>
+                <a className="btn btn-primary xp-tool__button" href={PICK} target="_blank" rel="noopener" data-goatcounter-click="pickperfect">
+                  {t('explorations.pickButton')} <span aria-hidden="true">↗</span><NewTab />
+                </a>
               </div>
-              <div className="xp-feature__body">
-                <h3 className="xp-feature__title">PickPerfect</h3>
-                <p>
-                  While these illustrations are how I unwind, sometimes my curiosity leads me to build
-                  something more functional.
-                </p>
-                <p>
-                  <strong>PickPerfect</strong> was born out of a personal struggle with decision-making —
-                  those small but frequent choices like picking a gift or deciding what to eat. This tool
-                  simplifies the process by introducing an element of chance while keeping the user in control.
-                </p>
-                <p>
-                  Creating this project allowed me to push my coding skills beyond static illustrations to
-                  build a tool I actually needed. By designing it in <strong>Figma</strong> and developing it
-                  with <strong>Vue.js</strong>, I challenged myself to bridge the gap between user experience
-                  and technical implementation.
-                </p>
-                <ExternalLink href="https://samaiag.github.io/the-pick/">See how it works</ExternalLink>
-              </div>
-            </article>
-          </section>
-        </FadeIn>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <FadeIn><Footer /></FadeIn>
+      <CompactFooter />
     </div>
   )
 }

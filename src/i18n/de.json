@@ -1,0 +1,309 @@
+{
+  "common": {
+    "brandName": "Samaia Gahramanov",
+    "logoInitials": "SG",
+    "skipToContent": "Skip to content",
+    "newTab": " (opens in a new tab)",
+    "newTabPdf": " (PDF, opens in a new tab)",
+    "sendMessage": "Send a message",
+    "downloadCv": "Download my CV",
+    "back": "Back"
+  },
+  "nav": {
+    "ariaMain": "Main",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "ariaLanguage": "Language",
+    "openMenu": "Open menu"
+  },
+  "footer": {
+    "ctaTitle": "Open to UX/UI roles and freelance projects.",
+    "ctaText": "Tell me about the role or the project. I usually reply within one or two working days.",
+    "ariaPages": "Pages",
+    "ariaElsewhere": "Elsewhere",
+    "ariaFooter": "Footer",
+    "ariaLegal": "Legal",
+    "explorations": "Explorations",
+    "linkedin": "LinkedIn",
+    "cv": "CV (PDF)",
+    "copyright": "© 2026 Samaia Gahramanov",
+    "impressum": "Impressum",
+    "privacy": "Privacy"
+  },
+  "splash": {
+    "role": "UX/UI designer"
+  },
+  "home": {
+    "hero": {
+      "title": "UX/UI & Product Designer",
+      "leadLine1": "Inclusive digital services",
+      "leadLine2": "Clear for everyone, in any language",
+      "location": "Cologne, Germany",
+      "illustrationTitle": "Illustration: Samaia at her laptop",
+      "available": "Available now",
+      "status": "For UX/UI roles and freelance projects, on site or remote.",
+      "seeWork": "See my work"
+    },
+    "work": {
+      "title": "Selected work.",
+      "titleSecond": "Clean, structured design with a developer’s eye, so what I design can actually be built."
+    },
+    "how": {
+      "title": "How I work.",
+      "titleSecond": "Research, design and build, each with proof from a real project.",
+      "principles": {
+        "people": {
+          "title": "Test with real people",
+          "text": "For Tierheim Helenenhof I surveyed 10 people and ran a usability test before building anything in Webflow."
+        },
+        "wrench": {
+          "title": "Fix what blocks everyone first",
+          "text": "Pentis 0.8.1 crashed on every fresh install. I fixed that before any visual polish, so version 0.9 opens for everyone."
+        },
+        "code": {
+          "title": "Build what I design",
+          "text": "With a degree in applied computer science, I build in Webflow and React, so handoff to developers starts from working code."
+        }
+      },
+      "toolsTitle": "What I use"
+    }
+  },
+  "about": {
+    "title": "UX/UI designer with a computer science degree",
+    "lead": "I studied applied informatics, interned as a front-end developer at adesso SE and moved into UX from there. I design the part of a product that sits between its users and its developers.",
+    "languagesTitle": "Languages",
+    "languages": [
+      {
+        "name": "Romanian",
+        "level": "Native"
+      },
+      {
+        "name": "German",
+        "level": "C1"
+      },
+      {
+        "name": "Russian",
+        "level": "C1"
+      },
+      {
+        "name": "English",
+        "level": "B2"
+      }
+    ],
+    "photoAlt": "Portrait of Samaia Gahramanov",
+    "path": {
+      "title": "My path.",
+      "titleSecond": "From applied informatics to UX design, by way of a move to Germany.",
+      "steps": [
+        {
+          "date": "2015 – 2018",
+          "title": "Applied informatics degree",
+          "text": "A demanding field that showed me I can learn anything, one step at a time."
+        },
+        {
+          "date": "2020 – 2022",
+          "title": "Moving to Germany",
+          "text": "German courses to C1, a software testing course and Python basics."
+        },
+        {
+          "date": "Sept 2023 – March 2024",
+          "title": "Software development internship",
+          "text": "Front-end work at adesso SE and my first UX tasks, right between users and developers."
+        },
+        {
+          "date": "Since 2024",
+          "title": "Learning UX by doing",
+          "text": "UX/UI courses, including the Google UX Design Certificate, and real projects like Tierheim Helenenhof."
+        },
+        {
+          "date": "Now",
+          "title": "Freelance UX/UI designer",
+          "text": "Designing and building websites and apps for clients, open to a full-time role."
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills and tools.",
+      "titleSecond": "Grouped by what I use them for.",
+      "groups": [
+        {
+          "title": "Design practice",
+          "items": [
+            "UX research",
+            "Usability testing",
+            "Information architecture",
+            "Wireframing",
+            "Prototyping",
+            "Design systems"
+          ]
+        },
+        {
+          "title": "Design tools",
+          "items": [
+            "Figma",
+            "Framer",
+            "Webflow",
+            "Miro",
+            "Notion"
+          ]
+        },
+        {
+          "title": "Code",
+          "items": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Python",
+            "Git and GitHub",
+            "Claude Code"
+          ]
+        }
+      ]
+    },
+    "outsideText": "Outside work I travel, take photographs and draw small illustrations in pure HTML and CSS, like the character on my home page.",
+    "outsideLink": "See my CSS illustrations"
+  },
+  "work": {
+    "title": "My work",
+    "desc": "Client work, concept projects and side projects.",
+    "ariaList": "Projects"
+  },
+  "contact": {
+    "title": "Contact me!",
+    "text": "Tell me about the role or the project. I usually reply within one or two working days.",
+    "emailMe": "Email me",
+    "linkedin": "Connect on LinkedIn",
+    "cv": "Download my CV (PDF)",
+    "sentTitle": "Message sent.",
+    "sentText": "Thanks for reaching out. I'll get back to you within 1–2 days.",
+    "goHome": "Go to home",
+    "formTitle": "Your message",
+    "labelName": "Name",
+    "labelEmail": "Email",
+    "labelMessage": "Message",
+    "errorName": "Please enter your name.",
+    "errorEmail": "Please enter your email address.",
+    "errorEmailInvalid": "Please enter a valid email address, like name@example.com.",
+    "errorMessage": "Please write your message.",
+    "consentBefore": "I use your details only to answer you. See the ",
+    "consentLink": "privacy policy",
+    "consentAfter": ".",
+    "sendError": "Something went wrong. Please try again or email me directly at {email}",
+    "sending": "Sending…",
+    "send": "Send the message",
+    "emailInstead": "Email me instead",
+    "mailSubject": "Message from {name}",
+    "mailSubjectEmpty": "Message"
+  },
+  "explorations": {
+    "title": "Coding explorations",
+    "text": "I draw in pure HTML and CSS to unwind and to practise layout and detail. Some pieces follow other artists, others come from everyday life.",
+    "roomPreviewTitle": "Preview of the room",
+    "roomTitle": "The room",
+    "roomText": "The third version of my home page, drawn in HTML, CSS and JavaScript. Every object in it is a link.",
+    "roomButton": "Explore the room",
+    "sketchbookTitle": "The sketchbook.",
+    "sketchbookTitleSecond": "Illustrations, each drawn in pure HTML and CSS.",
+    "github": "All code on GitHub",
+    "openLive": "Open live",
+    "illustrationAlt": "{title}, a CSS illustration",
+    "illustrations": {
+      "flower-pot": "Flower pot",
+      "duolingo-avatar": "My Duolingo avatar",
+      "rabbit-in-the-hat": "Rabbit in the hat",
+      "girl-at-her-desk": "Girl at her desk",
+      "graduating-girl": "Graduating girl",
+      "cute-shark": "A cute shark",
+      "anxiety": "Anxiety",
+      "sunset": "Me at 6 drawing sunsets",
+      "superman": "Superman"
+    },
+    "startTitle": "Where it all started.",
+    "startTitleSecond": "PickPerfect, the very first project I designed and built.",
+    "pickAlt": "PickPerfect: the app's main screen",
+    "pickMeta": [
+      "Side project",
+      "Web app",
+      "Figma and Vue.js"
+    ],
+    "pickTitle": "PickPerfect",
+    "pickText1": "A tool for small, frequent choices, like picking a gift or deciding what to eat. It adds an element of chance while you stay in control.",
+    "pickText2": "I designed it in Figma and built it with Vue.js. It was my first time taking a design all the way into working code, and the moment I knew I wanted to do this.",
+    "pickButton": "Try PickPerfect"
+  },
+  "room": {
+    "title": "The room",
+    "back": "Back to Explorations",
+    "skip": "Skip the room",
+    "iframeTitle": "My room — each object opens part of the portfolio"
+  },
+  "notFound": {
+    "illustrationTitle": "404 illustration",
+    "titleStart": "Page",
+    "titleEmphasis": "not found",
+    "text": "Looks like this page wandered off. It might have been moved, deleted, or perhaps it never existed.",
+    "home": "Back to home",
+    "work": "View my work",
+    "linkProjects": "Projects"
+  },
+  "caseStudy": {
+    "allWork": "All work",
+    "enlarge": "Enlarge: {alt}",
+    "decision": "Decision {number}",
+    "nextProject": "Next project",
+    "onThisPage": "On this page",
+    "clickToEnlarge": "Click to enlarge",
+    "enlargeVideo": "Click to enlarge the video: {alt}",
+    "enlargeVideoNoAlt": "Click to enlarge the video",
+    "playVideo": "Play video",
+    "pauseVideo": "Pause video",
+    "enlargedVideo": "Enlarged video",
+    "close": "Close"
+  },
+  "lightbox": {
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image"
+  },
+  "seo": {
+    "home": {
+      "title": "Samaia Gahramanov – UX/UI Designer",
+      "description": "UX/UI designer near Cologne. I take projects from first research to a live product: user research, prototyping, usability testing and Webflow builds.",
+      "ogDescription": "From first research to a live product. Case studies, process and results."
+    },
+    "work": {
+      "title": "Work – Samaia Gahramanov",
+      "description": "Case studies: a live website redesign for an animal shelter, a released desktop game and a mobile app concept."
+    },
+    "explorations": {
+      "title": "Explorations – Samaia Gahramanov",
+      "description": "Small things I made with HTML and CSS: illustrations, animations and experiments."
+    },
+    "room": {
+      "title": "The room – Samaia Gahramanov",
+      "description": "The third version of my home page: a room drawn in HTML, CSS and JavaScript, where every object is a link."
+    },
+    "about": {
+      "title": "About – Samaia Gahramanov",
+      "description": "UX/UI designer with a background in applied computer science and software testing, based near Cologne."
+    },
+    "contact": {
+      "title": "Contact – Samaia Gahramanov",
+      "description": "Get in touch about a project, a role or a collaboration."
+    },
+    "notFound": {
+      "title": "Page not found – Samaia Gahramanov",
+      "description": "This page does not exist. Go back to the home page or see the work."
+    },
+    "caseTitle": "{title} – Samaia Gahramanov",
+    "caseTitles": {
+      "tierheim-helenenhof": "Tierheim Helenenhof: website redesign",
+      "pentis": "Pentis: game UX and release",
+      "side-by-side": "SideBySide: mobile app redesign"
+    },
+    "caseImageAlt": "{title}: final design shown on screen",
+    "defaultImageAlt": "Samaia Gahramanov, UX/UI Designer"
+  }
+}

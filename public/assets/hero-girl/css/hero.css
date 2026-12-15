@@ -1,0 +1,142 @@
+/* ---------- The hero illustration: the girl and her laptop ----------
+   A stripped copy of the room (public/assets/girl_current). Transparent
+   background, nothing else of the room.
+
+   The drawing keeps the room's grid unit --u, so character.css works
+   unchanged. The stage is the part of the room's 225 × 100 grid around the
+   girl and the laptop: columns 87.5–136.5 (49 units: her hair, plus room
+   for the head tilt) and rows 23.5–92 (68.5 units: top of her hair down to
+   the laptop's bottom edge, where the desk used to start: everything below
+   it is cut off, like a portrait).
+   The stage fills the page as far as it can, keeping its shape: centred
+   horizontally, standing on the bottom edge. */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+/* the same as the iframe in the site (src/pages/home.css): when they differ,
+   browsers paint the iframe opaque (e.g. in the site's night mode) */
+html {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  container-type: size; /* cqw / cqh below: the page's size */
+  overflow: hidden;
+}
+
+.stage {
+  --u: min(calc(100cqw / 49), calc(100cqh / 68.5));
+  --wine: #8C4A4A; /* shirt buttons (character.css) */
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(49 * var(--u));
+  height: calc(68.5 * var(--u));
+  translate: -50% 0;
+  overflow: hidden; /* the cut at the laptop's bottom edge */
+}
+
+/* positions: the room's, minus the stage's top-left corner (87.5, 23.5) */
+.stage .girl {
+  left: calc(11 * var(--u));   /* room x 98.5 */
+  top: calc(10 * var(--u));    /* room y 33.5 */
+}
+
+.laptop {
+  position: absolute;
+  left: calc(8 * var(--u));    /* room x 95.5 */
+  top: calc(47.5 * var(--u));  /* room y 71: its bottom edge is the stage's */
+  z-index: 2;                  /* in front of the girl */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(34 * var(--u));
+  height: calc(21 * var(--u));
+  border-radius: 10%;
+  /* volume: lighter top left, darker bottom right, a bright rim along the
+     top edge, and a soft shadow on her shirt above it */
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 20%, #e3e3e3 0%, rgba(227, 227, 227, 0) 70%),
+    linear-gradient(160deg, #dcdcdc 0%, #d9d9d9 50%, #d0d0d0 100%);
+  box-shadow:
+    inset 0 calc(0.3 * var(--u)) 0 rgba(255, 255, 255, 0.3),
+    inset calc(-1 * var(--u)) calc(-1.2 * var(--u)) calc(2.4 * var(--u)) rgba(0, 0, 0, 0.04),
+    0 calc(-1.2 * var(--u)) calc(1.6 * var(--u)) calc(-0.8 * var(--u)) rgba(60, 22, 24, 0.3);
+}
+
+/* the logo on the lid */
+.logo {
+  display: block;
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  z-index: 5;
+}
+.logo::before {
+  content: '';
+  display: block;
+  width: calc(2.5 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50%;
+  background: #fcfcfc;
+  position: relative;
+  top: -33%;
+  left: 8%;
+  z-index: 5;
+}
+.logo::after {
+  content: '';
+  display: block;
+  width: calc(1.2 * var(--u));
+  height: calc(2.5 * var(--u));
+  border-radius: 50% 0 50% 0;
+  background: #fcfcfc;
+  position: absolute;
+  top: -103%;
+  left: 18%;
+  z-index: 5;
+  transform: rotate(-45deg);
+}
+.bite {
+  display: block;
+  width: calc(1 * var(--u));
+  height: calc(1.2 * var(--u));
+  border-radius: 50%;
+  background: #d9d9d9; /* the lid's tone around the logo */
+  position: relative;
+  z-index: 5;
+  top: -50%;
+  left: 80%;
+}
+
+/* ---------- Motion: blink every ~5s; on hover she smiles and blushes
+   (character.css applies them) ---------- */
+@keyframes blink {
+  0%, 93%, 100% { scale: 1 1; }
+  95.5% { scale: 1 0.1; }
+}
+@keyframes cheeks {
+  0%, 100% { opacity: 0.66; transform: scale(1); }
+  50% { opacity: 0.88; transform: scale(1.08); }
+}
+@keyframes smile {
+  100% { transform: rotate(-90deg); }
+}
+
+/* Reduced motion: no loops, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

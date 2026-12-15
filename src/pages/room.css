@@ -1,0 +1,28 @@
+/* /explorations/room (Room.jsx): the room fills the screen (RoomHero's own
+   styles, src/components/room-hero.css); the back link floats top left */
+.room-page {
+  position: relative;
+  background-color: var(--color-bg);
+}
+.room-page__back {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--space-16);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card-hover);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+.room-page__back:hover {
+  background-color: var(--color-bg);
+}
