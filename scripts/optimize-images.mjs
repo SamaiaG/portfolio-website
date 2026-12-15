@@ -12,7 +12,8 @@
    1200px wide on the page background, because not every link preview
    reads WebP.
 
-   image-sources/unused/ holds files the site doesn't show; nothing reads it.
+   Images the site no longer shows are not kept here: the old ones are in
+   ~/Documents/portfolio-archive/image-sources-unused/ (outside the repo).
    Unchanged sources are skipped (output newer than its source). */
 import { readdirSync, statSync, mkdirSync, copyFileSync, existsSync, rmSync } from 'node:fs'
 import { join, relative, dirname, extname, basename } from 'node:path'

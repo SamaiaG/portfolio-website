@@ -29,3 +29,7 @@ dist-ssr
 
 # Accessibility audit output (local only)
 a11y-report/
+
+# Local tool output (not committed)
+.impeccable/
+.jury/

@@ -1,17 +1,35 @@
-# React + Vite
+# samaiagahramanov.de
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Samaia Gahramanov's UX/UI portfolio, live at [samaiagahramanov.de](https://samaiagahramanov.de), in English and German.
 
-Currently, two official plugins are available:
+## Tech
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React and Vite, React Router for the pages
+- Every page in both languages is prerendered to static HTML at build time (server-side render of the app, `src/entry-server.jsx` + `scripts/prerender.mjs`), then hydrated in the browser
+- Images: WebP with srcset, made from the originals in `image-sources/`
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Builds the site into `dist/`, including the prerendered pages, sitemap and redirect pages |
+| `npm run images` | Converts the images in `image-sources/assets/` to WebP in `public/assets/` (needs `cwebp` and `ffmpeg`: `brew install webp ffmpeg`) |
+| `npm run i18n:check` | Lists texts that are missing or still untranslated in German |
+| `npm run a11y` | Builds, then runs an accessibility check (axe) on every page; results in `a11y-report/` |
+| `npm run lint` | ESLint |
 
-## Expanding the ESLint configuration
+## Translations
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# portfolio-website
+English is the default at `/`, German lives under `/de`.
+
+- Interface texts: `src/i18n/en.json` and `src/i18n/de.json`
+- Projects: `src/data/projects.en.json` and `src/data/projects.de.json`
+- Case studies: `src/data/case-studies/en/` and `src/data/case-studies/de/`
+- Texts that are meant to be the same in both languages: `src/i18n/same-in-german.json`
+
+Run `npm run i18n:check` after changing texts.
+
+## Deploy
+
+Pushing to `main` builds and deploys the site to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
