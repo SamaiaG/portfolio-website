@@ -32,11 +32,11 @@
     "privacy": "Privacy"
   },
   "splash": {
-    "role": "UX/UI & Product Designer"
+    "role": "UX/UI Designer"
   },
   "home": {
     "hero": {
-      "title": "UX/UI & Product Designer",
+      "title": "UX/UI Designer",
       "leadLine1": "Simple and clear interfaces",
       "leadLine2": "that work for everyone.",
       "location": "Cologne, Germany",
@@ -305,7 +305,7 @@
       "side-by-side": "SideBySide: mobile app redesign"
     },
     "caseImageAlt": "{title}: final design shown on screen",
-    "defaultImageAlt": "Samaia Gahramanov, UX/UI & Product Designer",
+    "defaultImageAlt": "Samaia Gahramanov, UX/UI Designer",
     "legalNotice": {
       "title": "Legal notice – Samaia Gahramanov",
       "description": "Legal notice (information according to § 5 DDG) for samaiagahramanov.de."
