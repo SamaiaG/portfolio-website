@@ -8,7 +8,7 @@ const A = '/assets/SideBySideRedesign/'
 export default {
   next: 'pentis',
   hero: {
-    meta: ['Self-initiated concept', 'Mobile app', 'Redesign of my own first project'],
+    meta: ['Self-initiated concept', 'Mobile app', 'Redesign'],
     title: 'Side By Side app redesign',
     intro: 'An app that helps people who moved to a new country feel less alone and find the right help. I rebuilt my own first version, this time with research behind every decision.',
     cta: { label: 'Try the prototype', href: 'https://www.figma.com/proto/X0CtYOMRXwbqSdfP5wz6uF/SideBySide-redesign?node-id=178-228&starting-point-node-id=178%3A228' },
