@@ -903,3 +903,23 @@
     display: none;
   }
 }
+
+/* German: long single words in small boxes.
+   - Stat numbers: "Abstürze" is wider than a third of the row between 768px
+     and ~830px at 40px; the numbers scale with the screen there.
+   - Chips on narrow phones (two columns of ~95px below 400px): words like
+     "Zufallsgenerator" or "Wiedererkennung" don't fit, so German chip
+     titles and texts hyphenate there ("Zufalls-generator"). Wider screens
+     don't hyphenate.
+   English is unchanged. */
+@media (min-width: 768px) {
+  :lang(de) .dl-stat__value {
+    font-size: min(var(--text-cs-stat), 4.8vw);
+  }
+}
+@media (max-width: 399px) {
+  :lang(de) .dl-chip__title,
+  :lang(de) .dl-chip__text {
+    hyphens: auto;
+  }
+}

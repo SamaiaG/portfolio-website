@@ -1,5 +1,5 @@
 {
-  "_comment": "Keys in en.json whose German text is meant to be the same (names, brands, levels). npm run i18n:check doesn't list them as untranslated. * matches one part of a key.",
+  "_comment": "Texts whose German version is meant to be the same as the English (names, brands, app UI words). npm run i18n:check does not list them as untranslated. keys: UI keys in src/i18n/de.json. content: per file (path under src/data/), keys in that file. * matches one part of a key.",
   "keys": [
     "common.brandName",
     "common.logoInitials",
@@ -17,6 +17,43 @@
     "about.skills.groups.2.items.4",
     "about.skills.groups.2.items.6",
     "explorations.pickTitle",
-    "seo.caseTitle"
-  ]
+    "seo.caseTitle",
+    "about.path.steps.0.date",
+    "about.path.steps.1.date",
+    "about.skills.groups.0.items.3",
+    "about.skills.groups.0.items.4",
+    "about.skills.groups.2.title",
+    "contact.labelName",
+    "contact.consentAfter",
+    "explorations.illustrations.superman"
+  ],
+  "content": {
+    "projects.de.json": [
+      "*.title",
+      "*.homeTitle",
+      "0.homeMeta.1",
+      "1.homeMeta.1"
+    ],
+    "case-studies/de/pentis.js": [
+      "hero.facts.3.label",
+      "hero.facts.3.value",
+      "sections.2.label",
+      "sections.4.chips.3.title"
+    ],
+    "case-studies/de/side-by-side.js": [
+      "sections.4.groups.*.tiles.*.label",
+      "sections.2.items.0.images.0.label",
+      "sections.4.groups.1.lead",
+      "sections.4.groups.2.lead",
+      "sections.4.groups.3.lead"
+    ],
+    "case-studies/de/tierheim-helenenhof.js": [
+      "hero.meta.2",
+      "hero.facts.2.label",
+      "sections.4.chips.1.title",
+      "sections.4.chips.3.title",
+      "sections.6.images.2.alt",
+      "sections.6.images.2.label"
+    ]
+  }
 }

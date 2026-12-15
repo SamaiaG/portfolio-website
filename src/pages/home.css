@@ -310,3 +310,13 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* German: "Designerin" is wider than the title's column between 1024px and
+   ~1190px at the full 60px (the column stays 240px wide up to ~1100px, then
+   grows). The title is 50px there and grows with the column back to 60px
+   by 1200px. English is unchanged. */
+@media (min-width: 1024px) {
+  :lang(de) .home-hero__title {
+    font-size: clamp(50px, 11.3vw - 75px, var(--text-display));
+  }
+}

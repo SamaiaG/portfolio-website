@@ -5,14 +5,14 @@
     "title": "Tierheim Helenenhof",
     "homeTitle": "Tierheim Helenenhof",
     "homeMeta": [
-      "Volunteer client",
+      "Ehrenamtliches Projekt",
       "Website",
       "2026"
     ],
-    "homeSummary": "A new website for an animal shelter in Hürth that makes adoption easy to understand on any device. Built in Webflow and live.",
+    "homeSummary": "Eine neue Website für ein Tierheim in Hürth, die die Adoption auf jedem Gerät leicht verständlich macht. Umgesetzt in Webflow und live.",
     "cardImage": "/assets/TierheimHelenenhof/th-hero.png",
-    "cardImageAlt": "The new Tierheim Helenenhof website on a laptop and two phones",
-    "shortDescription": "A redesign of an animal shelter's website that makes it easier to find a pet, understand adoption, and get involved, on any device.",
+    "cardImageAlt": "Die neue Website des Tierheims Helenenhof auf einem Laptop und zwei Smartphones",
+    "shortDescription": "Ein Relaunch der Website eines Tierheims, der es auf jedem Gerät leichter macht, ein Tier zu finden, die Adoption zu verstehen und mitzuhelfen.",
     "heroImage": "/assets/TierheimHelenenhof/cardImageth.webp",
     "resultVideos": null
   },
@@ -22,14 +22,14 @@
     "title": "Pentis",
     "homeTitle": "Pentis",
     "homeMeta": [
-      "Side project",
+      "Eigenes Projekt",
       "Game UX",
       "2026"
     ],
-    "homeSummary": "A pentomino puzzle game made easier to learn for new players. Version 0.9 is the first public release for macOS and Windows.",
+    "homeSummary": "Ein Pentomino-Puzzlespiel, das für Neulinge leichter zu lernen ist. Version 0.9 ist das erste öffentliche Release für macOS und Windows.",
     "cardImage": "/assets/Pentis/pentis-hero.png",
-    "cardImageAlt": "The Pentis start menu on a laptop, with pentomino blocks around it",
-    "shortDescription": "A falling-block puzzle game played with five-block pentominoes. I made it easy to learn for new players, without changing it for the regulars.",
+    "cardImageAlt": "Das Startmenü von Pentis auf einem Laptop, umgeben von Pentomino-Steinen",
+    "shortDescription": "Ein Puzzlespiel mit fallenden Blöcken aus fünf Teilen. Ich habe es für Neulinge leicht erlernbar gemacht, ohne es für die Stammspieler zu verändern.",
     "heroImage": null,
     "resultVideos": null
   },
@@ -39,39 +39,39 @@
     "title": "SideBySide",
     "homeTitle": "Side By Side",
     "homeMeta": [
-      "Self-initiated concept",
-      "Mobile app",
+      "Eigenes Konzept",
+      "Mobile App",
       "2026"
     ],
-    "homeSummary": "An app that helps immigrants settle into a new country. A 54-screen prototype, tested with 5 people who have lived abroad.",
+    "homeSummary": "Eine App, die Zugewanderten hilft, in einem neuen Land anzukommen. Ein Prototyp mit 54 Screens, getestet mit 5 Menschen, die im Ausland gelebt haben.",
     "cardImage": "/assets/SideBySideRedesign/sbs-hero.png",
-    "cardImageAlt": "Three screens of the Side By Side app on phones",
-    "shortDescription": "A mobile app that helps immigrants settle into a new country through emotional wellness tools, community and practical resources. This is round two: I first designed it early in my UX learning and rebuilt it with research behind every decision.",
+    "cardImageAlt": "Drei Screens der App Side By Side auf Smartphones",
+    "shortDescription": "Eine mobile App, die Zugewanderten hilft, in einem neuen Land anzukommen, mit Tools für das emotionale Wohlbefinden, Community und praktischen Infos. Das ist die zweite Runde: Ich habe die App früh in meiner UX-Ausbildung gestaltet und sie jetzt mit Recherche hinter jeder Entscheidung neu aufgebaut.",
     "heroImage": "/assets/SideBySideRedesign/sbs-hero.png",
     "resultVideos": [
       {
         "src": "/assets/SideBySideRedesign/flow1.mp4",
         "poster": "/assets/SideBySideRedesign/flow1-poster.webp",
-        "caption": "From how you feel to one next step, in three taps",
-        "alt": "Sido conversation: the user picks Missing home and Sido suggests a breathing exercise"
+        "caption": "Vom Befinden zu einem nächsten Schritt, in drei Taps",
+        "alt": "Gespräch mit Sido: Die Person wählt „Missing home“, und Sido schlägt eine Atemübung vor"
       },
       {
         "src": "/assets/SideBySideRedesign/flow2.mp4",
         "poster": "/assets/SideBySideRedesign/flow2-poster.webp",
-        "caption": "One breathing step at a time, and a check-in at the end",
-        "alt": "Breathing exercise: in 4, hold 7, out 8, then Well done and a mood check-in"
+        "caption": "Ein Atemschritt nach dem anderen, und am Ende ein Check-in",
+        "alt": "Atemübung: 4 ein, 7 halten, 8 aus, dann „Well done“ und ein Stimmungs-Check-in"
       },
       {
         "src": "/assets/SideBySideRedesign/flow3.mp4",
         "poster": "/assets/SideBySideRedesign/flow3-poster.webp",
-        "caption": "Find people who've been where you are",
-        "alt": "Connect: Find a friend, filter by language, open Anna's profile, connect and chat"
+        "caption": "Menschen finden, die Ähnliches erlebt haben",
+        "alt": "Connect: „Find a friend“, Filter nach Sprache, Annas Profil öffnen, vernetzen und chatten"
       },
       {
         "src": "/assets/SideBySideRedesign/flow4.mp4",
         "poster": "/assets/SideBySideRedesign/flow4-poster.webp",
-        "caption": "Find something nearby, save it with one heart",
-        "alt": "Events: list and map, open Sunday Hike, save it, join, You're going"
+        "caption": "Etwas in der Nähe finden und mit einem Herz speichern",
+        "alt": "Events: Liste und Karte, „Sunday Hike“ öffnen, speichern, teilnehmen, „You’re going“"
       }
     ]
   },
@@ -80,12 +80,12 @@
     "status": "upcoming",
     "title": "BraceKit",
     "homeMeta": [
-      "Coming soon",
-      "E-commerce website"
+      "Bald verfügbar",
+      "E-Commerce-Website"
     ],
-    "homeSummary": "A mobile-first online shop for people with braces or aligners in Germany, including those treated abroad with no local orthodontist.",
+    "homeSummary": "Ein Mobile-first Onlineshop für Menschen mit Zahnspange oder Alignern in Deutschland, auch für alle, die im Ausland behandelt werden und hier keine Kieferorthopädin haben.",
     "cardImage": "/assets/BraceKit/bracekit-cover.png",
-    "cardImageAlt": "BraceKit logo with the line: One trusted place for orthodontic care supplies, with guidance, not guesswork",
-    "shortDescription": "Mobile-first online shop for braces and aligner wearers in Germany — including people treated abroad who have no local orthodontist to ask."
+    "cardImageAlt": "BraceKit-Logo mit dem Satz: One trusted place for orthodontic care supplies, with guidance, not guesswork",
+    "shortDescription": "Mobile-first Onlineshop für Menschen mit Zahnspange oder Alignern in Deutschland, auch für alle, die im Ausland behandelt werden und hier niemanden fragen können."
   }
 ]

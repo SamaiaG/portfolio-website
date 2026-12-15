@@ -4,18 +4,23 @@
       - keys missing in de.json (the page would fall back to English)
       - keys in de.json that en.json doesn't have (left over, unused)
       - values still identical to English: the list of what to translate.
-        Keys in src/i18n/same-in-german.json (names, brands) are left out.
+        Keys in src/i18n/same-in-german.json ("keys": names, brands) are
+        left out.
    2. Content: src/data/projects.de.json and src/data/case-studies/de/
       against their English versions: the same structure, then how many
       texts are still identical (image paths, links and ids are skipped).
       For projects only the texts the site shows count (SHOWN_PROJECT_TEXT
       below: the cards, the case-study page descriptions and the flow
       videos; e.g. BraceKit's shortDescription has no page yet).
-      Add --all to list every one of them.
+      Texts meant to stay the same are in src/i18n/same-in-german.json
+      ("content": per file, key patterns) and left out. The rest are listed;
+      add --all to also list the ones meant to stay the same.
+   A pattern in same-in-german.json that matches nothing is reported, so the
+   list doesn't keep entries that no longer exist.
 
    Exits with 1 when the structure differs (missing keys), 0 otherwise:
    untranslated text is expected while the translation is in progress. */
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -42,7 +47,10 @@ const show = v => JSON.stringify(v)
 /* ── 1. UI text ── */
 const en = flatten(readJson('src/i18n/en.json'))
 const de = flatten(readJson('src/i18n/de.json'))
-const same = readJson('src/i18n/same-in-german.json').keys.map(keyPattern)
+const sameFile = readJson('src/i18n/same-in-german.json')
+const same = sameFile.keys.map(keyPattern)
+const unused = []  // patterns that match no key
+sameFile.keys.forEach((p, i) => { if (![...en.keys()].some(k => same[i].test(k))) unused.push(`keys: ${p}`) })
 
 const missing = [...en.keys()].filter(k => !de.has(k))
 const extra = [...de.keys()].filter(k => !en.has(k))
@@ -82,17 +90,24 @@ const notText = (key, value) => {
 const SHOWN_PROJECTS = ['tierheim-helenenhof', 'pentis', 'side-by-side', 'bracekit']
 const SHOWN_PROJECT_TEXT = /^\d+\.(title|homeTitle|homeMeta\.\d+|homeSummary|cardImageAlt|shortDescription|resultVideos\.\d+\.(caption|alt))$/
 
-function compareContent(name, enValue, deValue, shown = () => true) {
+/* file: its path under src/data/, as in same-in-german.json "content" */
+function compareContent(name, file, enValue, deValue, shown = () => true) {
   const a = flatten(enValue)
   const b = flatten(deValue)
+  const keepPatterns = (sameFile.content?.[file] ?? []).map(p => [p, keyPattern(p)])
+  const isKept = k => keepPatterns.some(([, re]) => re.test(k))
   const gone = [...a.keys()].filter(k => !b.has(k))
   const added = [...b.keys()].filter(k => !a.has(k))
   const texts = [...a.keys()].filter(k => !notText(k, a.get(k)) && shown(k))
-  const sameText = texts.filter(k => b.get(k) === a.get(k))
-  line(`  ${name}: ${sameText.length} of ${texts.length} texts still identical${gone.length || added.length ? `, STRUCTURE DIFFERS (${gone.length} missing, ${added.length} extra)` : ''}`)
+  const identical = texts.filter(k => b.get(k) === a.get(k))
+  const sameText = identical.filter(k => !isKept(k))
+  const kept = identical.filter(isKept)
+  keepPatterns.forEach(([p, re]) => { if (![...a.keys()].some(k => re.test(k))) unused.push(`content ${file}: ${p}`) })
+  line(`  ${name}: ${sameText.length} of ${texts.length} texts still identical, ${kept.length} meant to stay the same${gone.length || added.length ? `, STRUCTURE DIFFERS (${gone.length} missing, ${added.length} extra)` : ''}`)
   gone.forEach(k => line(`      missing in German: ${k}`))
   added.forEach(k => line(`      only in German: ${k}`))
-  if (listAll) sameText.forEach(k => line(`      ${k}  ${show(a.get(k))}`))
+  sameText.forEach(k => line(`      ${k}  ${show(a.get(k))}`))
+  if (listAll) kept.forEach(k => line(`      (same on purpose) ${k}  ${show(a.get(k))}`))
   if (gone.length || added.length) structureOk = false
   return sameText.length
 }
@@ -101,7 +116,7 @@ line()
 line('CONTENT (projects and case studies)')
 const projectsEn = readJson('src/data/projects.en.json')
 const shownIndexes = new Set(projectsEn.flatMap((p, i) => (SHOWN_PROJECTS.includes(p.id) ? [String(i)] : [])))
-let contentSame = compareContent('src/data/projects.de.json (texts the site shows)', projectsEn, readJson('src/data/projects.de.json'),
+let contentSame = compareContent('src/data/projects.de.json (texts the site shows)', 'projects.de.json', projectsEn, readJson('src/data/projects.de.json'),
   k => shownIndexes.has(k.split('.')[0]) && SHOWN_PROJECT_TEXT.test(k))
 const caseDir = join(root, 'src/data/case-studies')
 const load = async (lang, file) => (await import(pathToFileURL(join(caseDir, lang, file)).href)).default
@@ -112,9 +127,16 @@ for (const file of readdirSync(join(caseDir, 'en')).filter(f => f.endsWith('.js'
     structureOk = false
     continue
   }
-  contentSame += compareContent(`src/data/case-studies/de/${file}`, await load('en', file), await load('de', file))
+  contentSame += compareContent(`src/data/case-studies/de/${file}`, `case-studies/de/${file}`, await load('en', file), await load('de', file))
 }
-if (!listAll && contentSame) line('  (npm run i18n:check -- --all lists every one)')
+for (const file of Object.keys(sameFile.content ?? {})) {
+  if (!existsSync(join(root, 'src/data', file))) unused.push(`content ${file}: no such file`)
+}
+if (unused.length) {
+  line()
+  line(`  In same-in-german.json but matching nothing: ${unused.length}`)
+  unused.forEach(u => line(`    ${u}`))
+}
 
 line()
 line(structureOk

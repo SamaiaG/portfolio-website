@@ -1,71 +1,69 @@
-// GERMAN: still a copy of en/pentis.js, not translated yet.
-// Pentis case study, from docs/case-study-content.md.
-// No placeholders left. **Bold** marks lead words.
-// The "0 crashes" figure comes from the earlier project data (projects.en.json
-// metrics: 0 first-launch crashes in 0.9 testing); the doc had lost it.
-// Rendered by src/components/case-study/DecisionLed.jsx.
+// GERMAN: Pentis case study, translated from en/pentis.js.
+// Same structure, keys and image paths as the English file; only the text differs.
+// Direct quotes from players stay in their original language.
+// **Bold** marks lead words. Rendered by src/components/case-study/DecisionLed.jsx.
 const A = '/assets/Pentis/'
 
 export default {
   next: 'tierheim-helenenhof',
   hero: {
-    meta: ['Side project', 'Released game', 'Real users'],
-    title: 'Pentis game UX and release',
-    intro: 'A falling-block puzzle game with a loyal community. I designed and built everything around the game, so newcomers can learn it in a minute and the regulars keep the game they love.',
-    cta: { label: 'Play Pentis on itch.io', href: 'https://grapefruit256.itch.io/pentis' },
+    meta: ['Eigenes Projekt', 'Veröffentlichtes Spiel', 'Echte Nutzer'],
+    title: 'Pentis: Game UX und Release',
+    intro: 'Ein Puzzlespiel mit fallenden Blöcken und einer treuen Community. Ich habe alles rund um das Spiel gestaltet und gebaut, damit Neulinge es in einer Minute verstehen und die Stammspieler ihr Spiel behalten.',
+    cta: { label: 'Pentis auf itch.io spielen', href: 'https://grapefruit256.itch.io/pentis' },
     facts: [
-      { label: 'My role', value: 'UX/UI, game flow, localisation, Python build' },
-      { label: 'Who did what', value: 'Martin made the game. I made it easy to start.' },
-      { label: 'Timeline', value: '6 months, April 2026 to the 0.9 release' },
+      { label: 'Meine Rolle', value: 'UX/UI, Spielablauf, Lokalisierung, Python-Build' },
+      { label: 'Wer was gemacht hat', value: 'Martin hat das Spiel entwickelt. Ich habe den Einstieg leicht gemacht.' },
+      { label: 'Zeitraum', value: '6 Monate, von April 2026 bis zum Release 0.9' },
       { label: 'Tools', value: 'Figma, Python, Claude Code' },
     ],
-    image: { src: A + 'pentis-hero.png', alt: 'Pentis 0.9 main menu on a laptop with pentomino pieces around it' },
+    image: { src: A + 'pentis-hero.png', alt: 'Hauptmenü von Pentis 0.9 auf einem Laptop, umgeben von Pentomino-Steinen' },
   },
   sections: [
     {
       type: 'summary',
       id: 'results',
-      title: 'Results first.',
-      second: 'A game anyone can now download and start.',
+      title: 'Ergebnisse zuerst.',
+      second: 'Ein Spiel, das jetzt alle herunterladen und starten können.',
       stats: [
-        { value: '0 crashes', text: 'on first launch in 0.9 testing. Version 0.8.1 crashed on every fresh install.' },
-        { value: 'First release', text: 'Pentis 0.9 beta: the first public build for macOS and Windows, in 3 languages.', dark: true },
-        { value: 'Back online', text: 'Downloads had been paused for about a year. With 0.9, players can get Pentis again.' },
+        { value: '0 Abstürze', text: 'beim ersten Start in den Tests von 0.9. Version 0.8.1 stürzte bei jeder Neuinstallation ab.' },
+        { value: 'Erstes Release', text: 'Pentis 0.9 Beta: die erste öffentliche Version für macOS und Windows, in 3 Sprachen.', dark: true },
+        { value: 'Wieder online', text: 'Die Downloads waren etwa ein Jahr lang pausiert. Mit 0.9 gibt es Pentis wieder zum Herunterladen.' },
       ],
     },
     {
       type: 'context',
       id: 'context',
-      label: 'Context',
-      title: 'A good game that assumed you already knew it',
+      label: 'Kontext',
+      title: 'Ein gutes Spiel, das Vorwissen voraussetzte',
       paras: [
-        'Martin created Pentis in 2023, and a small competitive community grew around it on itch.io and Discord. When I joined, version 0.8.1 was fun if you knew it, but a fresh install crashed before any window appeared, and high scores weren’t saved.',
-        'I fixed what blocked everyone first, then took over the player experience, from first launch to final score.',
+        'Martin hat Pentis 2023 entwickelt, und auf itch.io und Discord ist eine kleine, ehrgeizige Community darum entstanden. Als ich dazukam, machte Version 0.8.1 Spaß, wenn man sie schon kannte. Eine Neuinstallation stürzte aber ab, bevor überhaupt ein Fenster erschien, und Highscores wurden nicht gespeichert.',
+        'Zuerst habe ich behoben, was alle blockierte. Danach habe ich die Spielerfahrung übernommen, vom ersten Start bis zum letzten Punktestand.',
       ],
       side: {
-        title: 'Two players to keep happy',
+        title: 'Zwei Spieler, die zufrieden bleiben sollen',
         paras: [
-          '**The regular** plays Pro, chases his record and knows every key. Don’t slow the game down for him.',
-          '**The newcomer** finds Pentis on itch.io. It looks like Tetris, so why does she keep losing?',
+          '**Der Stammspieler** spielt auf Pro, jagt seinen Rekord und kennt jede Taste. Das Spiel darf für ihn nicht langsamer werden.',
+          '**Die Neue** findet Pentis auf itch.io. Es sieht aus wie Tetris, warum verliert sie also ständig?',
         ],
-        note: 'Proto-personas from my audit, Martin’s notes and community bug reports. One player wrote on itch.io: “I can’t find how the controls can be changed.”',
+        note: 'Proto-Personas aus meinem Audit, Martins Notizen und Fehlermeldungen aus der Community. Ein Spieler schrieb auf itch.io: „I can’t find how the controls can be changed.“',
       },
     },
     {
       type: 'content',
       id: 'research',
       label: 'Audit',
-      title: 'I played 0.8.1 like a first-timer',
-      intro: ['From download to first score, combined with Martin’s notes and community bug reports. Four problems stood out:'],
+      title: 'Ich habe 0.8.1 gespielt, als wäre es mein erstes Mal',
+      intro: ['Vom Download bis zum ersten Punktestand, ergänzt durch Martins Notizen und Fehlermeldungen aus der Community. Vier Probleme fielen auf:'],
       blocks: [
         {
           type: 'cards',
           cols: 4,
           items: [
-            { title: 'Every screen differed', text: 'Mixed fonts, no shared footer, a score with no label.' },
-            { title: 'Keys surprised you', text: '“Back – ESC” also reacted to Enter. Dialogs only said Yes/No.' },
-            { title: 'The way in was unclear', text: 'Difficulty was hidden in Options under “Pentominoes”.' },
-            { title: 'Screens were missing', text: 'No help, no first-game tips, no sound or language settings.' },
+            { title: 'Jeder Screen war anders', text: 'Gemischte Schriften, keine gemeinsame Fußzeile, ein Punktestand ohne Beschriftung.' },
+            { title: 'Tasten überraschten', text: '„Back – ESC“ reagierte auch auf Enter. Dialoge sagten nur Yes/No.' },
+            { title: 'Der Einstieg war unklar', text: 'Der Schwierigkeitsgrad war in den Optionen unter „Pentominoes“ versteckt.' },
+            { title: 'Es fehlten Screens', text: 'Keine Hilfe, keine Tipps für das erste Spiel, keine Einstellungen für Sound oder Sprache.' },
           ],
         },
       ],
@@ -73,41 +71,41 @@ export default {
     {
       type: 'decisions',
       id: 'decisions',
-      label: 'Key decisions',
-      title: 'Three decisions that shaped 0.9',
+      label: 'Entscheidungen',
+      title: 'Drei Entscheidungen, die 0.9 geprägt haben',
       items: [
         {
-          title: 'Four actions on the main menu',
+          title: 'Vier Aktionen im Hauptmenü',
           paras: [
-            'Start, Scoreboard, Options, Quit. Username and difficulty moved to the moment they matter, and everything else into Options.',
+            'Start, Scoreboard, Options, Quit. Benutzername und Schwierigkeitsgrad kommen erst dann, wenn sie gebraucht werden, alles andere liegt in den Optionen.',
           ],
           tradeoff: {
-            title: 'Trade-off',
-            text: 'Regulars now need one more step to change difficulty, because it lives in Options. In return, a newcomer sees four clear choices on the first screen.',
+            title: 'Bewusster Kompromiss',
+            text: 'Stammspieler brauchen jetzt einen Schritt mehr, um den Schwierigkeitsgrad zu ändern, weil er in den Optionen liegt. Dafür sehen Neulinge auf dem ersten Screen vier klare Möglichkeiten.',
           },
           images: [
-            { src: A + 'start-before.png', alt: 'Main menu in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'start-after.png', alt: 'Main menu in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'start-before.png', alt: 'Hauptmenü in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'start-after.png', alt: 'Hauptmenü in 0.9', label: '0.9', fit: 'contain' },
           ],
-          sitemap: { src: A + 'pentis-sitemap.webp', alt: 'Sitemap of Pentis 0.9: four actions on the main menu, with help and back keys on every screen' },
+          sitemap: { src: A + 'pentis-sitemap.webp', alt: 'Sitemap von Pentis 0.9: vier Aktionen im Hauptmenü, dazu Tasten für Hilfe und Zurück auf jedem Screen' },
         },
         {
-          title: 'One rule for keys, everywhere',
+          title: 'Eine Regel für Tasten, überall',
           paras: [
-            'H opens help and Esc goes back, on every screen. Each screen reacts only to the keys it shows, and dialogs use verbs (Quit, Reset, Resume) instead of Yes/No.',
-            'Regulars can rebind every key, including three rotation keys.',
+            'H öffnet die Hilfe und Esc führt zurück, auf jedem Screen. Jeder Screen reagiert nur auf die Tasten, die er zeigt, und Dialoge nutzen Verben (Quit, Reset, Resume) statt Yes/No.',
+            'Stammspieler können jede Taste neu belegen, auch drei Tasten zum Drehen.',
           ],
           images: [
-            { src: A + 'ns3.png', alt: 'Help screen with real point values and the player’s key bindings', label: 'Help screen', fit: 'contain' },
+            { src: A + 'ns3.png', alt: 'Hilfe-Screen mit echten Punktwerten und der Tastenbelegung des Spielers', label: 'Hilfe-Screen', fit: 'contain' },
           ],
         },
         {
-          title: 'Keep the identity, make it consistent',
+          title: 'Die Identität behalten, aber einheitlich machen',
           paras: [
-            'Players knew Pentis by its block-letter title, purple highlight and arcade font. I didn’t redesign that. I made it consistent: one type scale, one highlight style, one footer, one way back.',
+            'Die Spieler kannten Pentis an seinem Titel aus Blockbuchstaben, der lila Hervorhebung und der Arcade-Schrift. Das habe ich nicht neu gestaltet, sondern vereinheitlicht: eine Schriftskala, ein Hervorhebungsstil, eine Fußzeile, ein Weg zurück.',
           ],
           images: [
-            { src: A + 'design-kit.png', alt: 'Pentis design kit: type, highlight style and colours', label: 'Design kit', fit: 'contain' },
+            { src: A + 'design-kit.png', alt: 'Design-Kit von Pentis: Schrift, Hervorhebungsstil und Farben', label: 'Design-Kit', fit: 'contain' },
           ],
         },
       ],
@@ -115,64 +113,64 @@ export default {
     {
       type: 'testing',
       id: 'testing',
-      label: 'Testing',
-      title: '5 players, from first-timers to regulars',
-      intro: ['I watched them play 0.9 and added automated tests for things that fail silently: saving scores, reading settings and logging crashes.'],
+      label: 'Tests',
+      title: '5 Spieler, von Neulingen bis zu Stammspielern',
+      intro: ['Ich habe ihnen beim Spielen von 0.9 zugesehen und automatische Tests für Dinge ergänzt, die unbemerkt scheitern: Punktestände speichern, Einstellungen lesen und Abstürze protokollieren.'],
       resultsGap: 'tight',
       results: [
-        { title: 'What worked', paras: ['Players called the menus “polished, calm and easy to get into”. And no crashes on first launch.'] },
-        { title: 'What didn’t work', paras: ['The first tests found bugs in rotating and dropping pieces, which I fixed. Some languages broke the font too: Romanian letters with diacritics didn’t show, so each language now uses a font that supports all its letters.'] },
+        { title: 'Was funktioniert hat', paras: ['Die Spieler nannten die Menüs „polished, calm and easy to get into“. Und beim ersten Start gab es keine Abstürze.'] },
+        { title: 'Was nicht funktioniert hat', paras: ['Die ersten Tests fanden Fehler beim Drehen und Fallenlassen der Steine, die ich behoben habe. Auch manche Sprachen passten nicht zur Schrift: Rumänische Buchstaben mit diakritischen Zeichen wurden nicht angezeigt. Deshalb nutzt jetzt jede Sprache eine Schrift, die alle ihre Buchstaben unterstützt.'] },
       ],
-      changedTitle: 'What I changed',
+      changedTitle: 'Was ich geändert habe',
       chips: [
-        { title: 'Dialogs', text: 'Verbs, not Yes/No' },
-        { title: 'Help', text: 'Real point values' },
-        { title: 'Keys', text: 'Only the ones shown' },
-        { title: 'Sound', text: 'Music off by default' },
-        { title: 'Randomiser', text: 'No piece twice in a row' },
-        { title: 'Practice', text: 'Explains unsaved scores' },
-        { title: 'Languages', text: 'Each in its own font' },
+        { title: 'Dialoge', text: 'Verben statt Yes/No' },
+        { title: 'Hilfe', text: 'Echte Punktwerte' },
+        { title: 'Tasten', text: 'Nur die angezeigten' },
+        { title: 'Sound', text: 'Musik standardmäßig aus' },
+        { title: 'Zufallsgenerator', text: 'Kein Stein zweimal hintereinander' },
+        { title: 'Übungsmodus', text: 'Erklärt nicht gespeicherte Punkte' },
+        { title: 'Sprachen', text: 'Jede in ihrer eigenen Schrift' },
       ],
     },
     {
       type: 'beforeAfter',
       id: 'before-after',
-      label: 'Before & after',
-      title: '0.8.1 and 0.9, side by side',
+      label: 'Vorher & nachher',
+      title: '0.8.1 und 0.9 im Vergleich',
       groups: [
         {
           tiles: [
-            { src: A + 'options-before.png', alt: 'Options in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'options-after.png', alt: 'Options in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'options-before.png', alt: 'Optionen in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'options-after.png', alt: 'Optionen in 0.9', label: '0.9', fit: 'contain' },
           ],
-          text: '**Options:** everything a player configures, in one place.',
+          text: '**Optionen:** alles, was man einstellen kann, an einem Ort.',
         },
         {
           tiles: [
-            { src: A + 'game-before.png', alt: 'Game screen in 0.8.1', label: '0.8.1', fit: 'contain' },
-            { src: A + 'game-after.png', alt: 'Game screen in 0.9', label: '0.9', fit: 'contain' },
+            { src: A + 'game-before.png', alt: 'Spielscreen in 0.8.1', label: '0.8.1', fit: 'contain' },
+            { src: A + 'game-after.png', alt: 'Spielscreen in 0.9', label: '0.9', fit: 'contain' },
           ],
-          text: '**Game screen:** one typeface, clear labels.',
+          text: '**Spielscreen:** eine Schrift, klare Beschriftungen.',
         },
         {
-          heading: 'New screens that answer newcomers’ questions',
+          heading: 'Neue Screens, die die Fragen von Neulingen beantworten',
           tiles: [
-            { src: A + 'ns1.png', alt: 'Controls screen: every key can be rebound', label: 'Controls', fit: 'contain' },
-            { src: A + 'ns5.png', alt: 'Name already taken dialog', label: 'Name taken', fit: 'contain' },
+            { src: A + 'ns1.png', alt: 'Steuerungs-Screen: jede Taste lässt sich neu belegen', label: 'Steuerung', fit: 'contain' },
+            { src: A + 'ns5.png', alt: 'Dialog: Name bereits vergeben', label: 'Name vergeben', fit: 'contain' },
           ],
-          text: '**Controls:** every key can be rebound. **Name taken:** scores land under the right player. **Menu structure:** Help, Languages and About are new.',
+          text: '**Steuerung:** jede Taste lässt sich neu belegen. **Name vergeben:** Punktestände landen beim richtigen Spieler. **Menüstruktur:** Hilfe, Sprachen und About sind neu.',
         },
       ],
     },
     {
       type: 'reflection',
       id: 'reflection',
-      label: 'Reflection',
-      title: 'What I’d take into the next project',
+      label: 'Rückblick',
+      title: 'Was ich ins nächste Projekt mitnehme',
       cards: [
-        { title: 'I stopped seeing it fresh', text: 'After months inside Pentis, I knew every key by heart. I kept asking: would this be clear to someone opening the game for the first time?' },
-        { title: 'AI wrote code, I made the calls', text: 'Claude Code made the Python faster, but only did what I described. The design decisions, the testing and the final call were mine.' },
-        { title: 'Next: the gameplay itself', text: 'Players asked for a piece preview, a hard drop and a calmer speed-up. Now that the menus are clear, the game itself is the next step.' },
+        { title: 'Mir fehlte der frische Blick', text: 'Nach Monaten mit Pentis kannte ich jede Taste auswendig. Deshalb habe ich mich immer wieder gefragt: Wäre das für jemanden klar, der das Spiel zum ersten Mal öffnet?' },
+        { title: 'Die KI schrieb Code, ich traf die Entscheidungen', text: 'Claude Code hat die Arbeit am Python-Code beschleunigt, aber nur umgesetzt, was ich beschrieben habe. Die Designentscheidungen, die Tests und das letzte Wort lagen bei mir.' },
+        { title: 'Als Nächstes: das Spiel selbst', text: 'Spieler wünschten sich eine Vorschau auf den nächsten Stein, einen Hard Drop und ein ruhigeres Tempo. Jetzt, wo die Menüs klar sind, ist das Spiel selbst der nächste Schritt.' },
       ],
     },
   ],

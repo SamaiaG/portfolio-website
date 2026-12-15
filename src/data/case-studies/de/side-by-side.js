@@ -1,73 +1,72 @@
-// GERMAN: still a copy of en/side-by-side.js, not translated yet.
-// Side By Side case study, from docs/case-study-content.md.
-// No placeholders left. **Bold** marks lead words.
-// The research figures (83%, 78%, 4.6/5) and the Sido clarity score (3.4/5)
-// come from the earlier project data (projects.en.json); the doc had lost them.
-// Rendered by src/components/case-study/DecisionLed.jsx.
+// GERMAN: Side By Side case study, translated from en/side-by-side.js.
+// Same structure, keys and image paths as the English file; only the text differs.
+// The app's own UI names (Home, Connect, Events, Profile, Relief, Explore, Sido)
+// stay English, because the app is in English. Direct tester quotes stay in English.
+// **Bold** marks lead words. Rendered by src/components/case-study/DecisionLed.jsx.
 const A = '/assets/SideBySideRedesign/'
 
 export default {
   next: 'pentis',
   hero: {
-    meta: ['Self-initiated concept', 'Mobile app', 'Redesign of my own first project'],
-    title: 'Side By Side app redesign',
-    intro: 'An app that helps people who moved to a new country feel less alone and find the right help. I rebuilt my own first version, this time with research behind every decision.',
-    cta: { label: 'Try the prototype', href: 'https://www.figma.com/proto/X0CtYOMRXwbqSdfP5wz6uF/SideBySide-redesign?node-id=178-228&starting-point-node-id=178%3A228' },
+    meta: ['Eigenes Konzept', 'Mobile App', 'Redesign meines ersten Projekts'],
+    title: 'Redesign der App Side By Side',
+    intro: 'Eine App, die Menschen nach einem Umzug in ein neues Land hilft, sich weniger allein zu fühlen und die richtige Unterstützung zu finden. Ich habe meine eigene erste Version neu aufgebaut, diesmal mit Recherche hinter jeder Entscheidung.',
+    cta: { label: 'Prototyp ausprobieren', href: 'https://www.figma.com/proto/X0CtYOMRXwbqSdfP5wz6uF/SideBySide-redesign?node-id=178-228&starting-point-node-id=178%3A228' },
     facts: [
-      { label: 'My role', value: 'Research, UX/UI design, design system' },
-      { label: 'Timeline', value: '6 to 8 weeks' },
-      { label: 'Type', value: 'Self-initiated concept, not shipped' },
-      { label: 'Output', value: 'Clickable prototype, 54 screens' },
+      { label: 'Meine Rolle', value: 'Recherche, UX/UI-Design, Designsystem' },
+      { label: 'Zeitraum', value: '6 bis 8 Wochen' },
+      { label: 'Art', value: 'Eigenes Konzept, nicht veröffentlicht' },
+      { label: 'Ergebnis', value: 'Klickbarer Prototyp, 54 Screens' },
     ],
-    image: { src: A + 'sbs-hero.png', alt: 'Side By Side screens on three phones' },
+    image: { src: A + 'sbs-hero.png', alt: 'Screens von Side By Side auf drei Smartphones' },
   },
   sections: [
     {
       type: 'context',
       id: 'context',
-      label: 'Why round two',
-      title: 'My first version asked how you felt, then ignored the answer',
+      label: 'Warum eine zweite Runde',
+      title: 'Meine erste Version fragte nach dem Befinden und ignorierte dann die Antwort',
       paras: [
-        'I designed Side By Side early in my UX learning. It looked friendly but didn’t hold together: a mood check-in with no effect, help buried in a sub-tab, and screens that each stood alone.',
-        'So I kept the idea and the illustrations, audited the rest, and redesigned it from research up, with Germany as the first context.',
+        'Ich habe Side By Side früh in meiner UX-Ausbildung gestaltet. Die App wirkte freundlich, hielt aber nicht zusammen: ein Stimmungs-Check-in ohne Wirkung, Hilfe versteckt in einem Unterreiter und Screens, die jeweils für sich standen.',
+        'Also habe ich die Idee und die Illustrationen behalten, den Rest analysiert und die App von der Recherche an neu gestaltet, mit Deutschland als erstem Kontext.',
       ],
       side: {
-        title: 'The question I designed for',
+        title: 'Die Frage hinter dem Design',
         paras: [
-          'How might we help people who just moved feel less alone, and find the right help, without making them dig for it?',
+          'Wie können wir Menschen, die gerade umgezogen sind, helfen, sich weniger allein zu fühlen und die richtige Unterstützung zu finden, ohne dass sie danach suchen müssen?',
         ],
       },
     },
     {
       type: 'content',
       id: 'research',
-      label: 'Research',
-      title: 'What 18 people who moved told me',
-      intro: ['A heuristic audit of my first version (23 findings, 9 critical) and a survey with 18 people who had moved. The sample is small and young, so I treated it as strong signals.'],
+      label: 'Recherche',
+      title: 'Was mir 18 Menschen nach einem Umzug erzählt haben',
+      intro: ['Eine heuristische Analyse meiner ersten Version (23 Befunde, davon 9 kritisch) und eine Umfrage mit 18 Menschen, die umgezogen sind. Die Stichprobe ist klein und jung, deshalb habe ich die Ergebnisse als starke Signale behandelt.'],
       blocks: [
         {
           type: 'stats',
           items: [
-            { value: '83%', text: 'felt lonely. Connection is the core problem, not a side feature.' },
-            { value: '78%', text: 'wanted professional counselling most. My first version buried it in a sub-tab.' },
-            { value: '4.6/5', text: 'importance of privacy. Without trust, nobody opens up or joins a chat.' },
+            { value: '83 %', text: 'fühlten sich einsam. Verbindung ist das Kernproblem, keine Nebenfunktion.' },
+            { value: '78 %', text: 'wünschten sich vor allem professionelle Beratung. Meine erste Version hatte sie in einem Unterreiter versteckt.' },
+            { value: '4,6/5', text: 'für die Bedeutung von Privatsphäre. Ohne Vertrauen öffnet sich niemand und niemand tritt einem Chat bei.' },
           ],
         },
         {
           type: 'cards',
           cols: 1,
           items: [
-            { title: 'Nobody combines all three', text: 'Headspace covers emotions, InterNations covers community, Ankommen covers practical info. None is made for the whole experience of moving, so that’s where Side By Side invests.' },
+            { title: 'Niemand verbindet alle drei', text: 'Headspace deckt Emotionen ab, InterNations die Community, Ankommen praktische Infos. Keine dieser Apps ist für das ganze Erlebnis eines Umzugs gemacht, und genau dort setzt Side By Side an.' },
           ],
         },
         {
           type: 'cards',
           cols: 3,
-          heading: 'Designed for three stages of a move',
+          heading: 'Gestaltet für drei Phasen eines Umzugs',
           items: [
-            { title: 'Just arrived (0–6 months)', text: 'Paperwork, loneliness at night.' },
-            { title: 'Settling in (1–3 years)', text: 'Wants locals, not only expats.' },
-            { title: 'At home (4+ years)', text: 'Wants to help newer arrivals.' },
+            { title: 'Gerade angekommen (0–6 Monate)', text: 'Papierkram, Einsamkeit am Abend.' },
+            { title: 'Beim Einleben (1–3 Jahre)', text: 'Sucht Kontakt zu Einheimischen, nicht nur zu Expats.' },
+            { title: 'Angekommen (4+ Jahre)', text: 'Möchte Neuankömmlingen helfen.' },
           ],
         },
       ],
@@ -75,36 +74,36 @@ export default {
     {
       type: 'decisions',
       id: 'decisions',
-      label: 'Key decisions',
-      title: 'Three decisions that shaped the redesign',
+      label: 'Entscheidungen',
+      title: 'Drei Entscheidungen, die das Redesign geprägt haben',
       items: [
         {
-          title: 'Sido: a companion on every screen',
+          title: 'Sido: Begleitung auf jedem Screen',
           paras: [
-            '**Problem:** the mood check-in led nowhere.',
-            '**Choice:** Sido turns “how do you feel?” into one next step: breathing, a chatroom, an event or a specialist.',
-            '**Limits I set:** Sido always says it’s an AI, never gives medical or legal advice, and hands over to a person if you feel worse.',
+            '**Problem:** Der Stimmungs-Check-in führte ins Leere.',
+            '**Entscheidung:** Sido macht aus „Wie geht es dir?“ einen nächsten Schritt: eine Atemübung, einen Chatroom, ein Event oder eine Fachperson.',
+            '**Grenzen, die ich gesetzt habe:** Sido sagt immer, dass hier eine KI spricht, gibt nie medizinischen oder rechtlichen Rat und übergibt an einen Menschen, wenn es jemandem schlechter geht.',
           ],
           images: [
-            { src: A + 'meet-sido.png', alt: 'Meet Sido: intro screen and mood check-in leading to a next step', label: 'Meet Sido', fit: 'contain' },
+            { src: A + 'meet-sido.png', alt: 'Meet Sido: Einführungsscreen und Stimmungs-Check-in, der zu einem nächsten Schritt führt', label: 'Meet Sido', fit: 'contain' },
           ],
         },
         {
-          title: 'Four tabs, help two taps from Home',
+          title: 'Vier Tabs, Hilfe zwei Taps von Home entfernt',
           paras: [
-            'Five tabs became four: Home, Connect, Events, Profile. I tested every path against one moment: Yara, at 11 pm, after a bad day. Specialists are never more than two taps away, and every label is written for non-native speakers.',
-            'I removed Relief and Explore from the navbar and added Home. As a tab, Relief looked like the app’s core activity. It’s really a support while people settle into a new place. So Relief now lives on Home, and Sido opens it when someone needs it. Explore had no clear purpose, so it went. The cost: anyone looking for Relief directly is one tap further away.',
+            'Aus fünf Tabs wurden vier: Home, Connect, Events, Profile. Jeden Weg habe ich an einem Moment geprüft: Yara, um 23 Uhr, nach einem schlechten Tag. Fachleute sind nie mehr als zwei Taps entfernt, und jede Beschriftung ist für Menschen geschrieben, deren Muttersprache eine andere ist.',
+            'Relief und Explore habe ich aus der Navigation genommen und Home ergänzt. Als Tab wirkte Relief wie die Hauptfunktion der App. Eigentlich ist es eine Unterstützung, während Menschen an einem neuen Ort ankommen. Deshalb liegt Relief jetzt auf Home, und Sido öffnet es, wenn jemand es braucht. Explore hatte keinen klaren Zweck, also ist es weggefallen. Der Preis: Wer Relief direkt sucht, braucht einen Tap mehr.',
           ],
           images: [],
-          sitemap: { src: A + 'sidebyside-sitemap.webp', alt: 'Sitemap of the redesign: four tabs with Relief inside Home, entry flows, Sido on every tab and system states; dashed screens are planned for the next iteration' },
+          sitemap: { src: A + 'sidebyside-sitemap.webp', alt: 'Sitemap des Redesigns: vier Tabs mit Relief in Home, Einstiegsabläufe, Sido auf jedem Tab und Systemzustände; gestrichelte Screens sind für die nächste Iteration geplant' },
         },
         {
-          title: 'Colour that carries meaning',
+          title: 'Farbe mit Bedeutung',
           paras: [
-            'The first version was dark navy and heavy. I kept the illustrations and the warm orange, moved to a warm white background, and gave colours jobs: terracotta for the main action, purple only for Sido, sage only for calm content.',
+            'Die erste Version war dunkelblau und schwer. Ich habe die Illustrationen und das warme Orange behalten, bin zu einem warmen weißen Hintergrund gewechselt und habe den Farben Aufgaben gegeben: Terrakotta für die Hauptaktion, Lila nur für Sido, Salbeigrün nur für beruhigende Inhalte.',
           ],
           images: [
-            { src: A + 'sbs-designsystem.png', alt: 'Side By Side design system: type, colours and components', label: 'Design system', fit: 'contain' },
+            { src: A + 'sbs-designsystem.png', alt: 'Designsystem von Side By Side: Schrift, Farben und Komponenten', label: 'Designsystem', fit: 'contain' },
           ],
         },
       ],
@@ -112,83 +111,83 @@ export default {
     {
       type: 'testing',
       id: 'testing',
-      label: 'Testing',
-      title: 'Everyone finished. Not everyone understood Sido.',
-      intro: ['5 people who have lived abroad tried three missions in an unmoderated survey: calm down, make a friend or join a conversation, and find and save an event.'],
+      label: 'Tests',
+      title: 'Alle sind ans Ziel gekommen. Nicht alle haben Sido verstanden.',
+      intro: ['5 Menschen, die im Ausland gelebt haben, haben in einer unmoderierten Umfrage drei Aufgaben gelöst: zur Ruhe kommen, jemanden kennenlernen oder einem Gespräch beitreten, und ein Event finden und speichern.'],
       results: [
-        { value: '3.4/5', text: 'for how clear Sido’s purpose was. Two testers weren’t sure what it’s for, so I added one line that introduces Sido the first time it appears.' },
-        { title: 'What went well', paras: ['All 15 missions were completed, and testers rated their confidence highly. These are self-reported ratings from 5 people, so I read them as “nothing blocked anyone” rather than as proof.', '“A calming friend is always happy you are there, even with a problem.”'] },
+        { value: '3,4/5', text: 'dafür, wie klar Sidos Zweck war. Zwei Testpersonen waren unsicher, wofür Sido da ist. Deshalb stellt sich Sido jetzt beim ersten Auftauchen mit einem Satz vor.' },
+        { title: 'Was gut lief', paras: ['Alle 15 Aufgaben wurden gelöst, und die Testpersonen bewerteten ihre Sicherheit hoch. Das sind Selbsteinschätzungen von 5 Personen, deshalb lese ich sie als „nichts hat jemanden aufgehalten“ und nicht als Beweis.', '„A calming friend is always happy you are there, even with a problem.“'] },
       ],
-      changedTitle: 'What I changed after testing',
+      changedTitle: 'Was ich nach den Tests geändert habe',
       chips: [
-        { title: 'One heart', text: 'Two save icons became one' },
-        { title: 'Leaving an exercise', text: '“Your progress won’t be saved”' },
-        { title: 'Mood responses', text: 'Every mood leads to a next step' },
-        { title: 'Introducing Sido', text: 'One line the first time' },
+        { title: 'Ein Herz', text: 'Aus zwei Speichern-Icons wurde eines' },
+        { title: 'Übung verlassen', text: '„Dein Fortschritt wird nicht gespeichert“' },
+        { title: 'Reaktionen auf die Stimmung', text: 'Jede Stimmung führt zu einem nächsten Schritt' },
+        { title: 'Sido vorstellen', text: 'Ein Satz beim ersten Mal' },
       ],
     },
     {
       type: 'beforeAfter',
       id: 'before-after',
-      label: 'Before & after',
-      title: 'Round one, round two',
+      label: 'Vorher & nachher',
+      title: 'Erste Runde, zweite Runde',
       groups: [
         {
           tiles: [
-            { src: A + 'sbs1b.png', alt: 'Old welcome screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs1a.png', alt: 'New welcome screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs1b.png', alt: 'Alter Willkommensscreen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs1a.png', alt: 'Neuer Willkommensscreen', label: 'v2', kind: 'phone' },
           ],
-          lead: 'First launch',
-          text: 'Four tabs above the welcome became one line and one way in.',
+          lead: 'Erster Start',
+          text: 'Aus vier Tabs über der Begrüßung wurden eine Zeile und ein klarer Einstieg.',
         },
         {
           tiles: [
-            { src: A + 'sbs2b.png', alt: 'Old Explore screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs2a.png', alt: 'New Home screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs2b.png', alt: 'Alter Explore-Screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs2a.png', alt: 'Neuer Home-Screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Home',
-          text: 'A long feed became one greeting, one question, one tip.',
+          text: 'Aus einem langen Feed wurden eine Begrüßung, eine Frage, ein Tipp.',
         },
         {
           tiles: [
-            { src: A + 'sbs3b.png', alt: 'Old breathing screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs3a.png', alt: 'New breathing screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs3b.png', alt: 'Alter Atemübungs-Screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs3a.png', alt: 'Neuer Atemübungs-Screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Relief',
-          text: 'The exercise now fills the screen. The choice happens before.',
+          text: 'Die Übung füllt jetzt den ganzen Screen. Die Auswahl passiert vorher.',
         },
         {
           tiles: [
-            { src: A + 'sbs4b.png', alt: 'Old Connect screen', label: 'v1', kind: 'phone' },
-            { src: A + 'sbs4a.png', alt: 'New Connect screen', label: 'v2', kind: 'phone' },
+            { src: A + 'sbs4b.png', alt: 'Alter Connect-Screen', label: 'v1', kind: 'phone' },
+            { src: A + 'sbs4a.png', alt: 'Neuer Connect-Screen', label: 'v2', kind: 'phone' },
           ],
           lead: 'Connect',
-          text: 'One long screen became two clear paths: Community and Support.',
+          text: 'Aus einem langen Screen wurden zwei klare Wege: Community und Support.',
         },
       ],
-      note: 'In each pair, v1 is my first version and v2 the redesign.',
+      note: 'In jedem Paar ist v1 meine erste Version und v2 das Redesign.',
       // the four flow videos, unchanged (as before, from projects.<lang>.json)
       flows: true,
     },
     {
       type: 'process',
       id: 'process',
-      title: 'Process, at a glance',
+      title: 'Der Prozess auf einen Blick',
       images: [
-        { src: A + 'lofi1.png', alt: 'Lo-fi wireframes', label: 'Lo-fi wireframes' },
-        { src: A + 'sbs-lofi1.png', alt: 'Connect and Events flows', label: 'Connect and Events flows' },
-        { src: A + 'sbs-designsystem.png', alt: 'Design system', label: 'Design system' },
+        { src: A + 'lofi1.png', alt: 'Lo-Fi-Wireframes', label: 'Lo-Fi-Wireframes' },
+        { src: A + 'sbs-lofi1.png', alt: 'Abläufe für Connect und Events', label: 'Abläufe für Connect und Events' },
+        { src: A + 'sbs-designsystem.png', alt: 'Designsystem', label: 'Designsystem' },
       ],
     },
     {
       type: 'reflection',
       id: 'reflection',
-      label: 'Reflection',
-      title: 'What I’d take into the next project',
+      label: 'Rückblick',
+      title: 'Was ich ins nächste Projekt mitnehme',
       cards: [
-        { title: 'Research before pixels', text: 'Doing the research and a design system first made every later decision faster and more consistent.' },
-        { title: 'The quietest screen helps most', text: 'For someone in a hard moment, less on the screen meant more room to breathe.' },
-        { title: 'Next: talk to people', text: 'Interviews with people at each stage of the move, to learn why they feel alone and what would make Sido clear. Then an emergency-help screen and an accessibility pass.' },
+        { title: 'Erst Recherche, dann Pixel', text: 'Weil Recherche und Designsystem zuerst kamen, ging jede spätere Entscheidung schneller und wurde einheitlicher.' },
+        { title: 'Der ruhigste Screen hilft am meisten', text: 'Für jemanden in einem schweren Moment bedeutete weniger auf dem Screen mehr Raum zum Durchatmen.' },
+        { title: 'Als Nächstes: mit Menschen sprechen', text: 'Interviews mit Menschen in jeder Phase des Umzugs, um zu verstehen, warum sie sich allein fühlen und was Sido klarer machen würde. Danach ein Screen für Notfallhilfe und eine Prüfung der Barrierefreiheit.' },
       ],
     },
   ],
