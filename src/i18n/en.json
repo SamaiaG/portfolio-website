@@ -47,7 +47,7 @@
     },
     "work": {
       "title": "Selected work.",
-      "titleSecond": "Clean, structured design with a developer’s eye, so what I design can actually be built."
+      "titleSecond": "Real problems, the decisions I made, and what changed."
     },
     "how": {
       "title": "How I work.",
@@ -71,7 +71,7 @@
   },
   "about": {
     "title": "UX/UI designer with a computer science degree",
-    "lead": "I studied applied informatics, interned as a front-end developer at adesso SE and moved into UX from there. I design the part of a product that sits between its users and its developers.",
+    "lead": "I studied applied informatics and moved into UX during an internship where I worked on both front-end and UX. I moved countries myself and speak four languages, so I care most about people who use a product for the first time.",
     "languagesTitle": "Languages",
     "languages": [
       {
