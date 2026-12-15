@@ -37,8 +37,8 @@
   "home": {
     "hero": {
       "title": "UX/UI & Product Designer",
-      "leadLine1": "Inclusive digital services",
-      "leadLine2": "Clear for everyone, in any language",
+      "leadLine1": "Simple and clear interfaces",
+      "leadLine2": "that work for everyone.",
       "location": "Cologne, Germany",
       "illustrationTitle": "Illustration: Samaia at her laptop",
       "available": "Available now",
@@ -62,8 +62,8 @@
           "text": "Pentis 0.8.1 crashed on every fresh install. I fixed that before any visual polish, so version 0.9 opens for everyone."
         },
         "code": {
-          "title": "Build what I design",
-          "text": "With a degree in applied computer science, I build in Webflow and React, so handoff to developers starts from working code."
+          "title": "Design with the build in mind",
+          "text": "My computer science background helps me think in components and states. Building my own designs means I know what is realistic to develop."
         }
       },
       "toolsTitle": "What I use"
@@ -99,7 +99,7 @@
         {
           "date": "2015 – 2018",
           "title": "Applied informatics degree",
-          "text": "A demanding field that showed me I can learn anything, one step at a time."
+          "text": "Programming basics and logical thinking. It helps me read code and talk with developers."
         },
         {
           "date": "2020 – 2022",
@@ -108,18 +108,18 @@
         },
         {
           "date": "Sept 2023 – March 2024",
-          "title": "Software development internship",
-          "text": "Front-end work at adesso SE and my first UX tasks, right between users and developers."
+          "title": "Internship in front-end and UX",
+          "text": "Building interfaces and my first UX tasks, between users and developers."
         },
         {
           "date": "Since 2024",
           "title": "Learning UX by doing",
-          "text": "UX/UI courses, including the Google UX Design Certificate, and real projects like Tierheim Helenenhof."
+          "text": "The Google UX Design Certificate, courses with the Interaction Design Foundation, and my first client project, Tierheim Helenenhof."
         },
         {
           "date": "Now",
           "title": "Freelance UX/UI designer",
-          "text": "Designing and building websites and apps for clients, open to a full-time role."
+          "text": "Designing and building websites and apps, open to a full-time role."
         }
       ]
     },

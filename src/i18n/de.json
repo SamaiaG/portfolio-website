@@ -37,8 +37,8 @@
   "home": {
     "hero": {
       "title": "UX/UI & Product Designerin",
-      "leadLine1": "Inklusive digitale Services",
-      "leadLine2": "Klar für alle, in jeder Sprache",
+      "leadLine1": "Einfache, klare Interfaces",
+      "leadLine2": "die für alle funktionieren.",
       "location": "Köln",
       "illustrationTitle": "Illustration: Samaia an ihrem Laptop",
       "available": "Ab sofort verfügbar",
@@ -62,8 +62,8 @@
           "text": "Pentis 0.8.1 stürzte bei jeder Neuinstallation ab. Das habe ich vor jedem visuellen Feinschliff behoben, sodass Version 0.9 für alle startet."
         },
         "code": {
-          "title": "Bauen, was ich gestalte",
-          "text": "Mit einem Abschluss in angewandter Informatik baue ich in Webflow und React. Die Übergabe an die Entwicklung beginnt so mit funktionierendem Code."
+          "title": "Mit Blick auf die Umsetzung gestalten",
+          "text": "Mein Informatik-Hintergrund hilft mir, in Komponenten und Zuständen zu denken. Weil ich meine Designs selbst baue, weiß ich, was sich realistisch umsetzen lässt."
         }
       },
       "toolsTitle": "Meine Tools"
@@ -99,7 +99,7 @@
         {
           "date": "2015 – 2018",
           "title": "Studium der angewandten Informatik",
-          "text": "Ein anspruchsvolles Fach, das mir gezeigt hat: Ich kann alles lernen, Schritt für Schritt."
+          "text": "Programmiergrundlagen und logisches Denken. Das hilft mir, Code zu lesen und mit Entwicklerinnen und Entwicklern zu sprechen."
         },
         {
           "date": "2020 – 2022",
@@ -108,18 +108,18 @@
         },
         {
           "date": "Sept. 2023 – März 2024",
-          "title": "Praktikum in der Softwareentwicklung",
-          "text": "Front-End-Arbeit bei adesso SE und meine ersten UX-Aufgaben, genau zwischen Nutzenden und Entwicklung."
+          "title": "Praktikum in Front-End und UX",
+          "text": "Interfaces bauen und meine ersten UX-Aufgaben, zwischen Nutzenden und Entwicklung."
         },
         {
           "date": "Seit 2024",
           "title": "UX lernen durch Praxis",
-          "text": "UX/UI-Kurse, darunter das Google UX Design Certificate, und echte Projekte wie das Tierheim Helenenhof."
+          "text": "Das Google UX Design Certificate, Kurse bei der Interaction Design Foundation und mein erstes Kundenprojekt, das Tierheim Helenenhof."
         },
         {
           "date": "Heute",
           "title": "Freelance UX/UI-Designerin",
-          "text": "Ich gestalte und baue Websites und Apps für Kundinnen und Kunden und bin offen für eine Festanstellung."
+          "text": "Ich gestalte und baue Websites und Apps und bin offen für eine Festanstellung."
         }
       ]
     },
