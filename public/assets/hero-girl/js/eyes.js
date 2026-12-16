@@ -21,13 +21,14 @@ const entrancePlaying = () => {
   }
 };
 
-document.addEventListener('mousemove', (event) => {
+// Look toward a point given in this page's own coordinates (as clientX/Y).
+function look(clientX, clientY) {
   if (entrancePlaying()) return;
   // One shared look direction, measured from the point between the eyes,
   // so both eyes always move together
   const eyesRect = eyesBox.getBoundingClientRect();
-  const ex = event.clientX - (eyesRect.left + eyesRect.width / 2);
-  const ey = event.clientY - (eyesRect.top + eyesRect.height / 2);
+  const ex = clientX - (eyesRect.left + eyesRect.width / 2);
+  const ey = clientY - (eyesRect.top + eyesRect.height / 2);
 
   // Close to the face the eyes stay near the middle; further away they reach the full distance
   const strength = Math.min(Math.hypot(ex, ey) / 150, 1);
@@ -44,8 +45,8 @@ document.addEventListener('mousemove', (event) => {
 
   // Move the head (and hair) slightly toward the cursor
   const faceRect = face.getBoundingClientRect();
-  const dx = event.clientX - (faceRect.left + faceRect.width / 2);
-  const dy = event.clientY - (faceRect.top + faceRect.height / 2);
+  const dx = clientX - (faceRect.left + faceRect.width / 2);
+  const dy = clientY - (faceRect.top + faceRect.height / 2);
 
   // -1 … 1 depending on how far the cursor is from the face
   const nx = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2)));
@@ -55,4 +56,15 @@ document.addEventListener('mousemove', (event) => {
   girl.style.setProperty('--tilt', `${nx * HEAD_TILT}deg`);
   girl.style.setProperty('--hx', u(nx * HEAD_MOVE));
   girl.style.setProperty('--hy', u(ny * HEAD_MOVE * 0.5));
+}
+
+// The cursor over the illustration itself
+document.addEventListener('mousemove', (event) => look(event.clientX, event.clientY));
+
+// The cursor anywhere else on the home page: src/components/HomeHero.jsx
+// sends its position, already converted to this page's coordinates
+window.addEventListener('message', (event) => {
+  if (event.origin !== window.location.origin) return;
+  if (event.data?.type !== 'sg-pointer') return;
+  look(event.data.x, event.data.y);
 });
